@@ -305,6 +305,7 @@ nonisolated extension HomebrewCommandFailure {
             return .adoptVersionMismatch
         }
         return firstMatch(in: text, [
+            Match(fragments: ["refusing to load ", "from untrusted tap"], kind: .untrustedTap),
             Match(fragments: ["is not there"], kind: .missingArtifactSource),
             Match(fragments: ["no cask with this name exists"], kind: .unknownCask),
             Match(fragments: ["no casks found"], kind: .unknownCask),
@@ -313,7 +314,6 @@ nonisolated extension HomebrewCommandFailure {
             Match(fragments: ["already an app at"], kind: .appConflict),
             Match(fragments: ["conflicts with"], kind: .caskConflict),
             Match(fragments: ["refusing to uninstall"], kind: .caskDependency),
-            Match(fragments: ["refusing to load cask", "from untrusted tap"], kind: .untrustedTap),
             Match(
                 fragments: ["it seems there is already a ", " at '"],
                 kind: .artifactConflict

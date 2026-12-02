@@ -382,7 +382,7 @@ extension LocalHomebrewError {
                 )
             case .checksumMismatch:
                 return String(localized: .errorChecksumMismatch)
-            case .untrustedTap:
+            case .untrustedTap where args.first == "uninstall":
                 return String(
                     localized: """
                     Homebrew has lost its record of how this cask was installed, so it must load the cask file \

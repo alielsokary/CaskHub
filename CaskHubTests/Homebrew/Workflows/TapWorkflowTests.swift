@@ -113,6 +113,26 @@ final class TapWorkflowTests: XCTestCase {
         XCTAssertFalse(failure(["uninstall", "--cask", "lab421/tap/forel"]).message.contains("Refusing"))
     }
 
+    func test_untrusted_tap_refusal_outranks_the_purge_error_after_it_and_never_offers_uninstall_copy() {
+        let output = """
+            ==> Installing Cask dracula-macos-color-picker
+            Error: Refusing to load command dracula/install/dracula-yaml-json from untrusted tap dracula/install.
+            ==> Purging files for version latest of Cask dracula-macos-color-picker
+            Error: dracula/install/dracula-macos-color-picker: It seems the Generic Artifact source \
+            '/opt/homebrew/Caskroom/dracula-macos-color-picker/latest/macos-color-picker-main/Dracula.clr' is not there.
+            """
+        let arguments = ["install", "--cask", "dracula/install/dracula-macos-color-picker"]
+        let failure = CaskOperationFailureFactory.make(
+            from: LocalHomebrewError.brewCommandFailed(args: arguments, exitCode: 1, stderr: output),
+            strandedCopyExists: false
+        )
+
+        XCTAssertEqual(HomebrewCommandFailure(arguments: arguments, exitCode: 1, diagnostic: output).kind, .untrustedTap)
+        XCTAssertEqual(failure.recoveries, [])
+        XCTAssertFalse(failure.message.contains("Trust and Uninstall"))
+        XCTAssertTrue(failure.message.contains("Refusing to load command dracula/install/dracula-yaml-json"))
+    }
+
     func test_trust_and_uninstall_trusts_the_cask_before_uninstalling() async throws {
         let sut = makeSUT(indexes: [])
 
