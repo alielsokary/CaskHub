@@ -154,6 +154,7 @@ nonisolated extension HomebrewCommandFailure {
             ?? environmentKind(text: text)
             ?? downloadKind(text: text)
             ?? successfulInstallKind(arguments: arguments, text: text)
+            ?? firstMatch(in: text, [Match(fragments: ["permission denied @ apply2files"], kind: .filesystemPermissionDenied)])
             ?? (text.isBlank ? .noDiagnosticOutput : .unknown)
     }
 
@@ -285,6 +286,7 @@ nonisolated extension HomebrewCommandFailure {
             ),
             Match(fragments: ["reports different checksum"], kind: .checksumMismatch),
             Match(fragments: ["sha256 mismatch"], kind: .checksumMismatch),
+            Match(fragments: ["sha-256 mismatch"], kind: .checksumMismatch),
             Match(fragments: ["was not quarantined properly"], kind: .quarantineInvalid),
             Match(fragments: ["has been disabled"], kind: .caskDisabled)
         ])

@@ -122,6 +122,27 @@ extension AnalyticsTests {
     }
 
     @MainActor
+    func test_current_brew_checksum_and_apply_permission_failures_are_classified() async {
+        let checksum = await runFailingService(output: """
+            ==> Fetching downloads for: libreoffice
+
+            Error: libreoffice: SHA-256 mismatch
+            Expected: 0123
+              Actual: 4567
+                File: /Users/me/Library/Caches/Homebrew/downloads/abc--LibreOffice_26.8.3_MacOS_aarch64.dmg
+            To retry an incomplete download, remove the file above.
+            """)
+        XCTAssertEqual(lastSignal?.parameters["failureClass"], "checksum-mismatch")
+        XCTAssertEqual(checksum.capturedErrors.count, 1)
+
+        let permission = await runFailingService(
+            output: "Error: Permission denied @ apply2files - /usr/local/lib/docker/cli-plugins"
+        )
+        XCTAssertEqual(lastSignal?.parameters["failureClass"], "filesystem-permission-denied")
+        XCTAssertEqual(permission.capturedErrors.count, 1)
+    }
+
+    @MainActor
     func test_askpass_disk_full_is_reported() async {
         let crashSpy = await runFailingService(
             output: "",
