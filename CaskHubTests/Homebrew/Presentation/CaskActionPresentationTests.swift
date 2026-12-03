@@ -461,16 +461,18 @@ final class AdoptionViewRenderTests: XCTestCase {
 
 @MainActor
 final class FailureAlertWhileInactiveTests: XCTestCase {
-    func test_deferred_alert_runs_once_when_the_app_becomes_active() {
+    func test_deferred_alert_waits_for_a_window_not_just_activation_and_runs_once() {
         let center = NotificationCenter()
-        var runs = 0
+        let window = NSWindow()
+        var received: [NSWindow?] = []
 
-        CaskActionAlertFactory.whenActive(on: center) { runs += 1 }
-        XCTAssertEqual(runs, 0)
+        CaskActionAlertFactory.whenAWindowBecomesKey(on: center) { received.append($0) }
         center.post(name: NSApplication.didBecomeActiveNotification, object: nil)
-        center.post(name: NSApplication.didBecomeActiveNotification, object: nil)
+        XCTAssertTrue(received.isEmpty, "a Dock click activates CaskHub before it restores the minimized window")
+        center.post(name: NSWindow.didBecomeKeyNotification, object: window)
+        center.post(name: NSWindow.didBecomeKeyNotification, object: window)
 
-        XCTAssertEqual(runs, 1)
+        XCTAssertEqual(received, [window], "NSApp.keyWindow is still nil at this point, so the window comes from the notification")
     }
 
     func test_deferred_alert_is_dropped_once_the_failure_is_dismissed() throws {

@@ -196,12 +196,12 @@ enum CaskActionAlertFactory {
         service: LocalHomebrewService,
         in window: NSWindow?
     ) {
-        // AppKit has no window to attach a sheet to while CaskHub is in the background.
+        // No window to attach a sheet to while CaskHub is in the background or minimized.
         guard let window else {
             if !NSApp.isActive { NSApp.requestUserAttention(.informationalRequest) }
-            whenActive(on: service.notificationCenter) {
+            whenAWindowBecomesKey(on: service.notificationCenter) { window in
                 guard isPending(failure, for: cask, service: service) else { return }
-                presentError(failure, for: cask, service: service, in: NSApp.keyWindow ?? NSApp.mainWindow)
+                presentError(failure, for: cask, service: service, in: window)
             }
             return
         }
@@ -213,13 +213,15 @@ enum CaskActionAlertFactory {
         }
     }
 
-    static func whenActive(on center: NotificationCenter, _ action: @escaping @MainActor () -> Void) {
+    // NSApp.keyWindow is still nil while this notification is delivered; only its object is key yet.
+    static func whenAWindowBecomesKey(on center: NotificationCenter, _ action: @escaping @MainActor (NSWindow?) -> Void) {
         nonisolated(unsafe) var observer: NSObjectProtocol?
-        observer = center.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
+        observer = center.addObserver(forName: NSWindow.didBecomeKeyNotification, object: nil, queue: .main) { note in
             guard let token = observer else { return }
             observer = nil
             center.removeObserver(token)
-            MainActor.assumeIsolated { action() }
+            let window = note.object as? NSWindow
+            MainActor.assumeIsolated { action(window.map { $0.sheetParent ?? $0 }) }
         }
     }
 
