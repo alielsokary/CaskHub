@@ -59,6 +59,7 @@ nonisolated enum HomebrewFailureKind: String, Equatable, Sendable {
     case sudoWrongPassword = "sudo-wrong-password"
     case unknown
     case unknownCask = "unknown-cask"
+    case untrustedTap = "untrusted-tap"
     case upgradeRefused = "upgrade-refused"
     case xcodeLicenseNotAccepted = "xcode-license-not-accepted"
 
@@ -304,6 +305,7 @@ nonisolated extension HomebrewCommandFailure {
             return .adoptVersionMismatch
         }
         return firstMatch(in: text, [
+            Match(fragments: ["refusing to load ", "from untrusted tap"], kind: .untrustedTap),
             Match(fragments: ["is not there"], kind: .missingArtifactSource),
             Match(fragments: ["no cask with this name exists"], kind: .unknownCask),
             Match(fragments: ["no casks found"], kind: .unknownCask),
