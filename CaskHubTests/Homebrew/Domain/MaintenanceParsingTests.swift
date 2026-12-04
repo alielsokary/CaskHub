@@ -93,6 +93,13 @@ final class MaintenanceParsingTests: XCTestCase {
         XCTAssertEqual(MaintenanceVersion.normalized("4.6.15"), "4.6.15")
     }
 
+    func test_brew_version_is_the_word_after_homebrew() {
+        XCTAssertEqual(HomebrewVersionLoader.version(from: "Homebrew 7.0.18-53-g919b65b\n"), "7.0.18-53-g919b65b")
+        XCTAssertEqual(HomebrewVersionLoader.version(from: "Homebrew >=4.3.0 (shallow or no git repository)\n"), ">=4.3.0")
+        XCTAssertNil(MaintenanceVersion.isCurrent(local: ">=4.3.0", latest: "7.0.18"), "an unknown version never claims an update")
+        XCTAssertNil(HomebrewVersionLoader.version(from: ""))
+    }
+
     func test_version_comparison_covers_current_ahead_and_behind() {
         XCTAssertEqual(MaintenanceVersion.isCurrent(local: "4.6.15", latest: "4.6.15"), true)
         XCTAssertEqual(MaintenanceVersion.isCurrent(local: "6.0.18-29-ga2005e5", latest: "6.0.18"), true)

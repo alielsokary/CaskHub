@@ -42,9 +42,14 @@ nonisolated struct HomebrewVersionLoader: Sendable {
         guard let brewURL,
               let result = ProcessCapture.capture(brewURL, arguments: ["--version"]),
               result.status == 0,
-              let firstLine = result.output?.split(separator: "\n").first
+              let output = result.output
         else { return nil }
-        return firstLine.split(separator: " ").last.map(String.init)
+        return Self.version(from: output)
+    }
+
+    /// `Homebrew 7.0.18-53-g919b65b`; without a git checkout brew prints `Homebrew >=4.3.0 (shallow or no git repository)`.
+    static func version(from output: String) -> String? {
+        output.split(separator: "\n").first?.split(separator: " ").dropFirst().first.map(String.init)
     }
 }
 
