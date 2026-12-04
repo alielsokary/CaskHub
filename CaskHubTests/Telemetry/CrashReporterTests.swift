@@ -561,3 +561,27 @@ extension CrashReporterTests {
         XCTAssertEqual(CrashReporter.captureCounts.count, 2)
     }
 }
+
+final class SecureConnectionReportTests: XCTestCase {
+    func test_tls_failure_reports_as_a_network_issue_grouped_by_host() {
+        func tlsError(_ userInfo: [String: Any]) -> NSError {
+            let url = URL(string: "https://formulae.brew.sh/api/cask.json")!
+            return NSError(
+                domain: NSURLErrorDomain,
+                code: URLError.secureConnectionFailed.rawValue,
+                userInfo: userInfo.merging([NSURLErrorFailingURLErrorKey: url]) { $1 }
+            )
+        }
+        let dropped = tlsError(["_kCFStreamErrorCodeKey": -9816])
+        let intercepted = tlsError([NSUnderlyingErrorKey: NSError(
+            domain: "kCFErrorDomainCFNetwork", code: -1200, userInfo: ["_kCFNetworkCFStreamSSLErrorOriginalValue": -9802]
+        )])
+
+        let reported = SentryProvider.reportedError(dropped) as NSError
+        XCTAssertEqual(reported.domain, "Network.SecureConnectionFailed")
+        XCTAssertEqual(reported.userInfo[NSDebugDescriptionErrorKey] as? String, "formulae.brew.sh/api/cask.json · TLS -9816")
+        XCTAssertEqual(SentryProvider.fingerprint(for: dropped), ["Network.SecureConnectionFailed", "formulae.brew.sh"])
+        XCTAssertEqual(SecureConnectionFailure(intercepted)?.tags, ["url.host": "formulae.brew.sh", "url.tls_code": "-9802"])
+        XCTAssertNil(SecureConnectionFailure(URLError(.badURL)))
+    }
+}

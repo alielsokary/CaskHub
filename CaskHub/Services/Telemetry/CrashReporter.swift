@@ -305,14 +305,15 @@ final class SentryProvider: CrashReporterProvider {
     }
 
     func capture(_ error: Error, tags: [String: String]) {
+        let tls = SecureConnectionFailure(error)
         SentrySDK.capture(error: Self.reportedError(error)) { scope in
             if let fingerprint = Self.fingerprint(for: error) {
                 scope.setFingerprint(fingerprint)
             }
-            for (key, value) in tags {
+            for (key, value) in tags.merging(tls?.tags ?? [:], uniquingKeysWith: { $1 }) {
                 scope.setTag(value: value, key: key)
             }
-            if error is StrandedCopyDetected { scope.setLevel(.warning) }
+            if error is StrandedCopyDetected || tls != nil { scope.setLevel(.warning) }
             guard let localError = error as? LocalHomebrewError else { return }
             if let kind = localError.failureKind {
                 scope.setTag(value: kind.rawValue, key: "brew.failure_class")
@@ -333,6 +334,7 @@ final class SentryProvider: CrashReporterProvider {
     }
     /// Names the issue `Area.Class` (e.g. `Homebrew.AppConflict`) with `<command> · <brew's scrubbed Error line>`.
     static func reportedError(_ error: Error) -> any Error {
+        if let tls = SecureConnectionFailure(error) { return tls.reportedError }
         guard let localError = error as? LocalHomebrewError, let kind = localError.failureKind else { return error }
         let failure = localError.commandFailure
         let parts = if case let .appBundleNotFound(token) = localError {
@@ -346,6 +348,7 @@ final class SentryProvider: CrashReporterProvider {
     }
 
     static func fingerprint(for error: Error) -> [String]? {
+        if let tls = SecureConnectionFailure(error) { return tls.fingerprint }
         if let stranded = error as? StrandedCopyDetected {
             return [StrandedCopyDetected.errorDomain, stranded.subcommand, stranded.failureKind?.rawValue ?? "unknown"]
         }
@@ -374,6 +377,40 @@ final class SentryProvider: CrashReporterProvider {
 
     func pauseHangTracking() { SentrySDK.pauseAppHangTracking() }
     func resumeHangTracking() { SentrySDK.resumeAppHangTracking() }
+}
+
+/// TLS handshakes that fail on the user's network: VPNs, firewalls and TLS-inspecting proxies.
+nonisolated struct SecureConnectionFailure {
+    static let issueType = "Network.SecureConnectionFailed"
+    let host: String
+    let path: String
+    let tlsCode: Int?
+
+    init?(_ error: Error) {
+        let nsError = error as NSError
+        guard nsError.domain == NSURLErrorDomain,
+              nsError.code == URLError.secureConnectionFailed.rawValue,
+              let url = nsError.userInfo[NSURLErrorFailingURLErrorKey] as? URL,
+              let host = url.host()
+        else { return nil }
+        self.host = host
+        path = url.path()
+        let underlying = nsError.userInfo[NSUnderlyingErrorKey] as? NSError
+        tlsCode = (nsError.userInfo["_kCFStreamErrorCodeKey"]
+            ?? underlying?.userInfo["_kCFNetworkCFStreamSSLErrorOriginalValue"]) as? Int
+    }
+
+    var reportedError: NSError {
+        let detail = [host + path, tlsCode.map { "TLS \($0)" }].compactMap { $0 }.joined(separator: " · ")
+        return NSError(domain: Self.issueType, code: URLError.secureConnectionFailed.rawValue,
+                       userInfo: [NSDebugDescriptionErrorKey: detail])
+    }
+
+    var fingerprint: [String] { [Self.issueType, host] }
+
+    var tags: [String: String] {
+        ["url.host": host, "url.tls_code": tlsCode.map(String.init)].compactMapValues { $0 }
+    }
 }
 
 private struct SentrySpanHandle: CrashSpan {
