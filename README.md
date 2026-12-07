@@ -22,12 +22,12 @@
 CaskHub is 100% free and open source, no subscription, no premium tier, no ads, nothing.
 
 <p align="center">
-  <img width="49.5%" alt="CaskHub in the Standard look" src=".github/assets/caskhub-standard.png" /> <img width="49.5%" alt="CaskHub in the Classic look" src=".github/assets/caskhub-classic.png" />
+  <img width="1476" height="998" alt="caskhub-dark" src="https://github.com/user-attachments/assets/f834776d-e6bb-470f-a78a-8d7956ab2901" />
 </p>
 
 ## Install
 
-<a href="https://github.com/alielsokary/CaskHub/releases/download/0.10.0/CaskHub-0.10.0.zip"><img src=".github/assets/download-for-macos.png" alt="Download app for macOS" width="194"></a>
+<a href="https://github.com/alielsokary/CaskHub/releases/download/0.10.1/CaskHub-0.10.1.zip"><img src=".github/assets/download-for-macos.png" alt="Download app for macOS" width="194"></a>
 
 Or install with Homebrew:
 
