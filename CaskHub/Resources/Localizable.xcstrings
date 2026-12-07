@@ -323,6 +323,12 @@
             "value" : "Homebrew потерял запись о том, как был установлен этот cask, поэтому ему нужно загрузить файл cask из его tap, которому Homebrew не доверяет. «Доверять и удалить» позволит Homebrew загрузить его и завершить удаление."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Homebrew bu cask’in nasıl yüklendiğine dair kaydını kaybetti. Bu yüzden cask dosyasını, Homebrew’un güvenmediği tap’ından okuması gerekiyor. Güven ve Kaldır seçeneği, Homebrew’un dosyayı okuyup kaldırma işlemini tamamlamasını sağlar."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -349,6 +355,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Доверять и удалить"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güven ve Kaldır"
           }
         },
         "uk" : {
@@ -7049,6 +7061,12 @@
             "value" : "Подключение"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bağlanıyor"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11239,6 +11257,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mac App Store (приложение для iPhone/iPad)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac App Store (iPhone/iPad uygulaması)"
           }
         },
         "uk" : {
