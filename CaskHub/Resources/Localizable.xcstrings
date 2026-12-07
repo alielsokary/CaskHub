@@ -11770,7 +11770,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Instalada (%@)"
+            "value" : "Instalado (%@)"
           }
         },
         "ru" : {
@@ -21469,7 +21469,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "fijada en %@"
+            "value" : "fijada en la versión %@"
           }
         },
         "ru" : {
@@ -22652,7 +22652,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El conflicto es con %1$@, que podría ser una app necesaria. Adopta o repara esa app por separado en CaskHub y luego vuelve a intentar %2$@."
+            "value" : "El conflicto es con %1$@, que podría ser una app necesaria. Adopta o repara esa app por separado en CaskHub y luego vuelve a intentarlo con %2$@."
           }
         },
         "ru" : {
