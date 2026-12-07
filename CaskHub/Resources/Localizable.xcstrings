@@ -12851,7 +12851,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ tarihinde denetlendi"
+            "value" : "%@ denetlendi"
           }
         },
         "uk" : {
@@ -14045,7 +14045,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Koleksiyonunuz CaskFlow ile en son %@ tarihinde eşzamanlandı."
+            "value" : "Koleksiyonunuz CaskFlow ile en son %@ eşzamanlandı."
           }
         },
         "uk" : {
@@ -17683,7 +17683,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ tarihinde yoksayıldı"
+            "value" : "%@ yoksayıldı"
           }
         },
         "uk" : {
@@ -18355,7 +18355,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ tarihinde sabitlendi"
+            "value" : "%@ sürümünde sabitlendi"
           }
         },
         "uk" : {
@@ -19364,7 +19364,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Çakışma, gerekli olabilecek %1$@ uygulamasıyla ilgili. Bu uygulamayı CaskHub’da ayrı olarak yönetime alın veya onarın, ardından %2$@ işlemini yeniden deneyin."
+            "value" : "Çakışma, gerekli olabilecek %1$@ uygulamasıyla ilgili. Bu uygulamayı CaskHub’da ayrı olarak yönetime alın veya onarın, ardından %2$@ için tekrar deneyin."
           }
         },
         "zh-Hant" : {
