@@ -3,12 +3,30 @@
     <channel>
         <title>CaskHub</title>
         <item>
-            <title>0.10.1</title>
-            <pubDate>Fri, 27 Nov 2026 13:22:17 +0000</pubDate>
-            <sparkle:version>1100</sparkle:version>
-            <sparkle:shortVersionString>0.10.1</sparkle:shortVersionString>
+            <title>0.10.2</title>
+            <pubDate>Mon, 07 Dec 2026 14:18:58 +0000</pubDate>
+            <sparkle:version>1138</sparkle:version>
+            <sparkle:shortVersionString>0.10.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[## 0.10.1
+            <description sparkle:format="markdown"><![CDATA[## 0.10.2
+
+### What's New
+
+- Added Spanish localization, translated by @Martino1972
+- Added Turkish localization, translated by @yankikucuk
+
+### Improvements
+
+- Improved error messages when an install or uninstall fails because the disk is full or Homebrew folder permissions are wrong
+
+### Bug Fixes
+
+- Fixed install, update and uninstall failures going unseen while CaskHub was in the background or minimized. The alert now shows when you return, and the Dock icon bounces once
+- Fixed uninstalling an app from an untrusted tap after Homebrew lost its record of the install. The alert now offers Trust and Uninstall
+- Fixed App Store apps such as The Unarchiver showing as not installed
+- Fixed the Homebrew version reading "repository)" in the status bar and Settings when Homebrew has no git checkout
+
+## 0.10.1
 
 ### Improvements
 
@@ -67,14 +85,8 @@
 
 - Fixed an issue where CaskHub could quit unexpectedly when the Uninstall confirmation or an error alert opened on macOS 26 and later
 
-## 0.9.1
-
-### Bug Fixes
-
-- Fixed the sort and time period menus in the toolbar showing only icons on macOS 27
-
 ]]></description>
-            <enclosure url="https://github.com/alielsokary/CaskHub/releases/download/0.10.1/CaskHub-0.10.1.zip" length="8677947" type="application/octet-stream" sparkle:edSignature="UOOkEcy+j8PpecAgkhKs4FTaMI1949FTkOUNn7fg2OzIQQykaf3KCGVuYIT+bwXIYgsvJ3eEcE/u1I7yM5QxDg=="/>
+            <enclosure url="https://github.com/alielsokary/CaskHub/releases/download/0.10.2/CaskHub-0.10.2.zip" length="8741757" type="application/octet-stream" sparkle:edSignature="w9KuQ82ZrLzI47N9dzSGqUmc1CQawQO6avvnAsgnaPV2Wd1GOLNhuetqWr2t3Pqu+v99OeJBr125GEzkgns4Aw=="/>
         </item>
     </channel>
 </rss>
