@@ -19969,7 +19969,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se instalaron %1$lld de %2$lld; %3$lld fallaron."
+            "value" : "Instalados: %1$lld de %2$lld. Con errores: %3$lld."
           }
         },
         "ru" : {
@@ -20015,9 +20015,21 @@
           }
         },
         "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Instalar %lld nuevos"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Instalar %lld nuevo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Instalar %lld nuevos"
+                }
+              }
+            }
           }
         },
         "ru" : {
@@ -20207,9 +20219,21 @@
           }
         },
         "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld ya están en tu Mac, se omitieron"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ya está en tu Mac, se omitió"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ya están en tu Mac, se omitieron"
+                }
+              }
+            }
           }
         },
         "ru" : {
@@ -20351,9 +20375,21 @@
           }
         },
         "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld desactivados por Homebrew, no se pueden instalar"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld desactivado por Homebrew, no se puede instalar"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld desactivados por Homebrew, no se pueden instalar"
+                }
+              }
+            }
           }
         },
         "ru" : {
@@ -20399,9 +20435,21 @@
           }
         },
         "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld omitidos, su tap no está agregado"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld omitido, su tap no está agregado"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld omitidos, su tap no está agregado"
+                }
+              }
+            }
           }
         },
         "ru" : {
@@ -20879,9 +20927,21 @@
           }
         },
         "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld ignoradas"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ignorada"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ignoradas"
+                }
+              }
+            }
           }
         },
         "ru" : {
