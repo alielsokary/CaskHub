@@ -118,6 +118,7 @@ CaskHub speaks your language. Currently available in:
 - 🇨🇳 **繁體中文 (Traditional Chinese)** - translated by [@koala1023](https://github.com/koala1023)
 - 🇷🇺 **Русский (Russian)** - translated by [@gavrilyak201360-pixel](https://github.com/gavrilyak201360-pixel)
 - 🇺🇦 **Українська (Ukrainian)** - translated by [@Disconnecter](https://github.com/Disconnecter)
+- 🇹🇷 **Türkçe (Turkish)** - translated by [@yankikucuk](https://github.com/yankikucuk)
 
 macOS picks the language automatically from your system preferences; a per-app override is available under **System Settings → General → Language & Region → Applications**.
 

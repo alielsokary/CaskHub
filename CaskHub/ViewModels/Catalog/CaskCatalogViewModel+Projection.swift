@@ -56,12 +56,14 @@ extension CaskCatalogViewModel {
 
     func pinnableCasks(matching query: String) -> [Cask] {
         let query = query.trimmingCharacters(in: .whitespaces)
+        // Locale-free so a Turkish locale doesn't fold "I" to "ı".
+        let options: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive]
         return Self.sortedByName(librarySnapshot.homebrewInstalledCasks.filter { cask in
             localHomebrew.pinnedVersion(for: cask.reference) == nil
                 && !localState(for: cask).isZombie
                 && (query.isEmpty
-                    || cask.displayName.localizedStandardContains(query)
-                    || cask.token.localizedStandardContains(query))
+                    || cask.displayName.range(of: query, options: options) != nil
+                    || cask.token.range(of: query, options: options) != nil)
         })
     }
 
