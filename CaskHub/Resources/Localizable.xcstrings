@@ -371,6 +371,12 @@
     },
     "Homebrew has lost its record of how this cask was installed, so it must load the cask file from its tap, which Homebrew doesn't trust. Trust and Uninstall lets Homebrew load it to finish." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Homebrew ha perdido el registro de cómo se instaló este cask, así que debe cargar el archivo del cask desde su tap, en el que Homebrew no confía. Confiar y desinstalar permite que Homebrew lo cargue para terminar."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -405,6 +411,12 @@
     },
     "Trust and Uninstall" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confiar y desinstalar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13203,6 +13215,12 @@
     },
     "Mac App Store (iPhone/iPad app)" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac App Store (app para iPhone/iPad)"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
