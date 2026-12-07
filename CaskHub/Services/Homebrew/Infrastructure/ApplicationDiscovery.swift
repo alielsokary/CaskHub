@@ -200,7 +200,8 @@ nonisolated struct ApplicationOwnershipResolver: Sendable {
     }
 
     private static func normalizedApplicationName(_ name: String) -> String {
-        name.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current)
+        // A Turkish locale folds "I" to "ı", so bundle names fold without one.
+        name.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
     }
 }
 

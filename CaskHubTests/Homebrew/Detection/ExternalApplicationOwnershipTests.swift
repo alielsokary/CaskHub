@@ -55,6 +55,24 @@ final class ExternalApplicationOwnershipTests: XCTestCase {
         XCTAssertEqual(owners["raycast-glaze"], glaze)
     }
 
+    func test_app_name_match_ignores_dotted_i_case_in_every_locale() {
+        let application = makeDetectedApplication("Iina.app", id: "com.colliderli.iina")
+        let signature = ApplicationCaskSignature(
+            token: "iina",
+            appBundleNames: ["IINA.app"],
+            bundleIdentifiers: ["com.colliderli.iina"],
+            hintedBundleIdentifiers: []
+        )
+
+        let owners = ApplicationOwnershipResolver().resolve(
+            signatures: [signature],
+            applications: [application],
+            installedCasks: [:]
+        )
+
+        XCTAssertEqual(owners["iina"], application)
+    }
+
     func test_installed_cask_claims_shared_app_before_external_resolution() {
         let installed = LocalCaskInstallation(
             token: "raycast-glaze",
