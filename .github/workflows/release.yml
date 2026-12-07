@@ -122,5 +122,5 @@ jobs:
           SENTRY_ORG: caskhub
           SENTRY_PROJECT: "4511720485224543"
         run: |
-          curl -sL https://sentry.io/get-cli/ | bash
+          curl -sL https://sentry.io/get-cli/ | SENTRY_CLI_VERSION=3 bash
           Scripts/upload_dsyms.sh .build/release/CaskHub.xcarchive
