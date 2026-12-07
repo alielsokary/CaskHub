@@ -824,7 +824,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ viene de %@, no de Homebrew. Al instalarla, Homebrew confiará en este cask y le permitirá ejecutar código en esta Mac."
+            "value" : "%@ viene de %@, no de Homebrew. Al instalarla, Homebrew confiará en este cask y le permitirá ejecutar código en este Mac."
           }
         },
         "ru" : {
@@ -1584,7 +1584,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Al importar se instalan apps de estos taps. Pueden ejecutar código en esta Mac."
+            "value" : "Al importar se instalan apps de estos taps. Pueden ejecutar código en este Mac."
           }
         },
         "ru" : {
@@ -3788,7 +3788,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS solo permite que CaskHub modifique otras apps si le das el permiso de Gestión de apps, y adoptar %@ podría necesitarlo. Activa CaskHub en Configuración del Sistema → Privacidad y seguridad → Gestión de apps (también puede aparecer una notificación del sistema para hacerlo) y luego vuelve para continuar con la adopción."
+            "value" : "macOS solo permite que CaskHub modifique otras apps si le das el permiso de Gestión de las apps, y adoptar %@ podría necesitarlo. Activa CaskHub en Ajustes del Sistema → Privacidad y seguridad → Gestión de las apps (también puede aparecer una notificación del sistema para hacerlo) y luego vuelve para continuar con la adopción."
           }
         },
         "ru" : {
@@ -3836,7 +3836,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CaskHub usa Homebrew para instalar y gestionar apps, y parece que no está instalado en esta Mac. Instálalo desde brew.sh y luego vuelve. CaskHub lo detectará automáticamente."
+            "value" : "CaskHub usa Homebrew para instalar y gestionar apps, y parece que no está instalado en este Mac. Instálalo desde brew.sh y luego vuelve. CaskHub lo detectará automáticamente."
           }
         },
         "ru" : {
@@ -3980,7 +3980,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para eliminar los datos de la app se necesita Acceso total al disco, y CaskHub no lo tiene. Puedes dárselo en Configuración del Sistema, o desinstalar ahora y conservar los datos de la app."
+            "value" : "Para eliminar los datos de la app se necesita Acceso total al disco, y CaskHub no lo tiene. Puedes dárselo en Ajustes del Sistema, o desinstalar ahora y conservar los datos de la app."
           }
         },
         "ru" : {
@@ -4292,7 +4292,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gestión de apps"
+            "value" : "Gestión de las apps"
           }
         },
         "ru" : {
@@ -4332,7 +4332,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permiso de Gestión de apps"
+            "value" : "Permiso de Gestión de las apps"
           }
         },
         "ru" : {
@@ -8980,7 +8980,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS impidió que CaskHub modificara apps en tu Mac. Activa CaskHub en Configuración del Sistema → Privacidad y seguridad → Gestión de apps y vuelve a intentarlo."
+            "value" : "macOS impidió que CaskHub modificara apps en tu Mac. Activa CaskHub en Ajustes del Sistema → Privacidad y seguridad → Gestión de las apps y vuelve a intentarlo."
           }
         },
         "ru" : {
@@ -9172,7 +9172,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Homebrew no pudo eliminar los datos de esta app porque CaskHub no tiene Acceso total al disco. Es posible que la app ya se haya eliminado. Forzar desinstalación termina de desinstalarla y conserva los datos. Para eliminar los datos la próxima vez, activa CaskHub en Configuración del Sistema → Privacidad y seguridad → Acceso total al disco."
+            "value" : "Homebrew no pudo eliminar los datos de esta app porque CaskHub no tiene Acceso total al disco. Es posible que la app ya se haya eliminado. Forzar desinstalación termina de desinstalarla y conserva los datos. Para eliminar los datos la próxima vez, activa CaskHub en Ajustes del Sistema → Privacidad y seguridad → Acceso total al disco."
           }
         },
         "ru" : {
@@ -10164,7 +10164,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si Homebrew está fuera de /opt/homebrew o /usr/local, elige su ejecutable o su carpeta de instalación en la configuración de CaskHub."
+            "value" : "Si Homebrew está fuera de /opt/homebrew o /usr/local, elige su ejecutable o su carpeta de instalación en los ajustes de CaskHub."
           }
         },
         "ru" : {
@@ -10428,7 +10428,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Configuración del Sistema → Privacidad y seguridad → Gestión de apps y activa CaskHub. Luego vuelve a CaskHub; si había una adopción pendiente, puede continuar automáticamente."
+            "value" : "Abre Ajustes del Sistema → Privacidad y seguridad → Gestión de las apps y activa CaskHub. Luego vuelve a CaskHub; si había una adopción pendiente, puede continuar automáticamente."
           }
         },
         "ru" : {
@@ -10518,7 +10518,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Algunas operaciones de adopción y actualización necesitan reemplazar o modificar el paquete de otra app. macOS protege esos cambios con el permiso de Gestión de apps."
+            "value" : "Algunas operaciones de adopción y actualización necesitan reemplazar o modificar el paquete de otra app. macOS protege esos cambios con el permiso de Gestión de las apps."
           }
         },
         "ru" : {
@@ -10560,7 +10560,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Confirma que Homebrew esté instalado. Si usa un prefijo personalizado, selecciona esa ubicación en la configuración de Homebrew."
+            "value" : "Confirma que Homebrew esté instalado. Si usa un prefijo personalizado, selecciona esa ubicación en los ajustes de Homebrew."
           }
         },
         "ru" : {
@@ -10602,7 +10602,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Concede el permiso de Gestión de apps y vuelve a intentarlo. CaskHub solo lo pide cuando una operación puede modificar el paquete de otra app."
+            "value" : "Concede el permiso de Gestión de las apps y vuelve a intentarlo. CaskHub solo lo pide cuando una operación puede modificar el paquete de otra app."
           }
         },
         "ru" : {
@@ -11296,7 +11296,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Homebrew intentó ejecutar código para una arquitectura de procesador incorrecta. Selecciona la ruta de Homebrew compatible en Configuración e inténtalo de nuevo."
+            "value" : "Homebrew intentó ejecutar código para una arquitectura de procesador incorrecta. Selecciona la ruta de Homebrew compatible en Ajustes e inténtalo de nuevo."
           }
         },
         "ru" : {
@@ -11376,7 +11376,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se encontró Homebrew en esta Mac."
+            "value" : "No se encontró Homebrew en este Mac."
           }
         },
         "ru" : {
@@ -12578,7 +12578,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estándar se siente nativo de macOS. Clásico es cálido y divertido. Puedes cambiarlo cuando quieras en Configuración."
+            "value" : "Estándar se siente nativo de macOS. Clásico es cálido y divertido. Puedes cambiarlo cuando quieras en Ajustes."
           }
         },
         "tr" : {
@@ -12866,7 +12866,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir Configuración"
+            "value" : "Abrir Ajustes"
           }
         },
         "tr" : {
@@ -17718,7 +17718,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir configuración de Homebrew"
+            "value" : "Abrir ajustes de Homebrew"
           }
         },
         "ru" : {
@@ -17752,7 +17752,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir Configuración del Sistema"
+            "value" : "Abrir Ajustes del Sistema"
           }
         },
         "ru" : {
@@ -18911,7 +18911,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Necesario para adoptar o actualizar apps cuyos casks modifican el paquete de la app (si no, macOS impide que CaskHub modifique otras apps). Activa CaskHub en Configuración del Sistema → Privacidad y seguridad → Gestión de apps."
+            "value" : "Necesario para adoptar o actualizar apps cuyos casks modifican el paquete de la app (si no, macOS impide que CaskHub modifique otras apps). Activa CaskHub en Ajustes del Sistema → Privacidad y seguridad → Gestión de las apps."
           }
         },
         "ru" : {
@@ -18959,7 +18959,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solo es necesario para eliminar los datos de la app al desinstalarla. Sin este permiso, CaskHub desinstala la app y conserva sus datos. Activa CaskHub en Configuración del Sistema → Privacidad y seguridad → Acceso total al disco. Acceso total al disco también cubre Gestión de apps."
+            "value" : "Solo es necesario para eliminar los datos de la app al desinstalarla. Sin este permiso, CaskHub desinstala la app y conserva sus datos. Activa CaskHub en Ajustes del Sistema → Privacidad y seguridad → Acceso total al disco. Acceso total al disco también cubre Gestión de las apps."
           }
         },
         "ru" : {
@@ -19729,7 +19729,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Instala todos los casks que indica un Brewfile. Ideal para una Mac nueva."
+            "value" : "Instala todos los casks que indica un Brewfile. Ideal para un Mac nuevo."
           }
         },
         "ru" : {
@@ -20065,7 +20065,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No hay nada nuevo para instalar. Todo lo que figura ya está en esta Mac."
+            "value" : "No hay nada nuevo para instalar. Todo lo que figura ya está en este Mac."
           }
         },
         "ru" : {
@@ -22860,7 +22860,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta app no está disponible para la arquitectura de procesador o la versión de macOS de esta Mac."
+            "value" : "Esta app no está disponible para la arquitectura de procesador o la versión de macOS de este Mac."
           }
         },
         "ru" : {
@@ -22980,7 +22980,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta Mac necesita Homebrew para Apple Silicon. Elige /opt/homebrew/bin/brew en Configuración."
+            "value" : "Este Mac necesita Homebrew para Apple Silicon. Elige /opt/homebrew/bin/brew en Ajustes."
           }
         },
         "ru" : {
@@ -23020,7 +23020,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta Mac necesita Homebrew para Intel. Elige /usr/local/bin/brew en Configuración."
+            "value" : "Este Mac necesita Homebrew para Intel. Elige /usr/local/bin/brew en Ajustes."
           }
         },
         "ru" : {
