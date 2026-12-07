@@ -37,7 +37,7 @@ final class LocalHomebrewService {
         = { FullDiskAccessPermission.probe() }
 
     @ObservationIgnored private var activationObserver: (any NSObjectProtocol)?
-    @ObservationIgnored private let notificationCenter: NotificationCenter
+    @ObservationIgnored let notificationCenter: NotificationCenter
 
     @ObservationIgnored let operationStore: CaskOperationStore
 
@@ -147,7 +147,12 @@ final class LocalHomebrewService {
             askpassProvider: dependencies.askpassProvider,
             fileManager: dependencies.fileManager,
             lanes: lanes,
-            fetchStallTimeout: dependencies.fetchStallTimeout
+            fetchStallTimeout: dependencies.fetchStallTimeout,
+            lockWait: BrewLockWait(
+                interval: dependencies.brewLockRetryInterval,
+                limit: dependencies.brewLockWaitLimit,
+                operationStore: operationStore
+            )
         )
         pinCommands = HomebrewPinCommands(
             commandExecutor: commandExecutor,

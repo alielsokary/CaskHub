@@ -59,6 +59,7 @@ nonisolated enum HomebrewFailureKind: String, Equatable, Sendable {
     case sudoWrongPassword = "sudo-wrong-password"
     case unknown
     case unknownCask = "unknown-cask"
+    case untrustedTap = "untrusted-tap"
     case upgradeRefused = "upgrade-refused"
     case xcodeLicenseNotAccepted = "xcode-license-not-accepted"
 
@@ -69,14 +70,11 @@ nonisolated enum HomebrewFailureKind: String, Equatable, Sendable {
     /// Conditions whose normal cause is outside CaskHub.
     var isNormallyExternal: Bool {
         switch self {
-        case .checksumMismatch,
-             .dmgReadOnly,
-             .homebrewRuntimeIncompatible,
+        case .dmgReadOnly,
              .networkFailure,
              .platformUnsupported,
              .quarantineInvalid,
              .requireSHAPolicy,
-             .storageFull,
              .sudoNotAdmin,
              .sudoPolicyDenied:
             true
@@ -132,31 +130,6 @@ nonisolated struct HomebrewCommandFailure: Equatable, Sendable {
     var subcommand: String? {
         arguments.first
     }
-
-    var stableFingerprint: [String]? {
-        guard let subcommand else { return nil }
-        return ["brewCommandFailed", subcommand, kind.rawValue]
-    }
-
-    var diagnosticBucket: String? {
-        guard kind == .unknown else { return nil }
-        return HomebrewDiagnosticRedactor.bucket(diagnostic, token: redactedName)
-    }
-
-    var diagnosticReport: (headline: String, text: String)? { kind == .unknown ? HomebrewDiagnosticRedactor.report(diagnostic) : nil }
-
-    private var redactedName: String? {
-        arguments.first == "untap" ? arguments.last : arguments.drop(while: { $0 != "--cask" }).dropFirst().first
-    }
-
-    var rateLimitSignature: String {
-        var components = stableFingerprint
-            ?? ["brewCommandFailed", "missing-subcommand", kind.rawValue]
-        if let diagnosticBucket {
-            components.append("bucket-\(diagnosticBucket)")
-        }
-        return components.joined(separator: ":")
-    }
 }
 
 nonisolated extension HomebrewCommandFailure {
@@ -182,6 +155,7 @@ nonisolated extension HomebrewCommandFailure {
             ?? environmentKind(text: text)
             ?? downloadKind(text: text)
             ?? successfulInstallKind(arguments: arguments, text: text)
+            ?? firstMatch(in: text, [Match(fragments: ["permission denied @ apply2files"], kind: .filesystemPermissionDenied)])
             ?? (text.isBlank ? .noDiagnosticOutput : .unknown)
     }
 
@@ -254,6 +228,7 @@ nonisolated extension HomebrewCommandFailure {
             return .brewArchitectureMismatch
         }
         return firstMatch(in: text, [
+            Match(fragments: ["another `brew ", "process is already running"], kind: .brewBusy), // beats the Ruby line it causes
             Match(fragments: ["failed to download ruby"], kind: .portableRubyUnavailable),
             Match(
                 fragments: ["failed to upgrade homebrew portable ruby"],
@@ -312,6 +287,7 @@ nonisolated extension HomebrewCommandFailure {
             ),
             Match(fragments: ["reports different checksum"], kind: .checksumMismatch),
             Match(fragments: ["sha256 mismatch"], kind: .checksumMismatch),
+            Match(fragments: ["sha-256 mismatch"], kind: .checksumMismatch),
             Match(fragments: ["was not quarantined properly"], kind: .quarantineInvalid),
             Match(fragments: ["has been disabled"], kind: .caskDisabled)
         ])
@@ -328,6 +304,7 @@ nonisolated extension HomebrewCommandFailure {
             return .adoptVersionMismatch
         }
         return firstMatch(in: text, [
+            Match(fragments: ["refusing to load ", "from untrusted tap"], kind: .untrustedTap),
             Match(fragments: ["is not there"], kind: .missingArtifactSource),
             Match(fragments: ["no cask with this name exists"], kind: .unknownCask),
             Match(fragments: ["no casks found"], kind: .unknownCask),
@@ -371,6 +348,8 @@ nonisolated extension HomebrewCommandFailure {
                 kind: .downloadCacheRace
             ),
             Match(fragments: ["no space left on device"], kind: .storageFull),
+            Match(fragments: ["not enough disk space to extract"], kind: .storageFull),
+            Match(fragments: ["could not write download", "failure writing output to destination"], kind: .storageFull),
             Match(
                 fragments: ["permission denied", "/private/tmp/homebrew"],
                 kind: .filesystemPermissionDenied

@@ -62,7 +62,7 @@ nonisolated struct CaskLocalStateResolver: Sendable {
 
         return matchingNames.contains { appName in
             snapshot.macAppStoreBundleIdentifiers[appName]?.contains {
-                storeBundleIdentifier($0, matches: cask)
+                storeBundleIdentifier($0, isIPhoneIPadApp: false, matches: cask)
             } == true
         }
     }
@@ -137,6 +137,7 @@ nonisolated struct CaskLocalStateResolver: Sendable {
             isOutdated: outdated,
             isZombie: isZombie(cask),
             canOpen: canOpen(cask),
+            isIPhoneIPadApp: source == .macAppStore && macAppStoreApplication(for: cask)?.isIPhoneIPadApp == true,
             retirement: cask.retirement(for: platform),
             foreignInstallationSource: snapshot.foreignInstallationSource(for: cask.reference)
         )
@@ -229,7 +230,7 @@ nonisolated struct CaskLocalStateResolver: Sendable {
         }
     }
 
-    private func launchableBundleNames(for cask: Cask) -> [String] {
+    func launchableBundleNames(for cask: Cask) -> [String] {
         let receiptNames = snapshot.installation(for: cask.reference)?.appBundleNames ?? []
         return receiptNames + externalBundleNameCandidates(for: cask)
     }
@@ -261,21 +262,25 @@ nonisolated struct CaskLocalStateResolver: Sendable {
                 guard let bundleIdentifier = application.bundleIdentifier else {
                     return false
                 }
-                return storeBundleIdentifier(bundleIdentifier, matches: cask)
+                return storeBundleIdentifier(bundleIdentifier, isIPhoneIPadApp: application.isIPhoneIPadApp, matches: cask)
             }
     }
 
     private func storeBundleIdentifier(
         _ identifier: String,
+        isIPhoneIPadApp: Bool,
         matches cask: Cask
     ) -> Bool {
+        let hinted = cask.catalogPackageProducts == nil
+            && ApplicationIdentityMatcher.applicationBundleIdentifier(identifier, matchesAny: cask.bundleIdentifierHints)
         if !cask.storeBundleIdentifiers.isEmpty {
-            return ApplicationIdentityMatcher.applicationBundleIdentifier(
+            return hinted || ApplicationIdentityMatcher.storeApplication(
                 identifier,
+                isIPhoneIPadApp: isIPhoneIPadApp,
                 matchesAny: cask.storeBundleIdentifiers
             )
         }
-        return cask.hasPackageArtifact && cask.catalogPackageProducts == nil && ApplicationIdentityMatcher.bundleIdentifier(
+        return hinted || cask.hasPackageArtifact && cask.catalogPackageProducts == nil && ApplicationIdentityMatcher.bundleIdentifier(
             identifier,
             matchesPackageIdentifiers: cask.packageIdentifiers
         )
