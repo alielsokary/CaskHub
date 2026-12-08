@@ -27,7 +27,7 @@ CaskHub is 100% free and open source, no subscription, no premium tier, no ads, 
 
 ## Install
 
-<a href="https://github.com/alielsokary/CaskHub/releases/download/0.10.1/CaskHub-0.10.1.zip"><img src=".github/assets/download-for-macos.png" alt="Download app for macOS" width="194"></a>
+<a href="https://github.com/alielsokary/CaskHub/releases/download/0.10.2/CaskHub-0.10.2.zip"><img src=".github/assets/download-for-macos.png" alt="Download app for macOS" width="194"></a>
 
 Or install with Homebrew:
 
@@ -118,6 +118,8 @@ CaskHub speaks your language. Currently available in:
 - 🇨🇳 **繁體中文 (Traditional Chinese)** - translated by [@koala1023](https://github.com/koala1023)
 - 🇷🇺 **Русский (Russian)** - translated by [@gavrilyak201360-pixel](https://github.com/gavrilyak201360-pixel)
 - 🇺🇦 **Українська (Ukrainian)** - translated by [@Disconnecter](https://github.com/Disconnecter)
+- 🇹🇷 **Türkçe (Turkish)** - translated by [@yankikucuk](https://github.com/yankikucuk)
+- 🇪🇸 **Español (Spanish)** - translated by [@Martino1972](https://github.com/Martino1972)
 
 macOS picks the language automatically from your system preferences; a per-app override is available under **System Settings → General → Language & Region → Applications**.
 

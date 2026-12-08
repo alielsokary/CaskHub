@@ -5,6 +5,24 @@ release body, and the five most recent entries become the Sparkle update dialog
 notes (see `.claude/skills/release-notes`).
 Releases before 0.6.4 are on the [releases page](https://github.com/alielsokary/CaskHub/releases).
 
+## 0.10.2 — 2026-12-07
+
+### What's New
+
+- Added Spanish localization, translated by @Martino1972
+- Added Turkish localization, translated by @yankikucuk
+
+### Improvements
+
+- Improved error messages when an install or uninstall fails because the disk is full or Homebrew folder permissions are wrong
+
+### Bug Fixes
+
+- Fixed install, update and uninstall failures going unseen while CaskHub was in the background or minimized. The alert now shows when you return, and the Dock icon bounces once
+- Fixed uninstalling an app from an untrusted tap after Homebrew lost its record of the install. The alert now offers Trust and Uninstall
+- Fixed App Store apps such as The Unarchiver showing as not installed
+- Fixed the Homebrew version reading "repository)" in the status bar and Settings when Homebrew has no git checkout
+
 ## 0.10.1 — 2026-11-27
 
 ### Improvements
