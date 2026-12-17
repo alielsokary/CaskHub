@@ -14,7 +14,7 @@ struct SaveCaskButton: View {
     @Environment(LocalHomebrewService.self) private var localHomebrew
 
     private var isSaved: Bool {
-        localHomebrew.savedCasks.references.contains(cask.reference)
+        localHomebrew.savedCasks.isSaved(cask.reference)
     }
 
     private var label: LocalizedStringKey {

@@ -57,14 +57,51 @@ final class SavedCasksTests: XCTestCase {
         XCTAssertEqual(vm.filteredCasks.map(\.token), ["alpha", "charlie"])
         XCTAssertEqual(vm.savedCasks.count, 2)
         XCTAssertEqual(
-            LocalHomebrewService(defaults: defaults).savedCasks.references, ["alpha", "charlie"],
+            Set(LocalHomebrewService(defaults: defaults).savedCasks.savedDates.keys), ["alpha", "charlie"],
             "saved list survives relaunch"
         )
 
         local.savedCasks.setSaved("alpha", false)
 
         XCTAssertEqual(vm.filteredCasks.map(\.token), ["charlie"])
-        XCTAssertEqual(LocalHomebrewService(defaults: defaults).savedCasks.references, ["charlie"])
+        XCTAssertEqual(Set(LocalHomebrewService(defaults: defaults).savedCasks.savedDates.keys), ["charlie"])
+    }
+
+    func test_saved_page_lists_the_most_recently_saved_first() async {
+        let defaults = makeScratchDefaults("saved-recent")
+        let now = Date()
+        defaults.set(
+            [
+                "alpha": now.addingTimeInterval(-300),
+                "bravo": now.addingTimeInterval(-100),
+                "charlie": now.addingTimeInterval(-200)
+            ],
+            forKey: "savedCaskReferences"
+        )
+        let (vm, local) = await makeSavedSUT(defaults: defaults)
+
+        XCTAssertEqual(vm.sortOption, .recentlySaved)
+        XCTAssertEqual(vm.filteredCasks.map(\.token), ["bravo", "charlie", "alpha"])
+
+        local.savedCasks.setSaved("alpha", false)
+        XCTAssertEqual(vm.filteredCasks.map(\.token), ["bravo", "charlie"])
+        local.savedCasks.setSaved("alpha", true)
+
+        XCTAssertEqual(vm.filteredCasks.map(\.token), ["alpha", "bravo", "charlie"], "saving again moves it to the top")
+    }
+
+    func test_saves_stored_as_a_plain_list_carry_over_behind_newer_saves() async {
+        let defaults = makeScratchDefaults("saved-legacy")
+        defaults.set(["charlie", "alpha"], forKey: "savedCaskReferences")
+        let (vm, local) = await makeSavedSUT(defaults: defaults)
+        XCTAssertEqual(vm.filteredCasks.map(\.token), ["alpha", "charlie"])
+
+        local.savedCasks.setSaved("bravo", true)
+
+        XCTAssertEqual(vm.filteredCasks.map(\.token), ["bravo", "alpha", "charlie"])
+        XCTAssertEqual(
+            Set(LocalHomebrewService(defaults: defaults).savedCasks.savedDates.keys), ["alpha", "bravo", "charlie"]
+        )
     }
 
     func test_saved_references_missing_from_the_catalog_are_not_listed_or_counted() async {
@@ -75,7 +112,7 @@ final class SavedCasksTests: XCTestCase {
 
         XCTAssertEqual(vm.savedCasks.map(\.token), ["bravo"])
         XCTAssertEqual(vm.filteredCasks.map(\.token), ["bravo"])
-        XCTAssertTrue(local.savedCasks.references.contains("ghost-app"), "a cask that returns to the catalog is still saved")
+        XCTAssertTrue(local.savedCasks.isSaved("ghost-app"), "a cask that returns to the catalog is still saved")
     }
 
     func test_saved_page_search_only_matches_saved_casks() async {
@@ -108,7 +145,7 @@ final class SavedCasksTests: XCTestCase {
 
         local.savedCasks.setSaved("user/tap/foo", false)
         XCTAssertEqual(vm.filteredCasks.map(\.id), ["foo"])
-        XCTAssertEqual(LocalHomebrewService(defaults: local.defaults).savedCasks.references, ["foo"])
+        XCTAssertEqual(Set(LocalHomebrewService(defaults: local.defaults).savedCasks.savedDates.keys), ["foo"])
     }
 
     func test_a_saved_cask_stays_on_the_saved_page_once_installed() async throws {

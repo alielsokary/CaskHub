@@ -62,6 +62,7 @@ nonisolated struct CatalogFilteredProjectionInput {
     let searchKeys: [String: String]
     let nameRanks: [String: Int]
     let savedCasks: [Cask]
+    let savedDates: [String: Date]
 }
 
 private nonisolated struct LibraryMembership {
@@ -257,15 +258,9 @@ nonisolated enum CatalogProjector {
         case .nameZA:
             return casks.sorted { nameAscending($1, $0, ranks: input.nameRanks) }
         case .recentlyInstalled:
-            return casks.sorted { lhs, rhs in
-                let lhsDate = input.installedDates[lhs.token]
-                let rhsDate = input.installedDates[rhs.token]
-                if lhsDate != rhsDate {
-                    if let lhsDate, let rhsDate { return lhsDate > rhsDate }
-                    return lhsDate != nil
-                }
-                return nameAscending(lhs, rhs, ranks: input.nameRanks)
-            }
+            return newestFirst(casks, ranks: input.nameRanks) { input.installedDates[$0.token] }
+        case .recentlySaved:
+            return newestFirst(casks, ranks: input.nameRanks) { input.savedDates[$0.reference] }
         case .newest:
             return sortedByNewest(casks, addedDates: input.addedDates)
         case .oldest:
@@ -273,6 +268,23 @@ nonisolated enum CatalogProjector {
                 (input.addedDates[$0.token] ?? "9999")
                     < (input.addedDates[$1.token] ?? "9999")
             }
+        }
+    }
+
+    /// Undated casks follow dated ones; equal dates fall back to name order.
+    private static func newestFirst(
+        _ casks: [Cask],
+        ranks: [String: Int],
+        date: (Cask) -> Date?
+    ) -> [Cask] {
+        casks.sorted { lhs, rhs in
+            let lhsDate = date(lhs)
+            let rhsDate = date(rhs)
+            if lhsDate != rhsDate {
+                if let lhsDate, let rhsDate { return lhsDate > rhsDate }
+                return lhsDate != nil
+            }
+            return nameAscending(lhs, rhs, ranks: ranks)
         }
     }
 

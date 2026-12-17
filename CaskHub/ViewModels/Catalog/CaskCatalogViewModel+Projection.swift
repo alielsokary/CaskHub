@@ -50,7 +50,7 @@ extension CaskCatalogViewModel {
 
     /// Saved casks still in the catalog, in a stable order so equal sort keys never reshuffle.
     var savedCasks: [Cask] {
-        localHomebrew.savedCasks.references
+        localHomebrew.savedCasks.savedDates.keys
             .compactMap { catalog.byReference[$0] }
             .sorted { $0.reference < $1.reference }
     }
@@ -247,7 +247,7 @@ extension CaskCatalogViewModel {
 
     private var sortUsesNameRanks: Bool {
         switch sortOption {
-        case .nameAZ, .nameZA, .recentlyInstalled: return true
+        case .nameAZ, .nameZA, .recentlyInstalled, .recentlySaved: return true
         case .mostPopular, .newest, .oldest: return false
         }
     }
@@ -286,7 +286,7 @@ extension CaskCatalogViewModel {
             selectedSidebar: selectedSidebar,
             searchText: appliedSearchText,
             sortOption: sortOption,
-            savedReferences: showsSaved ? localHomebrew.savedCasks.references : []
+            savedDates: showsSaved ? localHomebrew.savedCasks.savedDates : [:]
         )
     }
 
@@ -312,7 +312,8 @@ extension CaskCatalogViewModel {
                 .compactMapValues(\.installedAt),
             searchKeys: appliedSearchText.isEmpty ? [:] : searchKeys,
             nameRanks: sortUsesNameRanks ? nameRanks : [:],
-            savedCasks: showsSaved ? savedCasks : []
+            savedCasks: showsSaved ? savedCasks : [],
+            savedDates: showsSaved ? localHomebrew.savedCasks.savedDates : [:]
         )
     }
 }

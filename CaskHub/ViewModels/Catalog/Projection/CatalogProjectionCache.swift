@@ -67,7 +67,7 @@ struct FilteredCatalogCacheKey: Equatable {
     let searchText: String
     let sortOption: SortOption
     /// Empty off the Saved page, so toggling a save never invalidates other pages' results.
-    let savedReferences: Set<String>
+    let savedDates: [String: Date]
 }
 
 nonisolated struct CategoryPresentationCacheKey: Equatable, Sendable {

@@ -278,6 +278,8 @@ private extension ContentView {
         switch selectedSidebar {
         case .library(.installed):
             return SortOption.installed
+        case .library(.saved):
+            return SortOption.saved
         case .discover(.recentlyAdded):
             return SortOption.standard + [.oldest, .newest]
         default:

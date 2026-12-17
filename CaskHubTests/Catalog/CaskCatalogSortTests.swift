@@ -94,7 +94,8 @@ final class CaskCatalogSortTests: XCTestCase {
             installedDates: [:],
             searchKeys: [:],
             nameRanks: [:],
-            savedCasks: []
+            savedCasks: [],
+            savedDates: [:]
         ))
 
         XCTAssertEqual(library.installedCasks.map(\.token), ["installed", "adoptable"])
