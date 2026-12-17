@@ -80,16 +80,16 @@ struct CaskCardView: View {
 
             Spacer(minLength: 4)
 
-            VStack(spacing: 8) {
-                HStack(spacing: 8) {
-                    SaveCaskButton(cask: cask)
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                SaveCaskButton(cask: cask)
+                VStack(spacing: 8) {
                     infoButton
-                }
-                if showsTapBadges, let tap = cask.thirdPartyTap {
-                    TapBadge(tap: tap)
-                }
-                if let retirement = cardState.retirement {
-                    RetirementBadge(retirement: retirement, isInstalled: cardState.isHomebrewInstalled)
+                    if showsTapBadges, let tap = cask.thirdPartyTap {
+                        TapBadge(tap: tap)
+                    }
+                    if let retirement = cardState.retirement {
+                        RetirementBadge(retirement: retirement, isInstalled: cardState.isHomebrewInstalled)
+                    }
                 }
             }
         }
