@@ -93,7 +93,7 @@ struct SidebarView: View {
     // MARK: - Rows
 
     static func libraryRows(showTaps: Bool) -> [SidebarSelection] {
-        [.library(.installed), .library(.updates), .library(.saved)] + (showTaps ? [.library(.taps)] : [])
+        [.library(.installed), .library(.updates)] + (showTaps ? [.library(.taps)] : []) + [.library(.saved)]
     }
 
     static func manageRows(showAdopt: Bool) -> [SidebarSelection] {

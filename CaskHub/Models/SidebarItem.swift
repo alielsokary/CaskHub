@@ -43,8 +43,8 @@ enum DiscoverItem: String, CaseIterable, Identifiable {
 enum LibraryItem: String, CaseIterable, Identifiable {
     case installed = "Installed"
     case updates = "Updates"
-    case saved = "Saved"
     case taps = "Taps"
+    case saved = "Saved"
     case adopt = "Adopt Apps"
 
     var id: String {
@@ -56,8 +56,8 @@ enum LibraryItem: String, CaseIterable, Identifiable {
         switch self {
         case .installed: return String(localized: .sidebarInstalled)
         case .updates: return String(localized: .sidebarUpdates)
-        case .saved: return String(localized: "Saved")
         case .taps: return String(localized: "Taps")
+        case .saved: return String(localized: "Saved")
         case .adopt: return String(localized: "Adopt Apps")
         }
     }
@@ -66,8 +66,8 @@ enum LibraryItem: String, CaseIterable, Identifiable {
         switch self {
         case .installed: return "arrow.down.to.line"
         case .updates: return "arrow.triangle.2.circlepath"
-        case .saved: return "bookmark"
         case .taps: return "spigot"
+        case .saved: return "bookmark"
         case .adopt: return "tray.and.arrow.down"
         }
     }
