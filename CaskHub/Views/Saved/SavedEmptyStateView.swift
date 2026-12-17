@@ -19,7 +19,7 @@ struct SavedEmptyStateView: View {
             Text("Nothing saved yet")
                 .font(CHType.section)
                 .foregroundStyle(Color.chTextTitle)
-            Text("Tap the bookmark on any app to keep it here for later.")
+            Text("Click the bookmark on any app to keep it here for later.")
                 .font(CHType.body)
                 .foregroundStyle(Color.chTextBody)
                 .multilineTextAlignment(.center)
