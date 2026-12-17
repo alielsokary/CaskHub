@@ -90,12 +90,16 @@ final class SavedCasksTests: XCTestCase {
         let (vm, _) = await makeSavedSUT(local: local)
         renderInWindow(vm, categories: categories, local: local)
 
+        let storedViewMode = UserDefaults.standard.string(forKey: "viewMode")
+        addTeardownBlock { @MainActor in
+            UserDefaults.standard.set(storedViewMode, forKey: "viewMode")
+        }
+
         local.setSaved("alpha", true)
         for mode in [ViewMode.grid, .list] {
             UserDefaults.standard.set(mode.rawValue, forKey: "viewMode")
             let window = renderInWindow(vm, categories: categories, local: local)
             XCTAssertNotNil(window.contentView)
         }
-        UserDefaults.standard.removeObject(forKey: "viewMode")
     }
 }
