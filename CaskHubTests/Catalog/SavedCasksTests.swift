@@ -90,20 +90,6 @@ final class SavedCasksTests: XCTestCase {
         XCTAssertEqual(vm.filteredCasks.map(\.token), ["alpha", "bravo", "charlie"], "saving again moves it to the top")
     }
 
-    func test_saves_stored_as_a_plain_list_carry_over_behind_newer_saves() async {
-        let defaults = makeScratchDefaults("saved-legacy")
-        defaults.set(["charlie", "alpha"], forKey: "savedCaskReferences")
-        let (vm, local) = await makeSavedSUT(defaults: defaults)
-        XCTAssertEqual(vm.filteredCasks.map(\.token), ["alpha", "charlie"])
-
-        local.savedCasks.setSaved("bravo", true)
-
-        XCTAssertEqual(vm.filteredCasks.map(\.token), ["bravo", "alpha", "charlie"])
-        XCTAssertEqual(
-            Set(LocalHomebrewService(defaults: defaults).savedCasks.savedDates.keys), ["alpha", "bravo", "charlie"]
-        )
-    }
-
     func test_saved_references_missing_from_the_catalog_are_not_listed_or_counted() async {
         let (vm, local) = await makeSavedSUT()
 

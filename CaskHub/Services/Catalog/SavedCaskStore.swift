@@ -19,10 +19,7 @@ final class SavedCaskStore {
 
     init(defaults: UserDefaults) {
         self.defaults = defaults
-        let stored = defaults.object(forKey: Self.key)
-        // Pre-release builds stored a plain reference list without dates.
-        savedDates = stored as? [String: Date]
-            ?? Dictionary((stored as? [String] ?? []).map { ($0, Date.distantPast) }) { first, _ in first }
+        savedDates = defaults.dictionary(forKey: Self.key) as? [String: Date] ?? [:]
     }
 
     func isSaved(_ reference: String) -> Bool {
