@@ -31,7 +31,11 @@ extension ContentView {
         if selectedSidebar == .library(.taps) {
             tapsContent
         } else if selectedSidebar == .library(.saved), viewModel.savedCasks.isEmpty {
-            SavedEmptyStateView()
+            LibraryEmptyStateView(
+                icon: LibraryItem.saved.icon,
+                title: "Nothing saved yet",
+                message: "Click the bookmark on any app to keep it here for later."
+            ) {}
         } else {
             switch viewMode {
             case .grid:

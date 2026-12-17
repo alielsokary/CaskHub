@@ -19,12 +19,11 @@
 		CA7AAE608EBE151203B74B40 /* TrustInstallPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7AEF232C4D8E87EF112ECF /* TrustInstallPrompt.swift */; };
 		CA7A2E6A94E9F82E4CBA6FC5 /* AddTapSheetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7A09AFB67A0901D901B930 /* AddTapSheetTests.swift */; };
 		CA7A3B60B96C269271BAAED1 /* ContentView+Taps.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7AB5D71D34E4EB0C77940D /* ContentView+Taps.swift */; };
-		CA7AD1CF9F056DE3402CCD25 /* TapsEmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7A760067F0AFD41BAEDA64 /* TapsEmptyStateView.swift */; };
+		CA7AD1CF9F056DE3402CCD25 /* LibraryEmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7A760067F0AFD41BAEDA64 /* LibraryEmptyStateView.swift */; };
 		CA7AFEF9659FED9683868983 /* TapSectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7AADB35AE469865D1EB3EE /* TapSectionHeader.swift */; };
 		CA7AAD492A2AA6A009BF06D4 /* TapsViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7A1DE485339CDD41144EC1 /* TapsViewTests.swift */; };
 		CA7AB3A9F99766591C19FAC9 /* TapChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7A397095B2A9A16BD0D0B7 /* TapChip.swift */; };
 		5AFE00000000000000000001 /* SaveCaskButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AFE00000000000000000002 /* SaveCaskButton.swift */; };
-		5AFE00000000000000000003 /* SavedEmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AFE00000000000000000004 /* SavedEmptyStateView.swift */; };
 		5AFE00000000000000000006 /* SavedCasksTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AFE00000000000000000007 /* SavedCasksTests.swift */; };
 		C0F1E0000000000000000010 /* HoverHint.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0F1E0000000000000000020 /* HoverHint.swift */; };
 		CA7A082722C6593FFB7E9750 /* CaskCatalogViewModel+Taps.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7AF9684A4D41339F4A2C52 /* CaskCatalogViewModel+Taps.swift */; };
@@ -284,12 +283,11 @@
 		CA7AEF232C4D8E87EF112ECF /* TrustInstallPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrustInstallPrompt.swift; sourceTree = "<group>"; };
 		CA7A09AFB67A0901D901B930 /* AddTapSheetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTapSheetTests.swift; sourceTree = "<group>"; };
 		CA7AB5D71D34E4EB0C77940D /* ContentView+Taps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ContentView+Taps.swift"; sourceTree = "<group>"; };
-		CA7A760067F0AFD41BAEDA64 /* TapsEmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapsEmptyStateView.swift; sourceTree = "<group>"; };
+		CA7A760067F0AFD41BAEDA64 /* LibraryEmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryEmptyStateView.swift; sourceTree = "<group>"; };
 		CA7AADB35AE469865D1EB3EE /* TapSectionHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapSectionHeader.swift; sourceTree = "<group>"; };
 		CA7A1DE485339CDD41144EC1 /* TapsViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapsViewTests.swift; sourceTree = "<group>"; };
 		CA7A397095B2A9A16BD0D0B7 /* TapChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapChip.swift; sourceTree = "<group>"; };
 		5AFE00000000000000000002 /* SaveCaskButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveCaskButton.swift; sourceTree = "<group>"; };
-		5AFE00000000000000000004 /* SavedEmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedEmptyStateView.swift; sourceTree = "<group>"; };
 		5AFE00000000000000000007 /* SavedCasksTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedCasksTests.swift; sourceTree = "<group>"; };
 		C0F1E0000000000000000020 /* HoverHint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoverHint.swift; sourceTree = "<group>"; };
 		CA7AF9684A4D41339F4A2C52 /* CaskCatalogViewModel+Taps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CaskCatalogViewModel+Taps.swift"; sourceTree = "<group>"; };
@@ -548,19 +546,10 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		5AFE00000000000000000005 /* Saved */ = {
-			isa = PBXGroup;
-			children = (
-				5AFE00000000000000000004 /* SavedEmptyStateView.swift */,
-			);
-			path = Saved;
-			sourceTree = "<group>";
-		};
 		CA7ABCECDC3883A179F3ED9B /* Taps */ = {
 			isa = PBXGroup;
 			children = (
 				CA7AADB35AE469865D1EB3EE /* TapSectionHeader.swift */,
-				CA7A760067F0AFD41BAEDA64 /* TapsEmptyStateView.swift */,
 				CA7AC2BCE646EB493FAE2A0D /* AddTapSheet.swift */,
 				CA7A9A4A50CF13BC24381D5C /* RemoveTapDialog.swift */,
 			);
@@ -702,6 +691,7 @@
 				41DFD47C30028F7D00608C7A /* CaskIconView.swift */,
 				41DFD47D30028F7D00608C7A /* CaskInfoPopover.swift */,
 				A29100000000000000000206 /* CatalogScrollSupport.swift */,
+				CA7A760067F0AFD41BAEDA64 /* LibraryEmptyStateView.swift */,
 				41DFD47E30028F7D00608C7A /* CaskRowView.swift */,
 			);
 			path = Shared;
@@ -728,7 +718,6 @@
 				41DFD48230028F7D00608C7A /* ContentView.swift */,
 				B0D000000000000000000001 /* ContentView+Catalog.swift */,
 				CA7ABCECDC3883A179F3ED9B /* Taps */,
-				5AFE00000000000000000005 /* Saved */,
 				CA7AB5D71D34E4EB0C77940D /* ContentView+Taps.swift */,
 			);
 			path = Views;
@@ -1501,10 +1490,9 @@
 				CA7A082722C6593FFB7E9750 /* CaskCatalogViewModel+Taps.swift in Sources */,
 				CA7AB3A9F99766591C19FAC9 /* TapChip.swift in Sources */,
 				5AFE00000000000000000001 /* SaveCaskButton.swift in Sources */,
-				5AFE00000000000000000003 /* SavedEmptyStateView.swift in Sources */,
 				C0F1E0000000000000000010 /* HoverHint.swift in Sources */,
 				CA7AFEF9659FED9683868983 /* TapSectionHeader.swift in Sources */,
-				CA7AD1CF9F056DE3402CCD25 /* TapsEmptyStateView.swift in Sources */,
+				CA7AD1CF9F056DE3402CCD25 /* LibraryEmptyStateView.swift in Sources */,
 				CA7A3B60B96C269271BAAED1 /* ContentView+Taps.swift in Sources */,
 				CA7AAE608EBE151203B74B40 /* TrustInstallPrompt.swift in Sources */,
 				CA7A8B654DCF6516EBAADFEC /* AddTapSheet.swift in Sources */,
