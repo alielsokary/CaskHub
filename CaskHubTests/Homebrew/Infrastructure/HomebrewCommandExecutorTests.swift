@@ -23,7 +23,7 @@ final class HomebrewCommandExecutorTests: XCTestCase {
             (old, old, "zed", .exitNonzeroAfterSuccess),
             (nil, nil, "zed", .exitNonzeroAfterSuccess),
             (nil, zombie, "zed", .exitNonzeroAfterSuccess),
-            (nil, fresh, "dependency", .unknown)
+            (nil, fresh, "dependency", .filesystemPermissionDenied)
         ]
         for testCase in cases {
             let runner = StubBrewProcessRunner()

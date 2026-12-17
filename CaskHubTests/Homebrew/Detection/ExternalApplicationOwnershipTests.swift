@@ -15,12 +15,14 @@ final class ExternalApplicationOwnershipTests: XCTestCase {
         ApplicationCaskSignature(
             token: "glaze-app",
             appBundleNames: ["Glaze.app"],
-            bundleIdentifiers: []
+            bundleIdentifiers: [],
+            hintedBundleIdentifiers: []
         ),
         ApplicationCaskSignature(
             token: "raycast-glaze",
             appBundleNames: ["Glaze.app"],
-            bundleIdentifiers: ["app.glaze.macos.main"]
+            bundleIdentifiers: ["app.glaze.macos.main"],
+            hintedBundleIdentifiers: []
         )
     ]
 
@@ -37,6 +39,7 @@ final class ExternalApplicationOwnershipTests: XCTestCase {
             hasPackageArtifact: hasPackage,
             isReviewedProduct: false,
             applicationBundleIdentifiers: applicationIdentifiers,
+            hintedApplicationBundleIdentifiers: [],
             packageIdentifiers: packageIdentifiers
         )
     }
@@ -50,6 +53,24 @@ final class ExternalApplicationOwnershipTests: XCTestCase {
 
         XCTAssertNil(owners["glaze-app"])
         XCTAssertEqual(owners["raycast-glaze"], glaze)
+    }
+
+    func test_app_name_match_ignores_dotted_i_case_in_every_locale() {
+        let application = makeDetectedApplication("Iina.app", id: "com.colliderli.iina")
+        let signature = ApplicationCaskSignature(
+            token: "iina",
+            appBundleNames: ["IINA.app"],
+            bundleIdentifiers: ["com.colliderli.iina"],
+            hintedBundleIdentifiers: []
+        )
+
+        let owners = ApplicationOwnershipResolver().resolve(
+            signatures: [signature],
+            applications: [application],
+            installedCasks: [:]
+        )
+
+        XCTAssertEqual(owners["iina"], application)
     }
 
     func test_installed_cask_claims_shared_app_before_external_resolution() {
@@ -76,12 +97,14 @@ final class ExternalApplicationOwnershipTests: XCTestCase {
             ApplicationCaskSignature(
                 token: "shared-one",
                 appBundleNames: ["Shared.app"],
-                bundleIdentifiers: []
+                bundleIdentifiers: [],
+                hintedBundleIdentifiers: []
             ),
             ApplicationCaskSignature(
                 token: "shared-two",
                 appBundleNames: ["Shared.app"],
-                bundleIdentifiers: []
+                bundleIdentifiers: [],
+                hintedBundleIdentifiers: []
             )
         ]
 
@@ -99,7 +122,8 @@ final class ExternalApplicationOwnershipTests: XCTestCase {
         let signature = ApplicationCaskSignature(
             token: "unique",
             appBundleNames: ["Unique.app"],
-            bundleIdentifiers: []
+            bundleIdentifiers: [],
+            hintedBundleIdentifiers: []
         )
 
         let owners = ApplicationOwnershipResolver().resolve(
@@ -109,6 +133,26 @@ final class ExternalApplicationOwnershipTests: XCTestCase {
         )
 
         XCTAssertTrue(owners.isEmpty)
+    }
+
+    func test_cleanup_path_identifier_claims_an_app_only_when_no_verified_identifier_matches() {
+        let application = makeDetectedApplication("Shared.app", id: "com.example.shared")
+        func signature(_ token: String, verified: Set<String> = [], hinted: Set<String> = []) -> ApplicationCaskSignature {
+            ApplicationCaskSignature(
+                token: token, appBundleNames: ["Shared.app"], bundleIdentifiers: verified, hintedBundleIdentifiers: hinted
+            )
+        }
+        func owners(_ signatures: [ApplicationCaskSignature]) -> [String: DetectedApplication] {
+            ApplicationOwnershipResolver().resolve(signatures: signatures, applications: [application], installedCasks: [:])
+        }
+        let identifier: Set<String> = ["com.example.shared"]
+
+        XCTAssertEqual(owners([signature("hinted", hinted: identifier)]), ["hinted": application])
+        XCTAssertEqual(
+            owners([signature("verified", verified: identifier), signature("hinted", hinted: identifier)]),
+            ["verified": application]
+        )
+        XCTAssertTrue(owners([signature("one", hinted: identifier), signature("two", hinted: identifier)]).isEmpty)
     }
 
     func test_store_resolution_indexes_direct_and_bundle_family_matches() {
@@ -160,6 +204,27 @@ final class ExternalApplicationOwnershipTests: XCTestCase {
         XCTAssertEqual(Set(result.keys), ["canva", "tailscale-app"])
         XCTAssertEqual(result["canva"], applications[0])
         XCTAssertEqual(result["tailscale-app"], applications[1])
+    }
+
+    func test_only_an_iphone_ipad_app_matches_a_store_cask_by_vendor() {
+        let signature = storeSignature(
+            token: "crosspaste", bundleName: "CrossPaste.app", hasPackage: false,
+            applicationIdentifiers: ["com.crosspaste.mac"]
+        )
+        func resolve(_ application: DetectedApplication) -> [String: DetectedApplication] {
+            InstallationIndexBuilder().resolveMacAppStoreApplications(
+                signatures: [signature], applications: [application], installedCasks: [:]
+            )
+        }
+        let mobile = makeDetectedApplication(
+            "CrossPaste.app", id: "com.crosspaste.ios", isMacAppStore: true, isIPhoneIPadApp: true
+        )
+
+        XCTAssertEqual(resolve(mobile), ["crosspaste": mobile])
+        XCTAssertTrue(resolve(makeDetectedApplication("CrossPaste.app", id: "com.crosspaste.lite", isMacAppStore: true)).isEmpty)
+        XCTAssertTrue(resolve(makeDetectedApplication(
+            "CrossPaste.app", id: "org.other.paste", isMacAppStore: true, isIPhoneIPadApp: true
+        )).isEmpty)
     }
 
     func test_installation_index_excludes_brew_owned_tokens_and_indexes_cli_paths() {
@@ -309,6 +374,25 @@ final class ExternalApplicationOwnershipTests: XCTestCase {
     }
 
     @MainActor
+    func test_catalog_resolution_adopts_an_app_known_only_from_its_cleanup_paths() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("cleanup-identity-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: root) }
+        try makeApplicationBundle(in: root, named: "cardPresso.app", bundleIdentifier: "com.cardpresso.cardpresso")
+        let service = LocalHomebrewService(defaults: makeScratchDefaults("cleanup-identity")) {
+            $0.applicationDirectories = [root]
+        }
+        var cask = makeCask("cardpresso", appNames: ["cardPresso.app"])
+        let zap = #"{"zap":[{"trash":"~/Library/Preferences/com.cardpresso.cardpresso.plist"}]}"#
+        cask.artifacts?.append(try JSONDecoder().decode(ArtifactStanza.self, from: Data(zap.utf8)))
+
+        await service.updatePackageCatalog([cask])
+
+        XCTAssertEqual(service.localState(for: cask).installationSource, .externalApplication)
+        XCTAssertTrue(service.localState(for: cask).isAdoptable)
+    }
+
+    @MainActor
     func test_catalog_presence_lookup_performance() {
         let itemCount = 500
         let service = LocalHomebrewService(
@@ -355,5 +439,35 @@ final class ExternalApplicationOwnershipTests: XCTestCase {
                 }
             }
         }
+    }
+
+    @MainActor
+    func test_app_store_copy_known_only_from_zap_paths_is_an_app_store_install() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("store-hint-state-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: root) }
+        try makeApplicationBundle(
+            in: root, named: "The Unarchiver.app", bundleIdentifier: "cx.c3.theunarchiver", macAppStoreReceipt: true
+        )
+        let service = LocalHomebrewService(defaults: makeScratchDefaults("store-hint-state")) {
+            $0.applicationDirectories = [root]
+        }
+        let zap = #"{"zap":[{"trash":"~/Library/Containers/cx.c3.theunarchiver"}]}"#
+        func unarchiver(_ token: String, verified: String) throws -> Cask {
+            var cask = makeCask(token, appNames: ["The Unarchiver.app"], applicationBundleIdentifiers: [verified])
+            cask.artifacts?.append(try JSONDecoder().decode(ArtifactStanza.self, from: Data(zap.utf8)))
+            return cask
+        }
+        let hinted = try unarchiver("the-unarchiver", verified: "com.macpaw.site.theunarchiver")
+        let uncatalogued = try unarchiver("the-unarchiver-uncatalogued", verified: "com.macpaw.site.theunarchiver")
+
+        await service.updatePackageCatalog([hinted])
+        XCTAssertEqual(service.localState(for: hinted).installationSource, .macAppStore)
+        XCTAssertEqual(service.localState(for: uncatalogued).installationSource, .macAppStore)
+
+        let verified = makeCask("unarchiver-store", appNames: ["The Unarchiver.app"], applicationBundleIdentifiers: ["cx.c3.theunarchiver"])
+        await service.updatePackageCatalog([hinted, verified])
+        XCTAssertEqual(service.localState(for: verified).installationSource, .macAppStore)
+        XCTAssertNil(service.localState(for: hinted).installationSource, "a verified identifier outranks a zap-path hint")
     }
 }

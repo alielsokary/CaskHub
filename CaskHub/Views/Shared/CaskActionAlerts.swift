@@ -196,13 +196,37 @@ enum CaskActionAlertFactory {
         service: LocalHomebrewService,
         in window: NSWindow?
     ) {
-        guard let window else { return }
+        // No window to attach a sheet to while CaskHub is in the background or minimized.
+        guard let window else {
+            if !NSApp.isActive { NSApp.requestUserAttention(.informationalRequest) }
+            whenAWindowBecomesKey(on: service.notificationCenter) { window in
+                guard isPending(failure, for: cask, service: service) else { return }
+                presentError(failure, for: cask, service: service, in: window)
+            }
+            return
+        }
         let (alert, actions) = errorAlert(for: cask, failure: failure, service: service)
         alert.beginSheetModal(for: window) { response in
             let index = response.rawValue - NSApplication.ModalResponse.alertFirstButtonReturn.rawValue
             service.send(.dismissFailure(token: cask.reference))
             if actions.indices.contains(index) { actions[index]() }
         }
+    }
+
+    // NSApp.keyWindow is still nil while this notification is delivered; only its object is key yet.
+    static func whenAWindowBecomesKey(on center: NotificationCenter, _ action: @escaping @MainActor (NSWindow?) -> Void) {
+        nonisolated(unsafe) var observer: NSObjectProtocol?
+        observer = center.addObserver(forName: NSWindow.didBecomeKeyNotification, object: nil, queue: .main) { note in
+            guard let token = observer else { return }
+            observer = nil
+            center.removeObserver(token)
+            let window = note.object as? NSWindow
+            MainActor.assumeIsolated { action(window.map { $0.sheetParent ?? $0 }) }
+        }
+    }
+
+    static func isPending(_ failure: CaskOperationFailure, for cask: Cask, service: LocalHomebrewService) -> Bool {
+        service.actionAlert(for: cask.reference) == .failure(failure)
     }
 
     static func errorAlert(
@@ -298,7 +322,7 @@ private extension CaskRecoveryAction {
             service.operationStore.canBeginOperation(.updating, for: cask.reference)
         case .updateHomebrew:
             service.operationStore.canBeginOperation(.updatingHomebrew, for: cask.reference)
-        case .forceUninstall:
+        case .forceUninstall, .trustAndUninstall, .trustAndUninstallRemovingData:
             service.operationStore.canBeginOperation(.uninstalling, for: cask.reference)
         }
     }
@@ -311,6 +335,7 @@ private extension CaskRecoveryAction {
         case .forceUpgrade: String(localized: "Force Update")
         case .updateHomebrew: String(localized: "Update Homebrew")
         case .forceUninstall: "Force Uninstall"
+        case .trustAndUninstall, .trustAndUninstallRemovingData: String(localized: "Trust and Uninstall")
         case .openAppManagementSettings, .openFullDiskAccessSettings: "Open System Settings"
         }
     }
@@ -330,6 +355,8 @@ private extension CaskRecoveryAction {
             service.send(.updateHomebrew(token: cask.reference))
         case .forceUninstall:
             service.send(.repair(token: cask.reference))
+        case .trustAndUninstall, .trustAndUninstallRemovingData:
+            service.send(.trustAndUninstall(token: cask.reference, removingData: self == .trustAndUninstallRemovingData))
         case .openAppManagementSettings:
             AppManagementPermission.openSystemSettings()
         case .openFullDiskAccessSettings:

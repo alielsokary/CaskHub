@@ -8,8 +8,8 @@ set -euo pipefail
 archive="${1:?usage: upload_dsyms.sh <path-to-.xcarchive>}"
 dsyms="$archive/dSYMs"
 
-command -v sentry-cli >/dev/null 2>&1 || {
-    echo "error: sentry-cli not found — brew install getsentry/tools/sentry-cli" >&2
+command -v sentry >/dev/null 2>&1 || {
+    echo "error: sentry not found, brew install getsentry/tools/sentry" >&2
     exit 1
 }
 : "${SENTRY_AUTH_TOKEN:?SENTRY_AUTH_TOKEN is not set}"
@@ -20,4 +20,5 @@ command -v sentry-cli >/dev/null 2>&1 || {
     exit 1
 }
 
-sentry-cli debug-files upload --org "$SENTRY_ORG" --project "$SENTRY_PROJECT" "$dsyms"
+# Org and project come from SENTRY_ORG and SENTRY_PROJECT; a stored `sentry auth login` would otherwise win over the token.
+SENTRY_FORCE_ENV_TOKEN=1 sentry debug-files upload "$dsyms"

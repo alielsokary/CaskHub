@@ -45,7 +45,8 @@ nonisolated struct InstallationCatalogBuilder: Sendable {
             return ApplicationCaskSignature(
                 token: cask.token,
                 appBundleNames: Set(cask.appArtifactNames),
-                bundleIdentifiers: Set(cask.applicationBundleIdentifiers)
+                bundleIdentifiers: Set(cask.applicationBundleIdentifiers),
+                hintedBundleIdentifiers: Set(cask.bundleIdentifierHints)
             )
         }
     }
@@ -63,6 +64,7 @@ nonisolated struct InstallationCatalogBuilder: Sendable {
                 hasPackageArtifact: cask.hasPackageArtifact && cask.catalogPackageProducts == nil,
                 isReviewedProduct: cask.catalogPackageProducts != nil,
                 applicationBundleIdentifiers: cask.storeBundleIdentifiers,
+                hintedApplicationBundleIdentifiers: cask.catalogPackageProducts == nil ? cask.bundleIdentifierHints : [],
                 packageIdentifiers: cask.packageIdentifiers
             )
         }
