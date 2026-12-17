@@ -23,6 +23,29 @@ final class SavedCasksTests: XCTestCase {
         return (vm, local)
     }
 
+    private func makeHomebrewSavedSUT(
+        official: [Cask],
+        taps: [String: [String]] = [:]
+    ) async -> (vm: CaskCatalogViewModel, local: LocalHomebrewService) {
+        let index = makeTapIndex(taps, source: { "cask \"\($0)\" do\n  name \"\($0)\"\nend\n" })
+        let local = LocalHomebrewService(defaults: makeScratchDefaults("saved-homebrew-\(UUID().uuidString)")) {
+            $0.softwareScanner = MutableInstalledSoftwareScanner()
+            $0.brewBinaryProvider = { nil }
+            $0.brewVersionProvider = { "test" }
+            $0.homebrewOutdatedProvider = { HomebrewOutdatedReport(upgradable: [], pinned: []) }
+            $0.tapIndexProvider = { index }
+        }
+        let api = MockBrewAPIClient()
+        api.casks = official
+        let vm = makeViewModel(api: api, localHomebrew: local)
+        await local.refresh()
+        await vm.fetchCasks()
+        await vm.refreshTaps()
+        vm.selectedSidebar = .library(.saved)
+        await vm.projectionsSettled()
+        return (vm, local)
+    }
+
     func test_saved_page_follows_saves_and_unsaves_and_survives_relaunch() async {
         let defaults = makeScratchDefaults("saved-persist")
         let (vm, local) = await makeSavedSUT(defaults: defaults)
@@ -72,6 +95,33 @@ final class SavedCasksTests: XCTestCase {
         local.setSaved("old-tool", true)
 
         XCTAssertEqual(vm.filteredCasks.map(\.token), ["old-tool"])
+    }
+
+    func test_a_tap_cask_and_its_official_namesake_are_saved_independently() async {
+        let (vm, local) = await makeHomebrewSavedSUT(official: [makeCask("foo")], taps: ["user/tap": ["foo"]])
+
+        local.setSaved("user/tap/foo", true)
+        XCTAssertEqual(vm.filteredCasks.map(\.id), ["user/tap/foo"])
+
+        local.setSaved("foo", true)
+        XCTAssertEqual(Set(vm.filteredCasks.map(\.id)), ["foo", "user/tap/foo"])
+
+        local.setSaved("user/tap/foo", false)
+        XCTAssertEqual(vm.filteredCasks.map(\.id), ["foo"])
+        XCTAssertEqual(LocalHomebrewService(defaults: local.defaults).savedReferences, ["foo"])
+    }
+
+    func test_a_saved_cask_stays_on_the_saved_page_once_installed() async throws {
+        let (vm, local) = await makeHomebrewSavedSUT(official: [makeCask("alpha"), makeCask("bravo")])
+        local.setSaved("alpha", true)
+
+        updateInstalledCask(installation("alpha", version: "1.0"), in: local)
+        await vm.projectionsSettled()
+
+        XCTAssertEqual(vm.filteredCasks.map(\.id), ["alpha"])
+        let alpha = try XCTUnwrap(vm.catalogCask(for: "alpha"))
+        XCTAssertTrue(vm.localState(for: alpha).isHomebrewInstalled)
+        XCTAssertEqual(vm.installedCasks.map(\.id), ["alpha"])
     }
 
     func test_toggling_a_save_does_not_change_other_pages() async {
