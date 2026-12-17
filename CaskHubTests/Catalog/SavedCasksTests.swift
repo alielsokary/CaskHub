@@ -51,37 +51,37 @@ final class SavedCasksTests: XCTestCase {
         let (vm, local) = await makeSavedSUT(defaults: defaults)
         XCTAssertTrue(vm.filteredCasks.isEmpty)
 
-        local.setSaved("charlie", true)
-        local.setSaved("alpha", true)
+        local.savedCasks.setSaved("charlie", true)
+        local.savedCasks.setSaved("alpha", true)
 
         XCTAssertEqual(vm.filteredCasks.map(\.token), ["alpha", "charlie"])
         XCTAssertEqual(vm.savedCasks.count, 2)
         XCTAssertEqual(
-            LocalHomebrewService(defaults: defaults).savedReferences, ["alpha", "charlie"],
+            LocalHomebrewService(defaults: defaults).savedCasks.references, ["alpha", "charlie"],
             "saved list survives relaunch"
         )
 
-        local.setSaved("alpha", false)
+        local.savedCasks.setSaved("alpha", false)
 
         XCTAssertEqual(vm.filteredCasks.map(\.token), ["charlie"])
-        XCTAssertEqual(LocalHomebrewService(defaults: defaults).savedReferences, ["charlie"])
+        XCTAssertEqual(LocalHomebrewService(defaults: defaults).savedCasks.references, ["charlie"])
     }
 
     func test_saved_references_missing_from_the_catalog_are_not_listed_or_counted() async {
         let (vm, local) = await makeSavedSUT()
 
-        local.setSaved("ghost-app", true)
-        local.setSaved("bravo", true)
+        local.savedCasks.setSaved("ghost-app", true)
+        local.savedCasks.setSaved("bravo", true)
 
         XCTAssertEqual(vm.savedCasks.map(\.token), ["bravo"])
         XCTAssertEqual(vm.filteredCasks.map(\.token), ["bravo"])
-        XCTAssertTrue(local.savedReferences.contains("ghost-app"), "a cask that returns to the catalog is still saved")
+        XCTAssertTrue(local.savedCasks.references.contains("ghost-app"), "a cask that returns to the catalog is still saved")
     }
 
     func test_saved_page_search_only_matches_saved_casks() async {
         let (vm, local) = await makeSavedSUT([makeCask("alpha-one"), makeCask("alpha-two"), makeCask("bravo")])
-        local.setSaved("alpha-two", true)
-        local.setSaved("bravo", true)
+        local.savedCasks.setSaved("alpha-two", true)
+        local.savedCasks.setSaved("bravo", true)
 
         vm.searchText = "alpha"
 
@@ -92,7 +92,7 @@ final class SavedCasksTests: XCTestCase {
         let retired = Cask.preview(token: "old-tool", disabled: true)
         let (vm, local) = await makeSavedSUT([makeCask("alpha"), retired])
 
-        local.setSaved("old-tool", true)
+        local.savedCasks.setSaved("old-tool", true)
 
         XCTAssertEqual(vm.filteredCasks.map(\.token), ["old-tool"])
     }
@@ -100,20 +100,20 @@ final class SavedCasksTests: XCTestCase {
     func test_a_tap_cask_and_its_official_namesake_are_saved_independently() async {
         let (vm, local) = await makeHomebrewSavedSUT(official: [makeCask("foo")], taps: ["user/tap": ["foo"]])
 
-        local.setSaved("user/tap/foo", true)
+        local.savedCasks.setSaved("user/tap/foo", true)
         XCTAssertEqual(vm.filteredCasks.map(\.id), ["user/tap/foo"])
 
-        local.setSaved("foo", true)
+        local.savedCasks.setSaved("foo", true)
         XCTAssertEqual(Set(vm.filteredCasks.map(\.id)), ["foo", "user/tap/foo"])
 
-        local.setSaved("user/tap/foo", false)
+        local.savedCasks.setSaved("user/tap/foo", false)
         XCTAssertEqual(vm.filteredCasks.map(\.id), ["foo"])
-        XCTAssertEqual(LocalHomebrewService(defaults: local.defaults).savedReferences, ["foo"])
+        XCTAssertEqual(LocalHomebrewService(defaults: local.defaults).savedCasks.references, ["foo"])
     }
 
     func test_a_saved_cask_stays_on_the_saved_page_once_installed() async throws {
         let (vm, local) = await makeHomebrewSavedSUT(official: [makeCask("alpha"), makeCask("bravo")])
-        local.setSaved("alpha", true)
+        local.savedCasks.setSaved("alpha", true)
 
         updateInstalledCask(installation("alpha", version: "1.0"), in: local)
         await vm.projectionsSettled()
@@ -129,7 +129,7 @@ final class SavedCasksTests: XCTestCase {
         vm.selectedSidebar = .library(.updates)
         let before = vm.filteredCasks.map(\.token)
 
-        local.setSaved("alpha", true)
+        local.savedCasks.setSaved("alpha", true)
 
         XCTAssertEqual(vm.filteredCasks.map(\.token), before)
     }
@@ -145,7 +145,7 @@ final class SavedCasksTests: XCTestCase {
             UserDefaults.standard.set(storedViewMode, forKey: "viewMode")
         }
 
-        local.setSaved("alpha", true)
+        local.savedCasks.setSaved("alpha", true)
         for mode in [ViewMode.grid, .list] {
             UserDefaults.standard.set(mode.rawValue, forKey: "viewMode")
             let window = renderInWindow(vm, categories: categories, local: local)

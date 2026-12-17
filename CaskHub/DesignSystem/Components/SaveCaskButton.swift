@@ -14,7 +14,7 @@ struct SaveCaskButton: View {
     @Environment(LocalHomebrewService.self) private var localHomebrew
 
     private var isSaved: Bool {
-        localHomebrew.savedReferences.contains(cask.reference)
+        localHomebrew.savedCasks.references.contains(cask.reference)
     }
 
     private var label: LocalizedStringKey {
@@ -23,7 +23,7 @@ struct SaveCaskButton: View {
 
     var body: some View {
         Button {
-            localHomebrew.setSaved(cask.reference, !isSaved)
+            localHomebrew.savedCasks.setSaved(cask.reference, !isSaved)
         } label: {
             Image(systemName: isSaved ? "bookmark.fill" : "bookmark")
                 .font(.body)

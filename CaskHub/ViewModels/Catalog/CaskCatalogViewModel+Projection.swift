@@ -50,7 +50,7 @@ extension CaskCatalogViewModel {
 
     /// Saved casks still in the catalog, in a stable order so equal sort keys never reshuffle.
     var savedCasks: [Cask] {
-        localHomebrew.savedReferences
+        localHomebrew.savedCasks.references
             .compactMap { catalog.byReference[$0] }
             .sorted { $0.reference < $1.reference }
     }
@@ -286,7 +286,7 @@ extension CaskCatalogViewModel {
             selectedSidebar: selectedSidebar,
             searchText: appliedSearchText,
             sortOption: sortOption,
-            savedReferences: showsSaved ? localHomebrew.savedReferences : []
+            savedReferences: showsSaved ? localHomebrew.savedCasks.references : []
         )
     }
 
