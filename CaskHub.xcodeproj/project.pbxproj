@@ -19,10 +19,12 @@
 		CA7AAE608EBE151203B74B40 /* TrustInstallPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7AEF232C4D8E87EF112ECF /* TrustInstallPrompt.swift */; };
 		CA7A2E6A94E9F82E4CBA6FC5 /* AddTapSheetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7A09AFB67A0901D901B930 /* AddTapSheetTests.swift */; };
 		CA7A3B60B96C269271BAAED1 /* ContentView+Taps.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7AB5D71D34E4EB0C77940D /* ContentView+Taps.swift */; };
-		CA7AD1CF9F056DE3402CCD25 /* TapsEmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7A760067F0AFD41BAEDA64 /* TapsEmptyStateView.swift */; };
+		CA7AD1CF9F056DE3402CCD25 /* LibraryEmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7A760067F0AFD41BAEDA64 /* LibraryEmptyStateView.swift */; };
 		CA7AFEF9659FED9683868983 /* TapSectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7AADB35AE469865D1EB3EE /* TapSectionHeader.swift */; };
 		CA7AAD492A2AA6A009BF06D4 /* TapsViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7A1DE485339CDD41144EC1 /* TapsViewTests.swift */; };
 		CA7AB3A9F99766591C19FAC9 /* TapChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7A397095B2A9A16BD0D0B7 /* TapChip.swift */; };
+		5AFE00000000000000000001 /* SaveCaskButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AFE00000000000000000002 /* SaveCaskButton.swift */; };
+		5AFE00000000000000000006 /* SavedCasksTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AFE00000000000000000007 /* SavedCasksTests.swift */; };
 		C0F1E0000000000000000010 /* HoverHint.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0F1E0000000000000000020 /* HoverHint.swift */; };
 		CA7A082722C6593FFB7E9750 /* CaskCatalogViewModel+Taps.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7AF9684A4D41339F4A2C52 /* CaskCatalogViewModel+Taps.swift */; };
 		CA7A26339BAA78C31EF8F0F9 /* TapCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7A74921CE28363941C4016 /* TapCatalogTests.swift */; };
@@ -103,6 +105,7 @@
 		41DFD4A330028F7D00608C7A /* InstallReceipt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41DFD47130028F7D00608C7A /* InstallReceipt.swift */; };
 		41DFD4A430028F7D00608C7A /* LocalHomebrewService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41DFD47230028F7D00608C7A /* LocalHomebrewService.swift */; };
 		41DFD4A630028F7D00608C7A /* RecentlyAddedService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41DFD47430028F7D00608C7A /* RecentlyAddedService.swift */; };
+		5AFE00000000000000000008 /* SavedCaskStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AFE00000000000000000009 /* SavedCaskStore.swift */; };
 		41DFD4A730028F7D00608C7A /* CaskCatalogViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41DFD47630028F7D00608C7A /* CaskCatalogViewModel.swift */; };
 		41DFD4A830028F7D00608C7A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41DFD47830028F7D00608C7A /* SettingsView.swift */; };
 		41DFD4A930028F7D00608C7A /* CaskActionAlerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41DFD47A30028F7D00608C7A /* CaskActionAlerts.swift */; };
@@ -280,10 +283,12 @@
 		CA7AEF232C4D8E87EF112ECF /* TrustInstallPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrustInstallPrompt.swift; sourceTree = "<group>"; };
 		CA7A09AFB67A0901D901B930 /* AddTapSheetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTapSheetTests.swift; sourceTree = "<group>"; };
 		CA7AB5D71D34E4EB0C77940D /* ContentView+Taps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ContentView+Taps.swift"; sourceTree = "<group>"; };
-		CA7A760067F0AFD41BAEDA64 /* TapsEmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapsEmptyStateView.swift; sourceTree = "<group>"; };
+		CA7A760067F0AFD41BAEDA64 /* LibraryEmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryEmptyStateView.swift; sourceTree = "<group>"; };
 		CA7AADB35AE469865D1EB3EE /* TapSectionHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapSectionHeader.swift; sourceTree = "<group>"; };
 		CA7A1DE485339CDD41144EC1 /* TapsViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapsViewTests.swift; sourceTree = "<group>"; };
 		CA7A397095B2A9A16BD0D0B7 /* TapChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapChip.swift; sourceTree = "<group>"; };
+		5AFE00000000000000000002 /* SaveCaskButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveCaskButton.swift; sourceTree = "<group>"; };
+		5AFE00000000000000000007 /* SavedCasksTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedCasksTests.swift; sourceTree = "<group>"; };
 		C0F1E0000000000000000020 /* HoverHint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoverHint.swift; sourceTree = "<group>"; };
 		CA7AF9684A4D41339F4A2C52 /* CaskCatalogViewModel+Taps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CaskCatalogViewModel+Taps.swift"; sourceTree = "<group>"; };
 		CA7A74921CE28363941C4016 /* TapCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapCatalogTests.swift; sourceTree = "<group>"; };
@@ -362,6 +367,7 @@
 		41DFD47130028F7D00608C7A /* InstallReceipt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstallReceipt.swift; sourceTree = "<group>"; };
 		41DFD47230028F7D00608C7A /* LocalHomebrewService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalHomebrewService.swift; sourceTree = "<group>"; };
 		41DFD47430028F7D00608C7A /* RecentlyAddedService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentlyAddedService.swift; sourceTree = "<group>"; };
+		5AFE00000000000000000009 /* SavedCaskStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedCaskStore.swift; sourceTree = "<group>"; };
 		41DFD47630028F7D00608C7A /* CaskCatalogViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaskCatalogViewModel.swift; sourceTree = "<group>"; };
 		41DFD47830028F7D00608C7A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		41DFD47A30028F7D00608C7A /* CaskActionAlerts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaskActionAlerts.swift; sourceTree = "<group>"; };
@@ -544,7 +550,6 @@
 			isa = PBXGroup;
 			children = (
 				CA7AADB35AE469865D1EB3EE /* TapSectionHeader.swift */,
-				CA7A760067F0AFD41BAEDA64 /* TapsEmptyStateView.swift */,
 				CA7AC2BCE646EB493FAE2A0D /* AddTapSheet.swift */,
 				CA7A9A4A50CF13BC24381D5C /* RemoveTapDialog.swift */,
 			);
@@ -577,6 +582,7 @@
 				41DFD45630028F7D00608C7A /* StatusBarView.swift */,
 				41DFD45730028F7D00608C7A /* TopBarView.swift */,
 				CA7A397095B2A9A16BD0D0B7 /* TapChip.swift */,
+				5AFE00000000000000000002 /* SaveCaskButton.swift */,
 				C0F1E0000000000000000020 /* HoverHint.swift */,
 			);
 			path = Components;
@@ -685,6 +691,7 @@
 				41DFD47C30028F7D00608C7A /* CaskIconView.swift */,
 				41DFD47D30028F7D00608C7A /* CaskInfoPopover.swift */,
 				A29100000000000000000206 /* CatalogScrollSupport.swift */,
+				CA7A760067F0AFD41BAEDA64 /* LibraryEmptyStateView.swift */,
 				41DFD47E30028F7D00608C7A /* CaskRowView.swift */,
 			);
 			path = Shared;
@@ -838,6 +845,7 @@
 				41DFD46E30028F7D00608C7A /* CaskFlowReleases.swift */,
 				41DFD46F30028F7D00608C7A /* CategoryService.swift */,
 				41DFD47430028F7D00608C7A /* RecentlyAddedService.swift */,
+				5AFE00000000000000000009 /* SavedCaskStore.swift */,
 				CA7AEA531DAE81D3C54934F3 /* TapCatalogData.swift */,
 			);
 			path = Catalog;
@@ -1038,6 +1046,7 @@
 			children = (
 				A29100000000000000000005 /* Projection */,
 				E25000000000000000000001 /* CaskCatalogSortTests.swift */,
+				5AFE00000000000000000007 /* SavedCasksTests.swift */,
 				CE1007260000000000000002 /* CLITileTests.swift */,
 				41DFD4B530028F9F00608C7A /* CaskCatalogViewModelTests.swift */,
 				A51000000000000000000001 /* ExternallyManagedCasksTests.swift */,
@@ -1448,6 +1457,7 @@
 				A12000000000000000000003 /* LocalHomebrewService+Adoption.swift in Sources */,
 				C13000000000000000000001 /* LocalHomebrewService+Mutations.swift in Sources */,
 				41DFD4A630028F7D00608C7A /* RecentlyAddedService.swift in Sources */,
+				5AFE00000000000000000008 /* SavedCaskStore.swift in Sources */,
 				41AD10312F68D00200BEABB8 /* UpdaterService.swift in Sources */,
 				41DFD4A730028F7D00608C7A /* CaskCatalogViewModel.swift in Sources */,
 				F27000000000000000000002 /* CatalogProjectionCache.swift in Sources */,
@@ -1479,9 +1489,10 @@
 				23FBAEBAE2160A11BD4EB0BE /* LocalHomebrewService+Pins.swift in Sources */,
 				CA7A082722C6593FFB7E9750 /* CaskCatalogViewModel+Taps.swift in Sources */,
 				CA7AB3A9F99766591C19FAC9 /* TapChip.swift in Sources */,
+				5AFE00000000000000000001 /* SaveCaskButton.swift in Sources */,
 				C0F1E0000000000000000010 /* HoverHint.swift in Sources */,
 				CA7AFEF9659FED9683868983 /* TapSectionHeader.swift in Sources */,
-				CA7AD1CF9F056DE3402CCD25 /* TapsEmptyStateView.swift in Sources */,
+				CA7AD1CF9F056DE3402CCD25 /* LibraryEmptyStateView.swift in Sources */,
 				CA7A3B60B96C269271BAAED1 /* ContentView+Taps.swift in Sources */,
 				CA7AAE608EBE151203B74B40 /* TrustInstallPrompt.swift in Sources */,
 				CA7A8B654DCF6516EBAADFEC /* AddTapSheet.swift in Sources */,
@@ -1513,6 +1524,7 @@
 				A49000000000000000000001 /* ArtifactIdentityTests.swift in Sources */,
 				A49100000000000000000001 /* PackageProductIdentityTests.swift in Sources */,
 				F25000000000000000000001 /* CaskCatalogSortTests.swift in Sources */,
+				5AFE00000000000000000006 /* SavedCasksTests.swift in Sources */,
 				CE1007260000000000000001 /* CLITileTests.swift in Sources */,
 				C26000000000000000000001 /* ExternalApplicationOwnershipTests.swift in Sources */,
 				C15000000000000000000001 /* ExternalInstallationTests.swift in Sources */,
