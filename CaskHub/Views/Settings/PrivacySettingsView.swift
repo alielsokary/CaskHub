@@ -13,26 +13,24 @@ struct PrivacySettingsView: View {
 
     var body: some View {
         Form {
-            Section("Usage Analytics") {
-                Toggle(
-                    "Share anonymous usage analytics",
-                    isOn: $analyticsEnabled
-                )
-
+            Section {
+                Toggle("Share anonymous usage analytics", isOn: $analyticsEnabled)
+            } header: {
+                Text("Usage Analytics")
+            } footer: {
                 Text(.settingsPrivacyUsageAnalytics)
-                .font(.callout)
-                .foregroundStyle(.secondary)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
 
-            Section("Crash Reports") {
-                Toggle(
-                    "Share crash reports",
-                    isOn: $crashReportingEnabled
-                )
-
+            Section {
+                Toggle("Share crash reports", isOn: $crashReportingEnabled)
+            } header: {
+                Text("Crash Reports")
+            } footer: {
                 Text(.settingsPrivacyCrashReports)
-                .font(.callout)
-                .foregroundStyle(.secondary)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)

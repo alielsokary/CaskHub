@@ -78,21 +78,22 @@ struct GeneralSettingsView: View {
                 )
             }
             Section("Sidebar") {
-                Toggle("Show Adopt Apps", isOn: $showAdoptApps)
-                Text("Adopt Apps lists installed apps that Homebrew can start managing for you.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                Toggle("Show Taps", isOn: $showTaps)
-                Text("Taps lists the third-party Homebrew taps you added and their casks.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
+                Toggle(isOn: $showAdoptApps) {
+                    Text("Show Adopt Apps")
+                    hint(Text("Adopt Apps lists installed apps that Homebrew can start managing for you."))
+                }
+                Toggle(isOn: $showTaps) {
+                    Text("Show Taps")
+                    hint(Text("Taps lists the third-party Homebrew taps you added and their casks."))
+                }
             }
-            Section("Installed") {
+            Section {
                 Toggle("Show apps managed outside Homebrew", isOn: $showExternallyManagedApps)
                     .toggleStyle(.switch)
-                Text("Show installed apps available in Homebrew but managed elsewhere.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
+            } header: {
+                Text("Installed")
+            } footer: {
+                hint(Text("Show installed apps available in Homebrew but managed elsewhere."))
             }
             Section {
                 Toggle(isOn: Binding(
@@ -101,15 +102,14 @@ struct GeneralSettingsView: View {
                 )) {
                     Text(.settingsUninstallRemoveAppData)
                 }
-                Text(.settingsUninstallDescription)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
             } header: {
                 Text(.settingsUninstallTitle)
+            } footer: {
+                hint(Text(.settingsUninstallDescription))
             }
             AdministratorPasswordSettingsSection(model: touchIDModel)
             Section("Permissions") {
-                LabeledContent("App Management") {
+                LabeledContent {
                     HStack(spacing: 10) {
                         permissionBadge(settingsModel.appManagement)
                         if settingsModel.appManagement != .granted {
@@ -118,11 +118,11 @@ struct GeneralSettingsView: View {
                             }
                         }
                     }
+                } label: {
+                    Text("App Management")
+                    hint(Text(.settingsAppManagementDescription))
                 }
-                Text(.settingsAppManagementDescription)
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                LabeledContent("Full Disk Access") {
+                LabeledContent {
                     HStack(spacing: 10) {
                         permissionBadge(fullDiskAccess)
                         if fullDiskAccess != .granted {
@@ -131,10 +131,10 @@ struct GeneralSettingsView: View {
                             }
                         }
                     }
+                } label: {
+                    Text("Full Disk Access")
+                    hint(Text(.settingsFullDiskAccessDescription))
                 }
-                Text(.settingsFullDiskAccessDescription)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)
@@ -172,6 +172,10 @@ struct GeneralSettingsView: View {
             Text(title)
         }
         .foregroundStyle(tint)
+    }
+
+    private func hint(_ text: Text) -> Text {
+        text.font(.footnote).foregroundStyle(.secondary)
     }
 }
 
