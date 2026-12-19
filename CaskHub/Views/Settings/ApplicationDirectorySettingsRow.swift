@@ -12,6 +12,8 @@ struct ApplicationDirectorySettingsRow: View {
     let localHomebrew: LocalHomebrewService
     @State private var model: ApplicationDirectorySettingsModel
     @FocusState private var isFieldFocused: Bool
+    @Environment(\.catalogTextScale) private var textScale
+    private var typography: CHType.Settings { CHType.Settings(scale: textScale) }
 
     init(localHomebrew: LocalHomebrewService) {
         self.localHomebrew = localHomebrew
@@ -53,7 +55,7 @@ struct ApplicationDirectorySettingsRow: View {
                     .foregroundStyle(.red)
             }
             Text("New installs land here. Apps already installed stay where they are.")
-                .font(.caption)
+                .font(typography.caption)
                 .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

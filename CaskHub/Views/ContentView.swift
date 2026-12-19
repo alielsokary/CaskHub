@@ -19,7 +19,7 @@ struct ContentView: View {
     @Environment(CategoryService.self) private var categoryService
     @Environment(LocalHomebrewService.self) var localHomebrew
     @Environment(MaintenanceViewModel.self) private var maintenance
-    @AppStorage("catalogTextSize") private var catalogTextSize: CatalogTextSize = .standard
+    @AppStorage(CatalogTextSize.storageKey) private var catalogTextSize: CatalogTextSize = .standard
     @AppStorage("viewMode") var viewMode: ViewMode = .grid
     @AppStorage(Self.showExternallyManagedAppsKey) var showExternallyManagedApps = true
     @FocusState private var searchFocused: Bool

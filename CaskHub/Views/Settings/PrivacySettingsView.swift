@@ -10,26 +10,28 @@ import SwiftUI
 struct PrivacySettingsView: View {
     @AppStorage(Analytics.enabledKey) private var analyticsEnabled = true
     @AppStorage(CrashReporter.enabledKey) private var crashReportingEnabled = true
+    @Environment(\.catalogTextScale) private var textScale
+    private var typography: CHType.Settings { CHType.Settings(scale: textScale) }
 
     var body: some View {
         Form {
             Section {
                 Toggle("Share anonymous usage analytics", isOn: $analyticsEnabled)
             } header: {
-                Text("Usage Analytics")
+                Text("Usage Analytics").font(typography.sectionTitle)
             } footer: {
                 Text(.settingsPrivacyUsageAnalytics)
-                    .font(.footnote)
+                    .font(typography.footnote)
                     .foregroundStyle(.secondary)
             }
 
             Section {
                 Toggle("Share crash reports", isOn: $crashReportingEnabled)
             } header: {
-                Text("Crash Reports")
+                Text("Crash Reports").font(typography.sectionTitle)
             } footer: {
                 Text(.settingsPrivacyCrashReports)
-                    .font(.footnote)
+                    .font(typography.footnote)
                     .foregroundStyle(.secondary)
             }
         }

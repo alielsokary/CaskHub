@@ -168,6 +168,7 @@
 		CE0920260000000000000001 /* IconRefreshTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0920260000000000000002 /* IconRefreshTests.swift */; };
 		ABCA0F0300ABCA0F0300ABCA /* SettingsViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCA0F0400ABCA0F0400ABCA /* SettingsViewTests.swift */; };
 		7D1D0000000000000000001D /* AdministratorPasswordSettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1D0000000000000000001C /* AdministratorPasswordSettingsTests.swift */; };
+		B5E7A11C0000000000000002 /* SettingsTextSizeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5E7A11C0000000000000001 /* SettingsTextSizeTests.swift */; };
 		C1A000000000000000000004 /* LaunchCardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A000000000000000000003 /* LaunchCardTests.swift */; };
 		ABCA0F0500ABCA0F0500ABCA /* ContentViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCA0F0600ABCA0F0600ABCA /* ContentViewTests.swift */; };
 		B08000000000000000000002 /* CaskHubCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = B08000000000000000000001 /* CaskHubCommands.swift */; };
@@ -424,6 +425,7 @@
 		CE0920260000000000000002 /* IconRefreshTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconRefreshTests.swift; sourceTree = "<group>"; };
 		ABCA0F0400ABCA0F0400ABCA /* SettingsViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewTests.swift; sourceTree = "<group>"; };
 		7D1D0000000000000000001C /* AdministratorPasswordSettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdministratorPasswordSettingsTests.swift; sourceTree = "<group>"; };
+		B5E7A11C0000000000000001 /* SettingsTextSizeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTextSizeTests.swift; sourceTree = "<group>"; };
 		C1A000000000000000000003 /* LaunchCardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchCardTests.swift; sourceTree = "<group>"; };
 		ABCA0F0600ABCA0F0600ABCA /* ContentViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentViewTests.swift; sourceTree = "<group>"; };
 		B08000000000000000000001 /* CaskHubCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaskHubCommands.swift; sourceTree = "<group>"; };
@@ -1074,6 +1076,7 @@
 				C1A000000000000000000003 /* LaunchCardTests.swift */,
 				ABCA0F0400ABCA0F0400ABCA /* SettingsViewTests.swift */,
 				7D1D0000000000000000001C /* AdministratorPasswordSettingsTests.swift */,
+				B5E7A11C0000000000000001 /* SettingsTextSizeTests.swift */,
 				B0C000000000000000000004 /* ShelfSetupViewTests.swift */,
 				8D8BBC63FC69CB0C0180BEBD /* PinnedUpdatesCardTests.swift */,
 				EE8CAA93D9ECDEC2664F7998 /* NativeSearchFieldTests.swift */,
@@ -1539,6 +1542,7 @@
 				CE0920260000000000000001 /* IconRefreshTests.swift in Sources */,
 				ABCA0F0300ABCA0F0300ABCA /* SettingsViewTests.swift in Sources */,
 				7D1D0000000000000000001D /* AdministratorPasswordSettingsTests.swift in Sources */,
+				B5E7A11C0000000000000002 /* SettingsTextSizeTests.swift in Sources */,
 				C1A000000000000000000004 /* LaunchCardTests.swift in Sources */,
 				B0C000000000000000000005 /* ShelfSetupViewTests.swift in Sources */,
 				5929D6D0DE92B1E0D5E6594E /* PinnedUpdatesCardTests.swift in Sources */,

@@ -9,25 +9,29 @@ import SwiftUI
 
 struct UpdateSettingsView: View {
     @Environment(UpdaterService.self) private var updater
+    @Environment(\.catalogTextScale) private var textScale
+    private var typography: CHType.Settings { CHType.Settings(scale: textScale) }
 
     var body: some View {
         @Bindable var updater = updater
         Form {
-            Section("Automatic Updates") {
+            Section {
                 Toggle(
                     "Automatically check for updates",
                     isOn: $updater.automaticallyChecksForUpdates
                 )
 
                 Text(.settingsUpdatesAutomaticChecks)
-                .font(.callout)
+                .font(typography.callout)
                 .foregroundStyle(.secondary)
+            } header: {
+                Text("Automatic Updates").font(typography.sectionTitle)
             }
 
             Section {
                 HStack {
                     Text(lastCheckDescription)
-                        .font(.callout)
+                        .font(typography.callout)
                         .foregroundStyle(.secondary)
 
                     Spacer()

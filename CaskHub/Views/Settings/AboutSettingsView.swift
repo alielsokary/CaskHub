@@ -9,6 +9,8 @@ import AppKit
 import SwiftUI
 
 struct AboutSettingsView: View {
+    @Environment(\.catalogTextScale) private var textScale
+    private var typography: CHType.Settings { CHType.Settings(scale: textScale) }
     private var version: String {
         let info = Bundle.main.infoDictionary
         let short = info?["CFBundleShortVersionString"] as? String ?? "—"
@@ -23,25 +25,25 @@ struct AboutSettingsView: View {
                 .frame(width: 72, height: 72)
 
             Text("CaskHub")
-                .font(.title2.bold())
+                .font(typography.title2.bold())
 
             Text(version)
-                .font(.callout)
+                .font(typography.callout)
                 .foregroundStyle(.secondary)
                 .textSelection(.enabled)
 
             Text("Made with ❤️ by Ali Elsokary")
-                .font(.callout)
+                .font(typography.callout)
                 .padding(.top, 4)
 
             Link("github.com/alielsokary/CaskHub", destination: CaskHubLinks.repository)
-                .font(.callout)
+                .font(typography.callout)
 
             Spacer()
 
             VStack(alignment: .leading, spacing: 8) {
                 Text("Support & community")
-                    .font(.headline)
+                    .font(typography.headline)
                     .padding(.horizontal, 10)
 
                 GroupBox {
@@ -72,7 +74,7 @@ struct AboutSettingsView: View {
             .padding(.bottom, 12)
 
             Text("© 2026 Ali Elsokary. All rights reserved.")
-                .font(.footnote)
+                .font(typography.footnote)
                 .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -89,7 +91,7 @@ struct AboutSettingsView: View {
         Link(destination: destination) {
             HStack(spacing: 12) {
                 Image(systemName: symbol)
-                    .font(.title2)
+                    .font(typography.title2)
                     .foregroundStyle(.secondary)
                     .frame(width: 24)
                     .accessibilityHidden(true)
@@ -97,14 +99,14 @@ struct AboutSettingsView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title)
                     Text(subtitle)
-                        .font(.callout)
+                        .font(typography.callout)
                         .foregroundStyle(.secondary)
                 }
 
                 Spacer(minLength: 12)
 
                 Text(service)
-                    .font(.callout)
+                    .font(typography.callout)
                     .foregroundStyle(.secondary)
 
                 Image(systemName: "arrow.up.forward")

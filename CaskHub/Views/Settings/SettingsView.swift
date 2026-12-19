@@ -19,6 +19,7 @@ enum SettingsSection: Hashable {
 
 struct SettingsView: View {
     @Binding var selection: SettingsSection
+    @AppStorage(CatalogTextSize.storageKey) private var textSize: CatalogTextSize = .standard
 
     var body: some View {
         TabView(selection: $selection) {
@@ -54,6 +55,8 @@ struct SettingsView: View {
                 .tag(SettingsSection.about)
         }
         .frame(width: 650, height: 560)
+        .font(CHType.Settings(scale: textSize.scale).defaultFont)
+        .environment(\.catalogTextScale, textSize.scale)
     }
 }
 
@@ -65,10 +68,12 @@ struct GeneralSettingsView: View {
     @AppStorage(SidebarView.showAdoptKey) private var showAdoptApps = true
     @AppStorage(SidebarView.showTapsKey) private var showTaps = true
     @AppStorage(ContentView.showExternallyManagedAppsKey) private var showExternallyManagedApps = true
+    @Environment(\.catalogTextScale) private var textScale
+    private var typography: CHType.Settings { CHType.Settings(scale: textScale) }
 
     var body: some View {
         Form {
-            Section("Startup") {
+            Section {
                 Toggle(
                     "Launch CaskHub at login",
                     isOn: Binding(
@@ -76,8 +81,10 @@ struct GeneralSettingsView: View {
                         set: { settingsModel.setLaunchAtLogin($0) }
                     )
                 )
+            } header: {
+                Text("Startup").font(typography.sectionTitle)
             }
-            Section("Sidebar") {
+            Section {
                 Toggle(isOn: $showAdoptApps) {
                     Text("Show Adopt Apps")
                     hint(Text("Adopt Apps lists installed apps that Homebrew can start managing for you."))
@@ -86,12 +93,14 @@ struct GeneralSettingsView: View {
                     Text("Show Taps")
                     hint(Text("Taps lists the third-party Homebrew taps you added and their casks."))
                 }
+            } header: {
+                Text("Sidebar").font(typography.sectionTitle)
             }
             Section {
                 Toggle("Show apps managed outside Homebrew", isOn: $showExternallyManagedApps)
                     .toggleStyle(.switch)
             } header: {
-                Text("Installed")
+                Text("Installed").font(typography.sectionTitle)
             } footer: {
                 hint(Text("Show installed apps available in Homebrew but managed elsewhere."))
             }
@@ -103,12 +112,12 @@ struct GeneralSettingsView: View {
                     Text(.settingsUninstallRemoveAppData)
                 }
             } header: {
-                Text(.settingsUninstallTitle)
+                Text(.settingsUninstallTitle).font(typography.sectionTitle)
             } footer: {
                 hint(Text(.settingsUninstallDescription))
             }
             AdministratorPasswordSettingsSection(model: touchIDModel)
-            Section("Permissions") {
+            Section {
                 LabeledContent {
                     HStack(spacing: 10) {
                         permissionBadge(settingsModel.appManagement)
@@ -135,6 +144,8 @@ struct GeneralSettingsView: View {
                     Text("Full Disk Access")
                     hint(Text(.settingsFullDiskAccessDescription))
                 }
+            } header: {
+                Text("Permissions").font(typography.sectionTitle)
             }
         }
         .formStyle(.grouped)
@@ -175,7 +186,7 @@ struct GeneralSettingsView: View {
     }
 
     private func hint(_ text: Text) -> Text {
-        text.font(.footnote).foregroundStyle(.secondary)
+        text.font(typography.footnote).foregroundStyle(.secondary)
     }
 }
 
@@ -190,6 +201,8 @@ struct HomebrewSettingsView: View {
 private struct HomebrewSettingsContent: View {
     let localHomebrew: LocalHomebrewService
     @State private var locationModel: HomebrewLocationSettingsModel
+    @Environment(\.catalogTextScale) private var textScale
+    private var typography: CHType.Settings { CHType.Settings(scale: textScale) }
 
     init(localHomebrew: LocalHomebrewService) {
         self.localHomebrew = localHomebrew
@@ -201,7 +214,7 @@ private struct HomebrewSettingsContent: View {
     var body: some View {
         @Bindable var locationModel = locationModel
         Form {
-            Section("Status") {
+            Section {
                 LabeledContent("Homebrew") {
                     if let version = localHomebrew.brewVersion {
                         Label("Installed (\(version))", systemImage: "checkmark.circle.fill")
@@ -220,8 +233,10 @@ private struct HomebrewSettingsContent: View {
                     "Architecture",
                     value: HomebrewLocator.isAppleSilicon ? "Apple Silicon" : "Intel"
                 )
+            } header: {
+                Text("Status").font(typography.sectionTitle)
             }
-            Section("Paths") {
+            Section {
                 VStack(alignment: .leading, spacing: 12) {
                     Picker("Homebrew Location", selection: $locationModel.selection) {
                         locationOption(.appleSilicon, title: "Apple Silicon Mac")
@@ -272,14 +287,18 @@ private struct HomebrewSettingsContent: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 ApplicationDirectorySettingsRow(localHomebrew: localHomebrew)
+            } header: {
+                Text("Paths").font(typography.sectionTitle)
             }
-            Section("Library") {
+            Section {
                 LabeledContent("Installed Casks", value: "\(localHomebrew.installedCaskCount)")
                 LabeledContent(
                     "Last Scan",
                     value: localHomebrew.lastRefresh?.formatted(date: .abbreviated, time: .shortened)
                         ?? String(localized: "Never")
                 )
+            } header: {
+                Text("Library").font(typography.sectionTitle)
             }
         }
         .formStyle(.grouped)
@@ -309,7 +328,7 @@ private struct HomebrewSettingsContent: View {
             }
             if let path = choice.brewBinaryPath {
                 Text(path)
-                    .font(.callout.monospaced())
+                    .font(typography.calloutMono)
                     .foregroundStyle(.secondary)
                     .textSelection(.enabled)
             }
