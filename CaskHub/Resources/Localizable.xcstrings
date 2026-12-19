@@ -19686,6 +19686,54 @@
         }
       }
     },
+    "shelfSetup.brewfile.description" : {
+      "comment" : "Explains what the Brewfile card is for",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export your installed apps to another Mac, or import them from one."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporta tus apps instaladas a otro Mac o impórtalas desde otro."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экспортируйте установленные приложения на другой Mac или импортируйте их с другого."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yüklü uygulamalarınızı başka bir Mac’e aktarın veya başka bir Mac’ten içe aktarın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Експортуйте встановлені програми на інший Mac або імпортуйте їх з іншого."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将已安装的应用导出到另一台 Mac，或从另一台 Mac 导入。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將已安裝的 App 匯出到另一台 Mac，或從另一台 Mac 匯入。"
+          }
+        }
+      }
+    },
     "shelfSetup.brewfile.export.button" : {
       "comment" : "Button that saves the shelf as a Brewfile",
       "extractionState" : "manual",
