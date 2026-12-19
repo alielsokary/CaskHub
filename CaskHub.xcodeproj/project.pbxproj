@@ -108,6 +108,7 @@
 		5AFE00000000000000000008 /* SavedCaskStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AFE00000000000000000009 /* SavedCaskStore.swift */; };
 		41DFD4A730028F7D00608C7A /* CaskCatalogViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41DFD47630028F7D00608C7A /* CaskCatalogViewModel.swift */; };
 		41DFD4A830028F7D00608C7A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41DFD47830028F7D00608C7A /* SettingsView.swift */; };
+		A1CA0DE50000000000000002 /* AboutSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CA0DE50000000000000001 /* AboutSettingsView.swift */; };
 		41DFD4A930028F7D00608C7A /* CaskActionAlerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41DFD47A30028F7D00608C7A /* CaskActionAlerts.swift */; };
 		B0AD00000000000000000008 /* CaskUninstallAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0AD00000000000000000007 /* CaskUninstallAlert.swift */; };
 		41DFD4AA30028F7D00608C7A /* CaskCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41DFD47B30028F7D00608C7A /* CaskCardView.swift */; };
@@ -370,6 +371,7 @@
 		5AFE00000000000000000009 /* SavedCaskStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedCaskStore.swift; sourceTree = "<group>"; };
 		41DFD47630028F7D00608C7A /* CaskCatalogViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaskCatalogViewModel.swift; sourceTree = "<group>"; };
 		41DFD47830028F7D00608C7A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A1CA0DE50000000000000001 /* AboutSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutSettingsView.swift; sourceTree = "<group>"; };
 		41DFD47A30028F7D00608C7A /* CaskActionAlerts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaskActionAlerts.swift; sourceTree = "<group>"; };
 		B0AD00000000000000000007 /* CaskUninstallAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaskUninstallAlert.swift; sourceTree = "<group>"; };
 		41DFD47B30028F7D00608C7A /* CaskCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaskCardView.swift; sourceTree = "<group>"; };
@@ -674,6 +676,7 @@
 			children = (
 				A17200000000000000000001 /* ApplicationDirectorySettingsRow.swift */,
 				7D1D0000000000000000001E /* AdministratorPasswordSettingsSection.swift */,
+				A1CA0DE50000000000000001 /* AboutSettingsView.swift */,
 				41DFD4E130028F7D00608C7A /* AppearanceSettingsView.swift */,
 				41DFD47830028F7D00608C7A /* SettingsView.swift */,
 				C1A000000000000000000005 /* PrivacySettingsView.swift */,
@@ -1465,6 +1468,7 @@
 				F2900000000000000000001B /* CatalogProjector.swift in Sources */,
 				A29100000000000000000002 /* CaskMetadataProjector.swift in Sources */,
 				41DFD4A830028F7D00608C7A /* SettingsView.swift in Sources */,
+				A1CA0DE50000000000000002 /* AboutSettingsView.swift in Sources */,
 				41DFD4E230028F7D00608C7A /* AppearanceSettingsView.swift in Sources */,
 				A26000000000000000000002 /* UpdateSettingsView.swift in Sources */,
 				C1A000000000000000000006 /* PrivacySettingsView.swift in Sources */,
