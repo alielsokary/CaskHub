@@ -16,16 +16,13 @@ struct UpdateSettingsView: View {
         @Bindable var updater = updater
         Form {
             Section {
-                Toggle(
-                    "Automatically check for updates",
-                    isOn: $updater.automaticallyChecksForUpdates
-                )
-
-                Text(.settingsUpdatesAutomaticChecks)
-                .font(typography.callout)
-                .foregroundStyle(.secondary)
+                Toggle("Automatically check for updates", isOn: $updater.automaticallyChecksForUpdates)
             } header: {
                 Text("Automatic Updates").font(typography.sectionTitle)
+            } footer: {
+                Text(.settingsUpdatesAutomaticChecks)
+                    .font(typography.footnote)
+                    .foregroundStyle(.secondary)
             }
 
             Section {
