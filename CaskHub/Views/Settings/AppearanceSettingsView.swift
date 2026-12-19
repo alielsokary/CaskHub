@@ -59,7 +59,7 @@ struct AppearanceSettingsView: View {
                     .frame(maxWidth: 320)
                 }
                 .frame(maxWidth: .infinity, alignment: .trailing)
-                Text("Adjust text in app cards, lists, the sidebar, and the status bar.")
+                Text("Adjust text in app cards, lists, the sidebar, the status bar, and Settings.")
                     .font(typography.caption)
                     .foregroundStyle(.secondary)
             } header: {

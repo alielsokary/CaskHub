@@ -3157,30 +3157,42 @@
         }
       }
     },
-    "Adjust text in app cards, lists, the sidebar, and the status bar." : {
+    "Adjust text in app cards, lists, the sidebar, the status bar, and Settings." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajusta el texto de las tarjetas de apps, las listas, la barra lateral y la barra de estado."
+            "value" : "Ajusta el texto de las tarjetas de apps, las listas, la barra lateral, la barra de estado y Ajustes."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Размер текста в карточках приложений, списках, боковой панели и строке состояния."
+            "value" : "Размер текста в карточках приложений, списках, боковой панели, строке состояния и окне «Настройки»."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uygulama kartları, listeler, kenar çubuğu ve durum çubuğundaki metin boyutunu ayarlayın."
+            "value" : "Uygulama kartları, listeler, kenar çubuğu, durum çubuğu ve Ayarlar’daki metin boyutunu ayarlayın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розмір тексту в картках програм, списках, бічній панелі, рядку стану та вікні «Параметри»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "调整应用卡片、列表、边栏、状态栏和「设置」中的文字。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "調整 App 卡片、列表、側邊欄與狀態列中的文字。"
+            "value" : "調整 App 卡片、列表、側邊欄、狀態列與「設定」中的文字。"
           }
         }
       }
