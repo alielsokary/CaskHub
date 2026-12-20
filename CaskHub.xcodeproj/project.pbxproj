@@ -151,7 +151,9 @@
 		A26000000000000000000004 /* UpdateSettingsViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A26000000000000000000003 /* UpdateSettingsViewTests.swift */; };
 		C0F1E0000000000000000030 /* HoverHintTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0F1E0000000000000000040 /* HoverHintTests.swift */; };
 		A29000000000000000000002 /* ApplicationTerminationCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A29000000000000000000001 /* ApplicationTerminationCoordinator.swift */; };
+		A1A9C0DE0000000000000022 /* ApplicationRelauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A9C0DE0000000000000021 /* ApplicationRelauncher.swift */; };
 		A29000000000000000000004 /* ApplicationTerminationCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A29000000000000000000003 /* ApplicationTerminationCoordinatorTests.swift */; };
+		A1A9C0DE0000000000000032 /* ApplicationRelauncherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A9C0DE0000000000000031 /* ApplicationRelauncherTests.swift */; };
 		A29100000000000000000002 /* CaskMetadataProjector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A29100000000000000000001 /* CaskMetadataProjector.swift */; };
 		A29100000000000000000004 /* CaskMetadataProjectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A29100000000000000000003 /* CaskMetadataProjectorTests.swift */; };
 		A29100000000000000000007 /* InstallationDateIndexTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A29100000000000000000006 /* InstallationDateIndexTests.swift */; };
@@ -410,7 +412,9 @@
 		A26000000000000000000003 /* UpdateSettingsViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateSettingsViewTests.swift; sourceTree = "<group>"; };
 		C0F1E0000000000000000040 /* HoverHintTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoverHintTests.swift; sourceTree = "<group>"; };
 		A29000000000000000000001 /* ApplicationTerminationCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationTerminationCoordinator.swift; sourceTree = "<group>"; };
+		A1A9C0DE0000000000000021 /* ApplicationRelauncher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationRelauncher.swift; sourceTree = "<group>"; };
 		A29000000000000000000003 /* ApplicationTerminationCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationTerminationCoordinatorTests.swift; sourceTree = "<group>"; };
+		A1A9C0DE0000000000000031 /* ApplicationRelauncherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationRelauncherTests.swift; sourceTree = "<group>"; };
 		A29100000000000000000001 /* CaskMetadataProjector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaskMetadataProjector.swift; sourceTree = "<group>"; };
 		A29100000000000000000003 /* CaskMetadataProjectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaskMetadataProjectorTests.swift; sourceTree = "<group>"; };
 		A29100000000000000000006 /* InstallationDateIndexTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstallationDateIndexTests.swift; sourceTree = "<group>"; };
@@ -568,6 +572,7 @@
 			isa = PBXGroup;
 			children = (
 				A29000000000000000000001 /* ApplicationTerminationCoordinator.swift */,
+				A1A9C0DE0000000000000021 /* ApplicationRelauncher.swift */,
 				41DFD44E30028F7D00608C7A /* Askpass.swift */,
 				41DFD44F30028F7D00608C7A /* CaskHubApp.swift */,
 				B08000000000000000000001 /* CaskHubCommands.swift */,
@@ -787,6 +792,7 @@
 				B09000000000000000000001 /* ApplicationMenuTests.swift */,
 				7D1D0000000000000000001A /* AskpassTests.swift */,
 				A29000000000000000000003 /* ApplicationTerminationCoordinatorTests.swift */,
+				A1A9C0DE0000000000000031 /* ApplicationRelauncherTests.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -1365,6 +1371,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A29000000000000000000002 /* ApplicationTerminationCoordinator.swift in Sources */,
+				A1A9C0DE0000000000000022 /* ApplicationRelauncher.swift in Sources */,
 				41DFD48B30028F7D00608C7A /* Askpass.swift in Sources */,
 				41DFD48C30028F7D00608C7A /* CaskHubApp.swift in Sources */,
 				B08000000000000000000002 /* CaskHubCommands.swift in Sources */,
@@ -1524,6 +1531,7 @@
 				B09000000000000000000002 /* ApplicationMenuTests.swift in Sources */,
 				7D1D0000000000000000001B /* AskpassTests.swift in Sources */,
 				A29000000000000000000004 /* ApplicationTerminationCoordinatorTests.swift in Sources */,
+				A1A9C0DE0000000000000032 /* ApplicationRelauncherTests.swift in Sources */,
 				41DFD4B330028F9F00608C7A /* AnalyticsTests.swift in Sources */,
 				41EA00023005200100C45A51 /* AppHangReportingTests.swift in Sources */,
 				9F811AFFA71B25E827C7822E /* FailureTelemetryTests.swift in Sources */,
