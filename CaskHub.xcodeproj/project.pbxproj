@@ -169,6 +169,7 @@
 		ABCA0F0300ABCA0F0300ABCA /* SettingsViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCA0F0400ABCA0F0400ABCA /* SettingsViewTests.swift */; };
 		7D1D0000000000000000001D /* AdministratorPasswordSettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1D0000000000000000001C /* AdministratorPasswordSettingsTests.swift */; };
 		B5E7A11C0000000000000002 /* SettingsTextSizeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5E7A11C0000000000000001 /* SettingsTextSizeTests.swift */; };
+		A1A9C0DE0000000000000012 /* AppLanguageSettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A9C0DE0000000000000011 /* AppLanguageSettingsTests.swift */; };
 		C1A000000000000000000004 /* LaunchCardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A000000000000000000003 /* LaunchCardTests.swift */; };
 		ABCA0F0500ABCA0F0500ABCA /* ContentViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCA0F0600ABCA0F0600ABCA /* ContentViewTests.swift */; };
 		B08000000000000000000002 /* CaskHubCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = B08000000000000000000001 /* CaskHubCommands.swift */; };
@@ -233,6 +234,7 @@
 		F2900000000000000000001D /* DownloadMetadataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2900000000000000000001D /* DownloadMetadataProvider.swift */; };
 		F2900000000000000000001F /* DownloadMetadataProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2900000000000000000001F /* DownloadMetadataProviderTests.swift */; };
 		F29000000000000000000021 /* SettingsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = E29000000000000000000021 /* SettingsModels.swift */; };
+		A1A9C0DE0000000000000002 /* AppLanguageSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A9C0DE0000000000000001 /* AppLanguageSettings.swift */; };
 		F30000000000000000000002 /* ApplicationDiscovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30000000000000000000001 /* ApplicationDiscovery.swift */; };
 		F30000000000000000000004 /* PackageReceiptResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30000000000000000000003 /* PackageReceiptResolver.swift */; };
 		F30000000000000000000006 /* HomebrewLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30000000000000000000005 /* HomebrewLocator.swift */; };
@@ -426,6 +428,7 @@
 		ABCA0F0400ABCA0F0400ABCA /* SettingsViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewTests.swift; sourceTree = "<group>"; };
 		7D1D0000000000000000001C /* AdministratorPasswordSettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdministratorPasswordSettingsTests.swift; sourceTree = "<group>"; };
 		B5E7A11C0000000000000001 /* SettingsTextSizeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTextSizeTests.swift; sourceTree = "<group>"; };
+		A1A9C0DE0000000000000011 /* AppLanguageSettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguageSettingsTests.swift; sourceTree = "<group>"; };
 		C1A000000000000000000003 /* LaunchCardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchCardTests.swift; sourceTree = "<group>"; };
 		ABCA0F0600ABCA0F0600ABCA /* ContentViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentViewTests.swift; sourceTree = "<group>"; };
 		B08000000000000000000001 /* CaskHubCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaskHubCommands.swift; sourceTree = "<group>"; };
@@ -502,6 +505,7 @@
 		E2900000000000000000001D /* DownloadMetadataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadMetadataProvider.swift; sourceTree = "<group>"; };
 		E2900000000000000000001F /* DownloadMetadataProviderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadMetadataProviderTests.swift; sourceTree = "<group>"; };
 		E29000000000000000000021 /* SettingsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsModels.swift; sourceTree = "<group>"; };
+		A1A9C0DE0000000000000001 /* AppLanguageSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguageSettings.swift; sourceTree = "<group>"; };
 		F27000000000000000000001 /* CatalogProjectionCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogProjectionCache.swift; sourceTree = "<group>"; };
 		F27000000000000000000003 /* CaskCatalogViewModel+Projection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CaskCatalogViewModel+Projection.swift"; sourceTree = "<group>"; };
 		F28000000000000000000001 /* InstallationIndexBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstallationIndexBuilder.swift; sourceTree = "<group>"; };
@@ -879,6 +883,7 @@
 			isa = PBXGroup;
 			children = (
 				E29000000000000000000021 /* SettingsModels.swift */,
+				A1A9C0DE0000000000000001 /* AppLanguageSettings.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -1077,6 +1082,7 @@
 				ABCA0F0400ABCA0F0400ABCA /* SettingsViewTests.swift */,
 				7D1D0000000000000000001C /* AdministratorPasswordSettingsTests.swift */,
 				B5E7A11C0000000000000001 /* SettingsTextSizeTests.swift */,
+				A1A9C0DE0000000000000011 /* AppLanguageSettingsTests.swift */,
 				B0C000000000000000000004 /* ShelfSetupViewTests.swift */,
 				8D8BBC63FC69CB0C0180BEBD /* PinnedUpdatesCardTests.swift */,
 				EE8CAA93D9ECDEC2664F7998 /* NativeSearchFieldTests.swift */,
@@ -1436,6 +1442,7 @@
 				F29000000000000000000017 /* LocalHomebrewService+Intents.swift in Sources */,
 				F2900000000000000000001D /* DownloadMetadataProvider.swift in Sources */,
 				F29000000000000000000021 /* SettingsModels.swift in Sources */,
+				A1A9C0DE0000000000000002 /* AppLanguageSettings.swift in Sources */,
 				F30000000000000000000002 /* ApplicationDiscovery.swift in Sources */,
 				F30000000000000000000004 /* PackageReceiptResolver.swift in Sources */,
 				F30000000000000000000006 /* HomebrewLocator.swift in Sources */,
@@ -1543,6 +1550,7 @@
 				ABCA0F0300ABCA0F0300ABCA /* SettingsViewTests.swift in Sources */,
 				7D1D0000000000000000001D /* AdministratorPasswordSettingsTests.swift in Sources */,
 				B5E7A11C0000000000000002 /* SettingsTextSizeTests.swift in Sources */,
+				A1A9C0DE0000000000000012 /* AppLanguageSettingsTests.swift in Sources */,
 				C1A000000000000000000004 /* LaunchCardTests.swift in Sources */,
 				B0C000000000000000000005 /* ShelfSetupViewTests.swift in Sources */,
 				5929D6D0DE92B1E0D5E6594E /* PinnedUpdatesCardTests.swift in Sources */,
