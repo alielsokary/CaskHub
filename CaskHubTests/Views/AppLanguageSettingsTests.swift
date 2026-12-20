@@ -113,6 +113,10 @@ final class AppLanguageSettingsTests: XCTestCase {
         XCTAssertEqual(makeModel(system: ["es-ES"], running: "en").selection, "en")
     }
 
+    func test_general_settings_composes_the_language_section() {
+        XCTAssertTrue(String(describing: GeneralSettingsView.Body.self).contains("LanguageSettingsSection"))
+    }
+
     @MainActor
     func test_shipped_bundle_offers_every_language() {
         XCTAssertEqual(

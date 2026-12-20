@@ -84,6 +84,7 @@ struct GeneralSettingsView: View {
             } header: {
                 Text("Startup").font(typography.sectionTitle)
             }
+            LanguageSettingsSection()
             Section {
                 Toggle(isOn: $showAdoptApps) {
                     Text("Show Adopt Apps")
