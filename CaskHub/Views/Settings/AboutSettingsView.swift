@@ -41,37 +41,7 @@ struct AboutSettingsView: View {
 
             Spacer()
 
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Support & community")
-                    .font(typography.headline)
-                    .padding(.horizontal, 10)
-
-                GroupBox {
-                    VStack(spacing: 0) {
-                        supportLink(
-                            "Report a bug",
-                            subtitle: "Help make CaskHub better.",
-                            symbol: "ladybug",
-                            service: "GitHub Issues",
-                            destination: CaskHubLinks.issues
-                        )
-
-                        Divider()
-                            .padding(.horizontal, 4)
-
-                        supportLink(
-                            "Ask a question or share an idea",
-                            subtitle: "Start a conversation with the community.",
-                            symbol: "bubble.left.and.bubble.right",
-                            service: "GitHub Discussions",
-                            destination: CaskHubLinks.discussions
-                        )
-                    }
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 24)
-            .padding(.bottom, 12)
+            supportSection
 
             Text("© 2026 Ali Elsokary. All rights reserved.")
                 .font(typography.footnote)
@@ -79,6 +49,40 @@ struct AboutSettingsView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding()
+    }
+
+    private var supportSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Support & community")
+                .font(typography.headline)
+                .padding(.horizontal, 10)
+
+            GroupBox {
+                VStack(spacing: 0) {
+                    supportLink(
+                        "Report a bug",
+                        subtitle: "Help make CaskHub better.",
+                        symbol: "ladybug",
+                        service: "GitHub Issues",
+                        destination: CaskHubLinks.issues
+                    )
+
+                    Divider()
+                        .padding(.horizontal, 4)
+
+                    supportLink(
+                        "Ask a question or share an idea",
+                        subtitle: "Start a conversation with the community.",
+                        symbol: "bubble.left.and.bubble.right",
+                        service: "GitHub Discussions",
+                        destination: CaskHubLinks.discussions
+                    )
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 24)
+        .padding(.bottom, 12)
     }
 
     private func supportLink(
