@@ -33,7 +33,7 @@ struct TopBarTitle: ToolbarContent {
             }
             .lineLimit(1)
             .fixedSize()
-            .padding(.leading, 4)
+            .padding(.leading, 12)
             // Toolbar items keep their first measured width; a new identity re-measures.
             .id(title)
         }
