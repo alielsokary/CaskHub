@@ -12,8 +12,7 @@ struct ApplicationDirectorySettingsRow: View {
     let localHomebrew: LocalHomebrewService
     @State private var model: ApplicationDirectorySettingsModel
     @FocusState private var isFieldFocused: Bool
-    @Environment(\.catalogTextScale) private var textScale
-    private var typography: CHType.Settings { CHType.Settings(scale: textScale) }
+    @Environment(\.settingsTypography) private var typography
 
     init(localHomebrew: LocalHomebrewService) {
         self.localHomebrew = localHomebrew

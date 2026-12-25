@@ -7,31 +7,21 @@
 
 import SwiftUI
 
-struct RelaunchAction: Equatable {
-    let perform: @MainActor () -> Void
-
-    @MainActor func callAsFunction() { perform() }
-
-    // ponytail: one relaunch action per app, so every instance counts as equal and never invalidates views.
-    static func == (lhs: Self, rhs: Self) -> Bool { true }
-}
-
 extension EnvironmentValues {
-    @Entry var requestRelaunch = RelaunchAction {}
+    @Entry var terminationCoordinator: ApplicationTerminationCoordinator?
 }
 
 struct LanguageSettingsSection: View {
     @State private var model = AppLanguageSettingsModel()
-    @Environment(\.requestRelaunch) private var requestRelaunch
-    @Environment(\.catalogTextScale) private var textScale
-    private var typography: CHType.Settings { CHType.Settings(scale: textScale) }
+    @Environment(\.terminationCoordinator) private var terminationCoordinator
+    @Environment(\.settingsTypography) private var typography
 
     var body: some View {
         Section {
-            LabeledContent {
+            LabeledContent("App language") {
                 HStack(spacing: 10) {
                     if model.pendingLanguageName != nil {
-                        Button("Restart") { requestRelaunch() }
+                        Button("Restart") { terminationCoordinator?.requestRelaunch() }
                     }
                     Picker("App language", selection: Binding(get: { model.selection }, set: { model.select($0) })) {
                         Text("System Default").tag(String?.none)
@@ -43,8 +33,6 @@ struct LanguageSettingsSection: View {
                     .labelsHidden()
                     .fixedSize()
                 }
-            } label: {
-                Text("App language")
             }
         } header: {
             Text("Language").font(typography.sectionTitle)

@@ -9,8 +9,7 @@ import SwiftUI
 
 struct UpdateSettingsView: View {
     @Environment(UpdaterService.self) private var updater
-    @Environment(\.catalogTextScale) private var textScale
-    private var typography: CHType.Settings { CHType.Settings(scale: textScale) }
+    @Environment(\.settingsTypography) private var typography
 
     var body: some View {
         @Bindable var updater = updater

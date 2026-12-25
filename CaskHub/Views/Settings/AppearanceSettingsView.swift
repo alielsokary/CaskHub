@@ -15,8 +15,7 @@ struct AppearanceSettingsView: View {
     @AppStorage(CatalogTextSize.storageKey) private var catalogTextSize: CatalogTextSize = .standard
 
     @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.catalogTextScale) private var textScale
-    private var typography: CHType.Settings { CHType.Settings(scale: textScale) }
+    @Environment(\.settingsTypography) private var typography
 
     var body: some View {
         Form {
@@ -102,7 +101,7 @@ struct AppearanceSettingsView: View {
 
 struct MatchSystemToggle: View {
     let showsDetail: Bool
-    @Environment(\.catalogTextScale) private var textScale
+    @Environment(\.settingsTypography) private var typography
 
     @AppStorage("appTheme") private var selectedTheme: String = AppTheme.system.rawValue
     @Environment(\.colorScheme) private var colorScheme
@@ -112,7 +111,7 @@ struct MatchSystemToggle: View {
             Text("Match system appearance")
             if showsDetail {
                 Text("Switch between the light and dark halves with macOS")
-                    .font(CHType.Settings(scale: textScale).subheadline)
+                    .font(typography.subheadline)
             }
         }
         .toggleStyle(.switch)

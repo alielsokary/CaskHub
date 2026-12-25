@@ -10,8 +10,7 @@ import SwiftUI
 struct PrivacySettingsView: View {
     @AppStorage(Analytics.enabledKey) private var analyticsEnabled = true
     @AppStorage(CrashReporter.enabledKey) private var crashReportingEnabled = true
-    @Environment(\.catalogTextScale) private var textScale
-    private var typography: CHType.Settings { CHType.Settings(scale: textScale) }
+    @Environment(\.settingsTypography) private var typography
 
     var body: some View {
         Form {

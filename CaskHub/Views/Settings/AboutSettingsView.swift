@@ -9,8 +9,7 @@ import AppKit
 import SwiftUI
 
 struct AboutSettingsView: View {
-    @Environment(\.catalogTextScale) private var textScale
-    private var typography: CHType.Settings { CHType.Settings(scale: textScale) }
+    @Environment(\.settingsTypography) private var typography
     private var version: String {
         let info = Bundle.main.infoDictionary
         let short = info?["CFBundleShortVersionString"] as? String ?? "—"

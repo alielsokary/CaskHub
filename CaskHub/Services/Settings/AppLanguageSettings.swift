@@ -23,7 +23,12 @@ final class AppLanguageSettingsModel {
 
     let languages: [AppLanguage]
     private(set) var selection: String?
-    private(set) var pendingLanguageName: String?
+    var pendingLanguageName: String? {
+        let effective = selection
+            ?? Bundle.preferredLocalizations(from: localizations, forPreferences: systemLanguages).first
+            ?? "en"
+        return effective == runningLanguage ? nil : Self.nativeName(of: effective)
+    }
 
     private let defaults: UserDefaults
     private let domain: String
@@ -50,21 +55,17 @@ final class AppLanguageSettingsModel {
         selection = (defaults.persistentDomain(forName: domain)?[Self.preferenceKey] as? [String]).flatMap {
             Bundle.preferredLocalizations(from: self.localizations, forPreferences: $0).first
         }
-        updatePendingLanguage()
     }
 
     convenience init() {
+        let systemDefaults = UserDefaults.standard.persistentDomain(forName: UserDefaults.globalDomain)
         self.init(
             defaults: .standard,
             domain: Bundle.main.bundleIdentifier ?? "com.mag.caskhub",
             localizations: Bundle.main.localizations,
-            systemLanguages: Self.systemLanguages(),
+            systemLanguages: systemDefaults?[Self.preferenceKey] as? [String] ?? [],
             runningLanguage: Self.launchLanguage
         )
-    }
-
-    static func systemLanguages() -> [String] {
-        UserDefaults.standard.persistentDomain(forName: UserDefaults.globalDomain)?[preferenceKey] as? [String] ?? []
     }
 
     func select(_ code: String?) {
@@ -74,14 +75,6 @@ final class AppLanguageSettingsModel {
             defaults.removeObject(forKey: Self.preferenceKey)
         }
         selection = code
-        updatePendingLanguage()
-    }
-
-    private func updatePendingLanguage() {
-        let effective = selection
-            ?? Bundle.preferredLocalizations(from: localizations, forPreferences: systemLanguages).first
-            ?? "en"
-        pendingLanguageName = effective == runningLanguage ? nil : Self.nativeName(of: effective)
     }
 
     private static func nativeName(of code: String) -> String {

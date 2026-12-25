@@ -68,8 +68,7 @@ struct GeneralSettingsView: View {
     @AppStorage(SidebarView.showAdoptKey) private var showAdoptApps = true
     @AppStorage(SidebarView.showTapsKey) private var showTaps = true
     @AppStorage(ContentView.showExternallyManagedAppsKey) private var showExternallyManagedApps = true
-    @Environment(\.catalogTextScale) private var textScale
-    private var typography: CHType.Settings { CHType.Settings(scale: textScale) }
+    @Environment(\.settingsTypography) private var typography
 
     var body: some View {
         Form {
@@ -202,8 +201,7 @@ struct HomebrewSettingsView: View {
 private struct HomebrewSettingsContent: View {
     let localHomebrew: LocalHomebrewService
     @State private var locationModel: HomebrewLocationSettingsModel
-    @Environment(\.catalogTextScale) private var textScale
-    private var typography: CHType.Settings { CHType.Settings(scale: textScale) }
+    @Environment(\.settingsTypography) private var typography
 
     init(localHomebrew: LocalHomebrewService) {
         self.localHomebrew = localHomebrew
@@ -329,7 +327,7 @@ private struct HomebrewSettingsContent: View {
             }
             if let path = choice.brewBinaryPath {
                 Text(path)
-                    .font(typography.calloutMono)
+                    .font(typography.callout.monospaced())
                     .foregroundStyle(.secondary)
                     .textSelection(.enabled)
             }

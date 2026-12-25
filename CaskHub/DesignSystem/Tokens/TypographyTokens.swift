@@ -81,6 +81,7 @@ enum CatalogTextSize: String, CaseIterable {
 
 extension EnvironmentValues {
     @Entry var catalogTextScale: CGFloat = 1
+    var settingsTypography: CHType.Settings { CHType.Settings(scale: catalogTextScale) }
 }
 
 extension CHType {
@@ -97,12 +98,11 @@ extension CHType {
         var footnote: Font { sized(.footnote) }
         var caption: Font { sized(.caption) }
         var title2: Font { sized(.title2) }
-        var calloutMono: Font { sized(.callout, design: .monospaced) }
 
-        private func sized(_ style: Font.TextStyle, weight: Font.Weight? = nil, design: Font.Design? = nil) -> Font {
+        private func sized(_ style: Font.TextStyle, weight: Font.Weight? = nil) -> Font {
             // Text styles carry their own line spacing; keep them exact at the standard size.
-            guard scale != 1 else { return .system(style, design: design, weight: weight) }
-            return .system(size: Self.pointSize(style) * scale, weight: weight ?? .regular, design: design ?? .default)
+            guard scale != 1 else { return .system(style, weight: weight) }
+            return .system(size: Self.pointSize(style) * scale, weight: weight ?? .regular)
         }
 
         private static func pointSize(_ style: Font.TextStyle) -> CGFloat {

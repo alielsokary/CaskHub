@@ -20,13 +20,14 @@ nonisolated enum ApplicationRelauncher {
         ]
     }
 
-    static func relaunch(
-        bundleURL: URL = Bundle.main.bundleURL,
-        pid: pid_t = ProcessInfo.processInfo.processIdentifier
-    ) throws {
+    static func relaunch() throws {
         let helper = Process()
         helper.executableURL = URL(fileURLWithPath: "/bin/sh")
-        helper.arguments = helperArguments(waitingFor: pid, thenRun: "/usr/bin/open", target: bundleURL.path)
+        helper.arguments = helperArguments(
+            waitingFor: ProcessInfo.processInfo.processIdentifier,
+            thenRun: "/usr/bin/open",
+            target: Bundle.main.bundleURL.path
+        )
         try helper.run()
     }
 }

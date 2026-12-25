@@ -9,8 +9,7 @@ import SwiftUI
 
 struct AdministratorPasswordSettingsSection: View {
     let model: AdministratorPasswordSettingsModel
-    @Environment(\.catalogTextScale) private var textScale
-    private var typography: CHType.Settings { CHType.Settings(scale: textScale) }
+    @Environment(\.settingsTypography) private var typography
 
     var body: some View {
         if model.isAvailable {
