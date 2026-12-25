@@ -157,6 +157,7 @@ struct CaskHubApp: App {
                 SettingsView(selection: $settingsSection)
                     .environment(updaterService)
                     .environment(localHomebrew)
+                    .environment(\.terminationCoordinator, terminationCoordinator)
             }
         }
         .commands {

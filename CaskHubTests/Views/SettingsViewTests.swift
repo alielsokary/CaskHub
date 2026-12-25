@@ -349,14 +349,18 @@ final class SettingsViewTests: XCTestCase {
     }
 
     @MainActor
-    func test_appearance_split_cards_fit_the_settings_window_in_both_styles() {
+    func test_appearance_split_cards_fit_the_settings_window_in_both_styles_at_every_text_size() {
         defer { AppStyle.current = .classic }
         for style in AppStyle.allCases {
             AppStyle.current = style
-            let host = NSHostingView(rootView: AppearanceSettingsView())
-            host.frame = NSRect(x: 0, y: 0, width: 650, height: 560)
-            host.layoutSubtreeIfNeeded()
-            XCTAssertLessThanOrEqual(host.fittingSize.width, 650, "\(style)")
+            for size in CatalogTextSize.allCases {
+                let host = NSHostingView(
+                    rootView: AppearanceSettingsView().environment(\.catalogTextScale, size.scale)
+                )
+                host.frame = NSRect(x: 0, y: 0, width: 650, height: 560)
+                host.layoutSubtreeIfNeeded()
+                XCTAssertLessThanOrEqual(host.fittingSize.width, 650, "\(style) \(size)")
+            }
         }
     }
 

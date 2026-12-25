@@ -9,6 +9,7 @@ import SwiftUI
 
 struct AdministratorPasswordSettingsSection: View {
     let model: AdministratorPasswordSettingsModel
+    @Environment(\.settingsTypography) private var typography
 
     var body: some View {
         if model.isAvailable {
@@ -19,13 +20,13 @@ struct AdministratorPasswordSettingsSection: View {
                 ))
                 .toggleStyle(.switch)
             } header: {
-                Text("Touch ID")
+                Text("Touch ID").font(typography.sectionTitle)
             } footer: {
                 Text("""
                     Use your fingerprint instead of your password when Homebrew needs administrator access. \
                     Your password is saved in the Keychain and removed when you turn this off.
                     """)
-                    .font(.footnote)
+                    .font(typography.footnote)
                     .foregroundStyle(.secondary)
             }
         }

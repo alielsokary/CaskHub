@@ -3157,30 +3157,42 @@
         }
       }
     },
-    "Adjust text in app cards, lists, the sidebar, and the status bar." : {
+    "Adjust text in app cards, lists, the sidebar, the status bar, and Settings." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajusta el texto de las tarjetas de apps, las listas, la barra lateral y la barra de estado."
+            "value" : "Ajusta el texto de las tarjetas de apps, las listas, la barra lateral, la barra de estado y Ajustes."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Размер текста в карточках приложений, списках, боковой панели и строке состояния."
+            "value" : "Размер текста в карточках приложений, списках, боковой панели, строке состояния и окне «Настройки»."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uygulama kartları, listeler, kenar çubuğu ve durum çubuğundaki metin boyutunu ayarlayın."
+            "value" : "Uygulama kartları, listeler, kenar çubuğu, durum çubuğu ve Ayarlar’daki metin boyutunu ayarlayın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розмір тексту в картках програм, списках, бічній панелі, рядку стану та вікні «Параметри»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "调整应用卡片、列表、边栏、状态栏和「设置」中的文字。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "調整 App 卡片、列表、側邊欄與狀態列中的文字。"
+            "value" : "調整 App 卡片、列表、側邊欄、狀態列與「設定」中的文字。"
           }
         }
       }
@@ -4495,6 +4507,46 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "同時列出 Homebrew 無法驗證的自動更新 App"
+          }
+        }
+      }
+    },
+    "App language" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idioma de la app"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Язык приложения"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulama dili"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мова програми"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用语言"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App 語言"
           }
         }
       }
@@ -6997,6 +7049,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CaskHub 需要管理員權限"
+          }
+        }
+      }
+    },
+    "CaskHub restarts to switch languages." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CaskHub se reinicia para cambiar de idioma."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для смены языка CaskHub перезапустится."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CaskHub dil değiştirmek için yeniden başlar."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щоб змінити мову, CaskHub перезапуститься."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CaskHub 会重新启动以切换语言。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CaskHub 會重新啟動以切換語言。"
           }
         }
       }
@@ -12329,6 +12421,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "繼續執行"
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idioma"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Язык"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dil"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мова"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "语言"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "語言"
           }
         }
       }
@@ -18916,6 +19048,86 @@
         }
       }
     },
+    "Restart" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reiniciar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перезапустить"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden Başlat"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перезапустити"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新启动"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新啟動"
+          }
+        }
+      }
+    },
+    "Restart CaskHub to use %@." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reinicia CaskHub para usar %@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перезапустите CaskHub, чтобы применить язык: %@."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ dilini kullanmak için CaskHub’ı yeniden başlatın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перезапустіть CaskHub, щоб застосувати мову: %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新启动 CaskHub 以使用%@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新啟動 CaskHub 以使用%@。"
+          }
+        }
+      }
+    },
     "Restore" : {
       "localizations" : {
         "es" : {
@@ -19682,6 +19894,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "分享當機報告"
+          }
+        }
+      }
+    },
+    "shelfSetup.brewfile.description" : {
+      "comment" : "Explains what the Brewfile card is for",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export your installed apps to another Mac, or import them from one."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporta tus apps instaladas a otro Mac o impórtalas desde otro."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экспортируйте установленные приложения на другой Mac или импортируйте их с другого."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yüklü uygulamalarınızı başka bir Mac’e aktarın veya başka bir Mac’ten içe aktarın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Експортуйте встановлені програми на інший Mac або імпортуйте їх з іншого."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将已安装的应用导出到另一台 Mac，或从另一台 Mac 导入。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將已安裝的 App 匯出到另一台 Mac，或從另一台 Mac 匯入。"
           }
         }
       }
@@ -22836,6 +23096,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "跟隨系統（目前為%@）"
+          }
+        }
+      }
+    },
+    "System Default" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Predeterminado del sistema"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как в системе"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem Varsayılanı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Як у системі"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系统默认"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系統預設"
           }
         }
       }

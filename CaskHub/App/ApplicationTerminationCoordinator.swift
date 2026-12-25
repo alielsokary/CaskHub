@@ -12,10 +12,13 @@ final class ApplicationTerminationCoordinator: NSObject, NSApplicationDelegate {
     typealias ActiveOperationsProvider = @MainActor () -> Bool
     typealias TerminationRequester = @MainActor () -> Void
     typealias QuitConfirmationPresenter = @MainActor () -> Bool
+    typealias Relauncher = @MainActor () -> Void
 
     private var hasActiveOperations: ActiveOperationsProvider
     private let requestApplicationTermination: TerminationRequester
     private let presentQuitConfirmation: QuitConfirmationPresenter
+    private let relaunchApplication: Relauncher
+    private var relaunchRequested = false
 
     override init() {
         hasActiveOperations = { false }
@@ -35,17 +38,26 @@ final class ApplicationTerminationCoordinator: NSObject, NSApplicationDelegate {
                 alert.runModal()
             } == .alertFirstButtonReturn
         }
+        relaunchApplication = {
+            do {
+                try ApplicationRelauncher.relaunch()
+            } catch {
+                CrashReporter.capture(error)
+            }
+        }
         super.init()
     }
 
     init(
         hasActiveOperations: @escaping ActiveOperationsProvider,
         requestApplicationTermination: @escaping TerminationRequester,
-        presentQuitConfirmation: @escaping QuitConfirmationPresenter
+        presentQuitConfirmation: @escaping QuitConfirmationPresenter,
+        relaunchApplication: @escaping Relauncher
     ) {
         self.hasActiveOperations = hasActiveOperations
         self.requestApplicationTermination = requestApplicationTermination
         self.presentQuitConfirmation = presentQuitConfirmation
+        self.relaunchApplication = relaunchApplication
         super.init()
     }
 
@@ -54,6 +66,11 @@ final class ApplicationTerminationCoordinator: NSObject, NSApplicationDelegate {
     }
 
     func requestTermination() {
+        requestApplicationTermination()
+    }
+
+    func requestRelaunch() {
+        relaunchRequested = true
         requestApplicationTermination()
     }
 
@@ -70,6 +87,15 @@ final class ApplicationTerminationCoordinator: NSObject, NSApplicationDelegate {
             return .terminateNow
         }
 
-        return presentQuitConfirmation() ? .terminateNow : .terminateCancel
+        guard presentQuitConfirmation() else {
+            relaunchRequested = false
+            return .terminateCancel
+        }
+        return .terminateNow
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        guard relaunchRequested else { return }
+        relaunchApplication()
     }
 }

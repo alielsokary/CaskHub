@@ -19,6 +19,7 @@ enum SettingsSection: Hashable {
 
 struct SettingsView: View {
     @Binding var selection: SettingsSection
+    @AppStorage(CatalogTextSize.storageKey) private var textSize: CatalogTextSize = .standard
 
     var body: some View {
         TabView(selection: $selection) {
@@ -54,119 +55,8 @@ struct SettingsView: View {
                 .tag(SettingsSection.about)
         }
         .frame(width: 650, height: 560)
-    }
-}
-
-struct AboutSettingsView: View {
-    private var version: String {
-        let info = Bundle.main.infoDictionary
-        let short = info?["CFBundleShortVersionString"] as? String ?? "—"
-        let build = info?["CFBundleVersion"] as? String ?? "—"
-        return String(localized: "Version \(short) (\(build))")
-    }
-
-    var body: some View {
-        VStack(spacing: 8) {
-            Image(nsImage: NSApplication.shared.applicationIconImage)
-                .resizable()
-                .frame(width: 72, height: 72)
-
-            Text("CaskHub")
-                .font(.title2.bold())
-
-            Text(version)
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                .textSelection(.enabled)
-
-            Text("Made with ❤️ by Ali Elsokary")
-                .font(.callout)
-                .padding(.top, 4)
-
-            Link("github.com/alielsokary/CaskHub", destination: CaskHubLinks.repository)
-                .font(.callout)
-
-            Spacer()
-
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Support & community")
-                    .font(.headline)
-                    .padding(.horizontal, 10)
-
-                GroupBox {
-                    VStack(spacing: 0) {
-                        supportLink(
-                            "Report a bug",
-                            subtitle: "Help make CaskHub better.",
-                            symbol: "ladybug",
-                            service: "GitHub Issues",
-                            destination: CaskHubLinks.issues
-                        )
-
-                        Divider()
-                            .padding(.horizontal, 4)
-
-                        supportLink(
-                            "Ask a question or share an idea",
-                            subtitle: "Start a conversation with the community.",
-                            symbol: "bubble.left.and.bubble.right",
-                            service: "GitHub Discussions",
-                            destination: CaskHubLinks.discussions
-                        )
-                    }
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 24)
-            .padding(.bottom, 12)
-
-            Text("© 2026 Ali Elsokary. All rights reserved.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding()
-    }
-
-    private func supportLink(
-        _ title: LocalizedStringKey,
-        subtitle: LocalizedStringKey,
-        symbol: String,
-        service: LocalizedStringKey,
-        destination: URL
-    ) -> some View {
-        Link(destination: destination) {
-            HStack(spacing: 12) {
-                Image(systemName: symbol)
-                    .font(.title2)
-                    .foregroundStyle(.secondary)
-                    .frame(width: 24)
-                    .accessibilityHidden(true)
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(title)
-                    Text(subtitle)
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                }
-
-                Spacer(minLength: 12)
-
-                Text(service)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-
-                Image(systemName: "arrow.up.forward")
-                    .foregroundStyle(.secondary)
-                    .accessibilityHidden(true)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 4)
-            .padding(.vertical, 12)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
+        .font(CHType.Settings(scale: textSize.scale).defaultFont)
+        .environment(\.catalogTextScale, textSize.scale)
     }
 }
 
@@ -178,10 +68,11 @@ struct GeneralSettingsView: View {
     @AppStorage(SidebarView.showAdoptKey) private var showAdoptApps = true
     @AppStorage(SidebarView.showTapsKey) private var showTaps = true
     @AppStorage(ContentView.showExternallyManagedAppsKey) private var showExternallyManagedApps = true
+    @Environment(\.settingsTypography) private var typography
 
     var body: some View {
         Form {
-            Section("Startup") {
+            Section {
                 Toggle(
                     "Launch CaskHub at login",
                     isOn: Binding(
@@ -189,23 +80,29 @@ struct GeneralSettingsView: View {
                         set: { settingsModel.setLaunchAtLogin($0) }
                     )
                 )
+            } header: {
+                Text("Startup").font(typography.sectionTitle)
             }
-            Section("Sidebar") {
-                Toggle("Show Adopt Apps", isOn: $showAdoptApps)
-                Text("Adopt Apps lists installed apps that Homebrew can start managing for you.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                Toggle("Show Taps", isOn: $showTaps)
-                Text("Taps lists the third-party Homebrew taps you added and their casks.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
+            LanguageSettingsSection()
+            Section {
+                Toggle(isOn: $showAdoptApps) {
+                    Text("Show Adopt Apps")
+                    hint(Text("Adopt Apps lists installed apps that Homebrew can start managing for you."))
+                }
+                Toggle(isOn: $showTaps) {
+                    Text("Show Taps")
+                    hint(Text("Taps lists the third-party Homebrew taps you added and their casks."))
+                }
+            } header: {
+                Text("Sidebar").font(typography.sectionTitle)
             }
-            Section("Installed") {
+            Section {
                 Toggle("Show apps managed outside Homebrew", isOn: $showExternallyManagedApps)
                     .toggleStyle(.switch)
-                Text("Show installed apps available in Homebrew but managed elsewhere.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
+            } header: {
+                Text("Installed").font(typography.sectionTitle)
+            } footer: {
+                hint(Text("Show installed apps available in Homebrew but managed elsewhere."))
             }
             Section {
                 Toggle(isOn: Binding(
@@ -214,15 +111,14 @@ struct GeneralSettingsView: View {
                 )) {
                     Text(.settingsUninstallRemoveAppData)
                 }
-                Text(.settingsUninstallDescription)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
             } header: {
-                Text(.settingsUninstallTitle)
+                Text(.settingsUninstallTitle).font(typography.sectionTitle)
+            } footer: {
+                hint(Text(.settingsUninstallDescription))
             }
             AdministratorPasswordSettingsSection(model: touchIDModel)
-            Section("Permissions") {
-                LabeledContent("App Management") {
+            Section {
+                LabeledContent {
                     HStack(spacing: 10) {
                         permissionBadge(settingsModel.appManagement)
                         if settingsModel.appManagement != .granted {
@@ -231,11 +127,11 @@ struct GeneralSettingsView: View {
                             }
                         }
                     }
+                } label: {
+                    Text("App Management")
+                    hint(Text(.settingsAppManagementDescription))
                 }
-                Text(.settingsAppManagementDescription)
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                LabeledContent("Full Disk Access") {
+                LabeledContent {
                     HStack(spacing: 10) {
                         permissionBadge(fullDiskAccess)
                         if fullDiskAccess != .granted {
@@ -244,10 +140,12 @@ struct GeneralSettingsView: View {
                             }
                         }
                     }
+                } label: {
+                    Text("Full Disk Access")
+                    hint(Text(.settingsFullDiskAccessDescription))
                 }
-                Text(.settingsFullDiskAccessDescription)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
+            } header: {
+                Text("Permissions").font(typography.sectionTitle)
             }
         }
         .formStyle(.grouped)
@@ -286,6 +184,10 @@ struct GeneralSettingsView: View {
         }
         .foregroundStyle(tint)
     }
+
+    private func hint(_ text: Text) -> Text {
+        text.font(typography.footnote).foregroundStyle(.secondary)
+    }
 }
 
 struct HomebrewSettingsView: View {
@@ -299,6 +201,7 @@ struct HomebrewSettingsView: View {
 private struct HomebrewSettingsContent: View {
     let localHomebrew: LocalHomebrewService
     @State private var locationModel: HomebrewLocationSettingsModel
+    @Environment(\.settingsTypography) private var typography
 
     init(localHomebrew: LocalHomebrewService) {
         self.localHomebrew = localHomebrew
@@ -310,7 +213,7 @@ private struct HomebrewSettingsContent: View {
     var body: some View {
         @Bindable var locationModel = locationModel
         Form {
-            Section("Status") {
+            Section {
                 LabeledContent("Homebrew") {
                     if let version = localHomebrew.brewVersion {
                         Label("Installed (\(version))", systemImage: "checkmark.circle.fill")
@@ -329,8 +232,10 @@ private struct HomebrewSettingsContent: View {
                     "Architecture",
                     value: HomebrewLocator.isAppleSilicon ? "Apple Silicon" : "Intel"
                 )
+            } header: {
+                Text("Status").font(typography.sectionTitle)
             }
-            Section("Paths") {
+            Section {
                 VStack(alignment: .leading, spacing: 12) {
                     Picker("Homebrew Location", selection: $locationModel.selection) {
                         locationOption(.appleSilicon, title: "Apple Silicon Mac")
@@ -381,14 +286,18 @@ private struct HomebrewSettingsContent: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 ApplicationDirectorySettingsRow(localHomebrew: localHomebrew)
+            } header: {
+                Text("Paths").font(typography.sectionTitle)
             }
-            Section("Library") {
+            Section {
                 LabeledContent("Installed Casks", value: "\(localHomebrew.installedCaskCount)")
                 LabeledContent(
                     "Last Scan",
                     value: localHomebrew.lastRefresh?.formatted(date: .abbreviated, time: .shortened)
                         ?? String(localized: "Never")
                 )
+            } header: {
+                Text("Library").font(typography.sectionTitle)
             }
         }
         .formStyle(.grouped)
@@ -418,7 +327,7 @@ private struct HomebrewSettingsContent: View {
             }
             if let path = choice.brewBinaryPath {
                 Text(path)
-                    .font(.callout.monospaced())
+                    .font(typography.callout.monospaced())
                     .foregroundStyle(.secondary)
                     .textSelection(.enabled)
             }

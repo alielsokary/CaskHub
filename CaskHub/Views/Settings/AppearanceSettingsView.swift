@@ -12,9 +12,10 @@ struct AppearanceSettingsView: View {
     @AppStorage("appTheme") private var selectedTheme: String = AppTheme.system.rawValue
     @AppStorage(AppStyle.storageKey) private var selectedStyle: AppStyle = .classic
 
-    @AppStorage("catalogTextSize") private var catalogTextSize: CatalogTextSize = .standard
+    @AppStorage(CatalogTextSize.storageKey) private var catalogTextSize: CatalogTextSize = .standard
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.settingsTypography) private var typography
 
     var body: some View {
         Form {
@@ -26,14 +27,14 @@ struct AppearanceSettingsView: View {
                 MatchSystemToggle(showsDetail: true)
             } header: {
                 HStack {
-                    Text("Theme")
+                    Text("Theme").font(typography.sectionTitle)
                     Spacer()
                     Text(verbatim: "\(selectedStyle.title) · \(modeSummary)")
-                        .font(.caption)
+                        .font(typography.caption)
                         .foregroundStyle(.secondary)
                 }
             }
-            Section("Text Size") {
+            Section {
                 HStack(alignment: .top) {
                     Text("Text size")
                     Spacer(minLength: 16)
@@ -50,16 +51,18 @@ struct AppearanceSettingsView: View {
                             Spacer()
                             Text(textSizeLabels[2])
                         }
-                        .font(.caption)
+                        .font(typography.caption)
                         .foregroundStyle(.secondary)
                         .accessibilityHidden(true)
                     }
                     .frame(maxWidth: 320)
                 }
                 .frame(maxWidth: .infinity, alignment: .trailing)
-                Text("Adjust text in app cards, lists, the sidebar, and the status bar.")
-                    .font(.caption)
+                Text("Adjust text in app cards, lists, the sidebar, the status bar, and Settings.")
+                    .font(typography.caption)
                     .foregroundStyle(.secondary)
+            } header: {
+                Text("Text Size").font(typography.sectionTitle)
             }
         }
         .formStyle(.grouped)
@@ -98,6 +101,7 @@ struct AppearanceSettingsView: View {
 
 struct MatchSystemToggle: View {
     let showsDetail: Bool
+    @Environment(\.settingsTypography) private var typography
 
     @AppStorage("appTheme") private var selectedTheme: String = AppTheme.system.rawValue
     @Environment(\.colorScheme) private var colorScheme
@@ -107,6 +111,7 @@ struct MatchSystemToggle: View {
             Text("Match system appearance")
             if showsDetail {
                 Text("Switch between the light and dark halves with macOS")
+                    .font(typography.subheadline)
             }
         }
         .toggleStyle(.switch)

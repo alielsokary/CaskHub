@@ -22,6 +22,7 @@ struct CaskCardView: View {
     @Environment(\.showsTapBadges) private var showsTapBadges
 
     private var typography: CHType.Catalog { CHType.Catalog(scale: textScale) }
+    private static let iconColumnWidth: CGFloat = 16
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -81,16 +82,14 @@ struct CaskCardView: View {
             Spacer(minLength: 4)
 
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                SaveCaskButton(cask: cask)
+                if showsTapBadges, let tap = cask.thirdPartyTap {
+                    TapBadge(tap: tap)
+                }
                 VStack(spacing: 8) {
                     infoButton
-                    if showsTapBadges, let tap = cask.thirdPartyTap {
-                        TapBadge(tap: tap)
-                    }
-                    if let retirement = cardState.retirement {
-                        RetirementBadge(retirement: retirement, isInstalled: cardState.isHomebrewInstalled)
-                    }
+                    SaveCaskButton(cask: cask)
                 }
+                .frame(width: Self.iconColumnWidth)
             }
         }
         .frame(height: 48 * textScale, alignment: .top)
@@ -121,11 +120,18 @@ struct CaskCardView: View {
     }
 
     private var metadataLine: some View {
-        Text(cask.metaLine(downloads: downloads))
-            .font(typography.meta)
-            .foregroundStyle(Color.chTextMuted)
-            .lineLimit(1)
-            .help(cask.metaLine(downloads: downloads))
+        HStack(spacing: 8) {
+            Text(cask.metaLine(downloads: downloads))
+                .font(typography.meta)
+                .foregroundStyle(Color.chTextMuted)
+                .lineLimit(1)
+                .help(cask.metaLine(downloads: downloads))
+            if let retirement = cardState.retirement {
+                Spacer(minLength: 0)
+                RetirementBadge(retirement: retirement, isInstalled: cardState.isHomebrewInstalled)
+                    .frame(width: Self.iconColumnWidth, height: 12)
+            }
+        }
     }
 }
 
