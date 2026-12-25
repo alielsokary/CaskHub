@@ -26,7 +26,7 @@ struct SaveCaskButton: View {
             localHomebrew.savedCasks.setSaved(cask.reference, !isSaved)
         } label: {
             Image(systemName: isSaved ? "bookmark.fill" : "bookmark")
-                .font(.body)
+                .font(.system(size: 14)) // The narrow glyph looks smaller than its neighbors at body size.
                 .foregroundStyle(isSaved ? Color.chTextBrand : Color.chTextMuted)
                 .contentShape(Rectangle())
         }
