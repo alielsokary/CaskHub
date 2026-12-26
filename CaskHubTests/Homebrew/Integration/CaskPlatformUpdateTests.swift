@@ -15,7 +15,7 @@ final class CaskPlatformUpdateTests: XCTestCase {
             for prefix in ["", "arm64_"] {
                 let context = try await makeContext(
                     platform: CaskPlatform(tag: prefix + release),
-                    receipt: receipt, report: HomebrewOutdatedReport(upgradable: ["onyx"], pinned: [])
+                    receipt: receipt, report: HomebrewOutdatedReport(upgradable: ["onyx": []], pinned: [])
                 )
                 defer { context.session.invalidateAndCancel() }
                 await assertUpdates(context, off: false, greedy: false)
@@ -53,7 +53,7 @@ final class CaskPlatformUpdateTests: XCTestCase {
         let context = try await makeContext(
             platform: CaskPlatform(tag: "tahoe"), receipt: "4.8.5",
             overrides: ["supported_platforms": ["arm64_tahoe"]],
-            report: HomebrewOutdatedReport(upgradable: ["onyx"], pinned: [])
+            report: HomebrewOutdatedReport(upgradable: ["onyx": []], pinned: [])
         )
         defer { context.session.invalidateAndCancel() }
         await assertUpdates(context, off: false, greedy: false)
@@ -103,7 +103,7 @@ final class CaskPlatformUpdateTests: XCTestCase {
     func test_self_updated_bundle_is_compared_with_the_compatible_target() async throws {
         let context = try await makeContext(
             platform: sequoia, receipt: "4.8.4", overrides: ["auto_updates": true],
-            report: HomebrewOutdatedReport(upgradable: ["onyx"], pinned: []), appVersion: "4.8.5"
+            report: HomebrewOutdatedReport(upgradable: ["onyx": []], pinned: []), appVersion: "4.8.5"
         )
         defer { context.session.invalidateAndCancel() }
         await assertUpdates(context, off: false, greedy: false)
@@ -111,7 +111,7 @@ final class CaskPlatformUpdateTests: XCTestCase {
 
     func test_pinned_compatible_update_stays_excluded() async throws {
         let context = try await makeContext(
-            platform: sequoia, receipt: "4.8.4", report: HomebrewOutdatedReport(upgradable: [], pinned: ["onyx"])
+            platform: sequoia, receipt: "4.8.4", report: HomebrewOutdatedReport(upgradable: [:], pinned: ["onyx"])
         )
         defer { context.session.invalidateAndCancel() }
         for greedy in [false, true] {
@@ -152,7 +152,7 @@ final class CaskPlatformUpdateTests: XCTestCase {
 
     private func makeContext(
         platform: CaskPlatform?, receipt: String, overrides: [String: Any] = [:],
-        report: HomebrewOutdatedReport? = HomebrewOutdatedReport(upgradable: [], pinned: []), appVersion: String? = nil,
+        report: HomebrewOutdatedReport? = HomebrewOutdatedReport(upgradable: [:], pinned: []), appVersion: String? = nil,
         configureDependencies: (inout LocalHomebrewDependencies) -> Void = { _ in }
     ) async throws -> Context {
         let payload = onyxPayload().merging(overrides) { _, replacement in replacement }
@@ -235,7 +235,7 @@ extension CaskPlatformUpdateTests {
     func test_future_platform_still_checks_supported_platforms() async throws {
         let context = try await makeContext(
             platform: CaskPlatform(tag: "arm64_future_release"), receipt: "4.8.4",
-            report: HomebrewOutdatedReport(upgradable: ["onyx"], pinned: [])
+            report: HomebrewOutdatedReport(upgradable: ["onyx": []], pinned: [])
         )
         defer { context.session.invalidateAndCancel() }
         await assertUpdates(context, off: false, greedy: false)
@@ -251,7 +251,7 @@ extension CaskPlatformUpdateTests {
             defer { try? FileManager.default.removeItem(at: root) }
             let brew = try makePlatformBrew(in: root, output: output, status: status)
             let context = try await makeContext(
-                platform: nil, receipt: "4.8.4", report: HomebrewOutdatedReport(upgradable: ["onyx"], pinned: [])
+                platform: nil, receipt: "4.8.4", report: HomebrewOutdatedReport(upgradable: ["onyx": []], pinned: [])
             ) {
                 $0.caskPlatformProvider = nil
                 $0.brewBinaryProvider = { brew }

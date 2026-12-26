@@ -69,9 +69,14 @@ nonisolated struct HomebrewOutdatedLoader: Sendable {
     }
 
     static func report(in output: String) -> HomebrewOutdatedReport? {
-        guard let decoded = try? JSONDecoder().decode(OutdatedOutput.self, from: Data(output.utf8)) else { return nil }
-        let pinned = Set(decoded.casks.filter { $0.pinned == true }.map(\.name))
-        return HomebrewOutdatedReport(upgradable: Set(decoded.casks.map(\.name)).subtracting(pinned), pinned: pinned)
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+        guard let decoded = try? decoder.decode(OutdatedOutput.self, from: Data(output.utf8)) else { return nil }
+        let upgradable = decoded.casks.filter { $0.pinned != true }.map { ($0.name, $0.installedVersions ?? []) }
+        return HomebrewOutdatedReport(
+            upgradable: Dictionary(upgradable, uniquingKeysWith: +),
+            pinned: Set(decoded.casks.filter { $0.pinned == true }.map(\.name))
+        )
     }
 }
 
@@ -79,6 +84,7 @@ private nonisolated struct OutdatedOutput: Decodable {
     struct Cask: Decodable {
         let name: String
         let pinned: Bool?
+        let installedVersions: [String]?
     }
 
     let casks: [Cask]

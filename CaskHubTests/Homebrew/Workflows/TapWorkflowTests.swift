@@ -321,7 +321,7 @@ final class TapWorkflowTests: XCTestCase {
             $0.brewVersionProvider = { "test" }
             $0.homebrewOutdatedProvider = {
                 sut.outdatedCount += 1
-                return HomebrewOutdatedReport(upgradable: [], pinned: [])
+                return HomebrewOutdatedReport(upgradable: [:], pinned: [])
             }
             $0.tapIndexProvider = { sut.indexes.isEmpty ? nil : sut.indexes.removeFirst() }
             $0.installedFormulaeProvider = { tap in sut.formulae.filter { $0.hasPrefix("\(tap)/") } }

@@ -124,7 +124,7 @@ final class TapsViewTests: XCTestCase {
             $0.softwareScanner = MutableInstalledSoftwareScanner()
             $0.brewBinaryProvider = { nil }
             $0.brewVersionProvider = { "test" }
-            $0.homebrewOutdatedProvider = { HomebrewOutdatedReport(upgradable: [], pinned: []) }
+            $0.homebrewOutdatedProvider = { HomebrewOutdatedReport(upgradable: [:], pinned: []) }
             $0.tapIndexProvider = { index }
             $0.tapUpdateProvider = {}
         }
