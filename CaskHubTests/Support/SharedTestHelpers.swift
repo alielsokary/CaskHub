@@ -377,6 +377,7 @@ nonisolated final class RecordingMaintenanceProbe: MaintenanceProbing, @unchecke
     private var storedEnvironments: [[String: String]?] = []
     private var storedRemoved: [URL] = []
     private var storedInstallers: [CachedInstaller] = []
+    private var storedMeasured: [URL] = []
 
     var resultsByFirstArgument: [String: BrewProbeResult] {
         get { lock.withLock { storedResults } }
@@ -396,6 +397,7 @@ nonisolated final class RecordingMaintenanceProbe: MaintenanceProbing, @unchecke
     var commands: [[String]] { lock.withLock { storedCommands } }
     var environments: [[String: String]?] { lock.withLock { storedEnvironments } }
     var removedDirectories: [URL] { lock.withLock { storedRemoved } }
+    var measuredURLs: [URL] { lock.withLock { storedMeasured } }
 
     func run(
         _ executable: URL,
@@ -413,7 +415,10 @@ nonisolated final class RecordingMaintenanceProbe: MaintenanceProbing, @unchecke
     }
 
     func directorySize(at url: URL) async -> Int64 {
-        lock.withLock { storedSizes[url.lastPathComponent] ?? 0 }
+        lock.withLock {
+            storedMeasured.append(url)
+            return storedSizes[url.lastPathComponent] ?? 0
+        }
     }
 
     func removeDirectoryContents(at url: URL) async -> Bool {

@@ -48,6 +48,8 @@ nonisolated struct CaskInfoProjectionInput {
     let cask: Cask
     let category: CaskCategoryPresentation?
     let downloadSize: DownloadSizeResult?
+    /// Bytes on disk: nil while measuring, 0 when there is nothing to show.
+    let installedSize: Int64?
     let actionPresentation: CaskActionPresentation
     let externalVersion: String?
     let installationDates: CaskInstallationDates?
@@ -60,6 +62,7 @@ nonisolated enum CaskInfoProjector {
             + installationRows(
                 presentation: input.actionPresentation,
                 externalVersion: input.externalVersion,
+                installedSize: input.installedSize,
                 dates: input.installationDates
             )
             + metadataRows(for: input.cask, category: input.category)
@@ -108,7 +111,7 @@ nonisolated enum CaskInfoProjector {
         }
         rows.append(CaskInfoRow(
             property: String(localized: "Download Size"),
-            value: downloadSizeValue(size)
+            value: sizeValue(size)
         ))
         return rows
     }
@@ -116,6 +119,7 @@ nonisolated enum CaskInfoProjector {
     private static func installationRows(
         presentation: CaskActionPresentation,
         externalVersion: String?,
+        installedSize: Int64?,
         dates: CaskInstallationDates?
     ) -> [CaskInfoRow] {
         var rows = [
@@ -132,6 +136,12 @@ nonisolated enum CaskInfoProjector {
                 property: String(localized: "Installed Via"),
                 value: presentation.localState.isIPhoneIPadApp ? String(localized: "Mac App Store (iPhone/iPad app)") : source.title
             ))
+            if installedSize != 0 {
+                rows.append(CaskInfoRow(
+                    property: String(localized: "Installed Size"),
+                    value: sizeValue(installedSize.map(DownloadSizeResult.known))
+                ))
+            }
         }
         guard let dates else { return rows }
 
@@ -246,7 +256,7 @@ nonisolated enum CaskInfoProjector {
             : String(localized: .caskStateInstalled)
     }
 
-    private static func downloadSizeValue(_ size: DownloadSizeResult?) -> String {
+    private static func sizeValue(_ size: DownloadSizeResult?) -> String {
         switch size {
         case let .known(bytes): bytes.formatted(.byteCount(style: .file))
         case .unknown: String(localized: "Unknown")

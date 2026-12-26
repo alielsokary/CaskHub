@@ -359,7 +359,7 @@ final class HomebrewAppVersionTests: XCTestCase {
 
     private func infoValues(for cask: Cask, service: LocalHomebrewService) -> [String: String] {
         let rows = CaskInfoProjector.makeRows(from: CaskInfoProjectionInput(
-            cask: cask, category: nil, downloadSize: nil,
+            cask: cask, category: nil, downloadSize: nil, installedSize: nil,
             actionPresentation: service.actionPresentation(for: cask),
             externalVersion: service.externalAppVersion(for: cask),
             installationDates: service.installationDates(for: cask)

@@ -128,6 +128,14 @@ nonisolated struct ApplicationDiscovery: Sendable {
 }
 
 extension ApplicationDiscovery {
+    /// Mach-O, thin or universal. Scripts only launch a tool stored somewhere else.
+    func isCompiledExecutable(at url: URL) -> Bool {
+        guard let file = try? FileHandle(forReadingFrom: url) else { return false }
+        defer { try? file.close() }
+        let magic = try? file.read(upToCount: 4)
+        return [[0xCF, 0xFA, 0xED, 0xFE], [0xCA, 0xFE, 0xBA, 0xBE], [0xCA, 0xFE, 0xBA, 0xBF]].contains(magic.map(Array.init) ?? [])
+    }
+
     /// App Store iPhone/iPad apps on a Mac keep their bundle behind `WrappedBundle` instead of `Contents`.
     func conflictOccupant(at path: URL, caskIdentifiers: Set<String>, fileManager: FileManager) -> AppConflictOccupant {
         if fileManager.fileExists(atPath: path.appendingPathComponent("WrappedBundle").path) { return .iPhoneIPadApp }

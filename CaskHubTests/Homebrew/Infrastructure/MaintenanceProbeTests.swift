@@ -71,6 +71,27 @@ final class MaintenanceProbeTests: XCTestCase {
         XCTAssertEqual(size, 0)
     }
 
+    func test_directorySize_measures_a_single_file() async throws {
+        let file = root.appendingPathComponent("tool")
+        try Data(repeating: 0, count: 10_000).write(to: file)
+
+        let size = await probe.directorySize(at: file)
+
+        XCTAssertGreaterThanOrEqual(size, 10_000)
+    }
+
+    func test_directorySize_follows_a_linked_folder() async throws {
+        let target = root.appendingPathComponent("target")
+        try FileManager.default.createDirectory(at: target, withIntermediateDirectories: true)
+        try Data(repeating: 0, count: 10_000).write(to: target.appendingPathComponent("a.bin"))
+        let link = root.appendingPathComponent("link")
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: target)
+
+        let size = await probe.directorySize(at: link)
+
+        XCTAssertGreaterThanOrEqual(size, 10_000)
+    }
+
     func test_removeDirectoryContents_empties_the_directory() async throws {
         try Data("x".utf8).write(to: root.appendingPathComponent("file.txt"))
         let nested = root.appendingPathComponent("dir")

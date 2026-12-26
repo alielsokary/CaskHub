@@ -97,8 +97,13 @@ nonisolated struct SystemMaintenanceProbe: MaintenanceProbing {
         let keys: Set<URLResourceKey> = [
             .totalFileAllocatedSizeKey, .fileSizeKey, .isRegularFileKey
         ]
+        // The enumerator yields nothing for a symlink or a single file.
+        let root = url.resolvingSymlinksInPath()
+        if let values = try? root.resourceValues(forKeys: keys), values.isRegularFile == true {
+            return Int64(values.totalFileAllocatedSize ?? values.fileSize ?? 0)
+        }
         guard let enumerator = FileManager.default.enumerator(
-            at: url,
+            at: root,
             includingPropertiesForKeys: Array(keys)
         ) else { return 0 }
         var total: Int64 = 0
