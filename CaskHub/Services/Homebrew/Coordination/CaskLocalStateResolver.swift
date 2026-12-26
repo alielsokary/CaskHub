@@ -295,14 +295,14 @@ nonisolated extension CaskLocalStateResolver {
 }
 
 nonisolated extension CaskLocalStateResolver {
-    /// Bytes on disk, or 0 when there is nothing to measure.
+    /// Total file size, as in Finder's list, or 0 when there is nothing to measure.
     @concurrent
     func installedSize(
         for cask: Cask, caskroomURL: URL?, receipts: PackageReceiptResolver, probe: any MaintenanceProbing
     ) async -> Int64 {
         var total: Int64 = 0
         for url in installedItemURLs(for: cask, caskroomURL: caskroomURL, receipts: receipts) {
-            total += await probe.directorySize(at: url)
+            total += await probe.totalFileSize(at: url)
         }
         return total
     }
@@ -313,9 +313,8 @@ nonisolated extension CaskLocalStateResolver {
         case .homebrew:
             let apps = homebrewApplicationURLs(for: cask)
             guard apps.isEmpty else { return apps }
-            return cask.hasPackageArtifact
-                ? receipts.installedFiles(matching: cask.packageIdentifiers)
-                : [commandLineToolFolder(for: cask, caskroomURL: caskroomURL)].compactMap { $0 }
+            let packageFiles = receipts.installedFiles(matching: cask.packageIdentifiers)
+            return packageFiles.isEmpty ? commandLineToolURLs(for: cask, caskroomURL: caskroomURL) : packageFiles
         case .packageInstaller:
             return existingBundleURLs(named: snapshot.externalPackageInstallations[cask.token]?.appBundleNames ?? [])
         case .macAppStore, .externalApplication:
@@ -341,13 +340,33 @@ nonisolated private extension CaskLocalStateResolver {
         return names.compactMap { existingBundleURL(named: [$0]) }.filter { seen.insert($0.path.lowercased()).inserted }
     }
 
-    /// An installer puts the tool elsewhere and leaves only itself in the Caskroom.
-    func commandLineToolFolder(for cask: Cask, caskroomURL: URL?) -> URL? {
-        guard cask.isCLI, cask.appArtifactNames.isEmpty,
-              cask.artifacts?.contains(where: { $0.keys.contains("installer") }) != true,
-              let installation = snapshot.installation(for: cask.reference)
-        else { return nil }
-        return caskroomURL?.appendingPathComponent("\(installation.token)/\(installation.installedVersion)")
+    /// An installer that declares no binary puts its tool elsewhere and leaves only itself in the Caskroom.
+    func commandLineToolURLs(for cask: Cask, caskroomURL: URL?) -> [URL] {
+        let hasInstaller = cask.artifacts?.contains { $0.keys.contains("installer") } == true
+        guard cask.isCLI, cask.appArtifactNames.isEmpty, !cask.hasPackageArtifact,
+              !hasInstaller || !cask.binaryArtifactNames.isEmpty,
+              let installation = snapshot.installation(for: cask.reference),
+              let entry = caskroomURL?.appendingPathComponent(installation.token)
+        else { return [] }
+        // Miniconda declares its binary in `base`, beside the version folder that holds only the installer.
+        let marker = "/Caskroom/\(installation.token)/"
+        let declared = cask.adoptionSourcePaths
+            .compactMap { path in path.range(of: marker).flatMap { path[$0.upperBound...].split(separator: "/").first } }
+            .filter { $0 != ".." }
+            .map { entry.appendingPathComponent(String($0)) }
+            .first { fileManager.fileExists(atPath: $0.path) }
+        let folder = declared ?? entry.appendingPathComponent(installation.installedVersion)
+        return [folder] + linkedItems(in: folder)
+    }
+
+    /// Google Cloud CLI keeps its files in `share` and leaves only a link in the Caskroom.
+    func linkedItems(in folder: URL) -> [URL] {
+        let items = (try? fileManager.contentsOfDirectory(at: folder, includingPropertiesForKeys: [.isSymbolicLinkKey])) ?? []
+        let targets = items
+            .filter { (try? $0.resourceValues(forKeys: [.isSymbolicLinkKey]))?.isSymbolicLink == true }
+            .map { $0.resolvingSymlinksInPath() }
+            .filter { !$0.path.hasPrefix(folder.resolvingSymlinksInPath().path + "/") }
+        return Set(targets).sorted { $0.path < $1.path }
     }
 
     /// Tap casks never claim apps installed outside Homebrew.

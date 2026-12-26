@@ -132,12 +132,61 @@ final class InstalledSizeTests: XCTestCase {
         XCTAssertEqual(measuredPaths(makeCask("gcm", packageIdentifiers: ["com.example.gcm"]), homebrew("gcm"), receipts: receipts), [])
     }
 
-    func test_command_line_tool_with_its_own_installer_has_no_size() throws {
-        try makeVersionFolder("sdk", version: "1.0")
-        var cask = makeCask("sdk", binaryNames: ["sdk"])
-        cask.artifacts?.append(ArtifactStanza(keys: ["installer"]))
+    func test_installer_that_leaves_no_tool_in_the_caskroom_has_no_size() throws {
+        try makeVersionFolder("flasher", version: "1.0")
+        var cask = makeCask("flasher")
+        cask.artifacts = [ArtifactStanza(keys: ["command_wrapper"]), ArtifactStanza(keys: ["installer"])]
 
-        XCTAssertEqual(measuredPaths(cask, homebrew("sdk")), [])
+        XCTAssertEqual(measuredPaths(cask, homebrew("flasher")), [])
+    }
+
+    func test_command_line_tool_linked_out_of_the_caskroom_measures_the_linked_folder() throws {
+        let version = try makeVersionFolder("gcloud", version: "1.0")
+        let shared = root.appendingPathComponent("share/sdk")
+        try fm.createDirectory(at: shared, withIntermediateDirectories: true)
+        try fm.createSymbolicLink(at: version.appendingPathComponent("sdk"), withDestinationURL: shared)
+        try Data("inside".utf8).write(to: version.appendingPathComponent("readme"))
+        try fm.createSymbolicLink(
+            at: version.appendingPathComponent("alias"), withDestinationURL: version.appendingPathComponent("readme")
+        )
+
+        XCTAssertEqual(
+            measuredPaths(withInstaller(makeCask("gcloud", binaryNames: ["gcloud"])), homebrew("gcloud")),
+            [version.path, shared.resolvingSymlinksInPath().path]
+        )
+    }
+
+    func test_command_line_tool_installed_beside_its_version_measures_the_declared_folder() throws {
+        try makeVersionFolder("conda", version: "1.0")
+        let base = try makeVersionFolder("conda", version: "base")
+        let cask = makeCask(
+            "conda", binaryNames: ["conda"], binarySourcePaths: ["$HOMEBREW_PREFIX/Caskroom/conda/base/condabin/conda"]
+        )
+
+        XCTAssertEqual(measuredPaths(withInstaller(cask), homebrew("conda")), [base.path])
+    }
+
+    func test_declared_folder_of_a_newer_version_falls_back_to_the_installed_one() throws {
+        let installed = try makeVersionFolder("compiler", version: "1.0")
+        let cask = makeCask(
+            "compiler", binaryNames: ["cc"], binarySourcePaths: ["$HOMEBREW_PREFIX/Caskroom/compiler/2.0/bin/cc"]
+        )
+
+        XCTAssertEqual(measuredPaths(withInstaller(cask), homebrew("compiler")), [installed.path])
+    }
+
+    func test_installer_cask_with_a_receipt_measures_the_files_it_lists() throws {
+        try Data("app".utf8).write(to: root.appendingPathComponent("boinc"))
+        let receipts = try makeReceipts(["edu.example.boinc"], location: root, files: "boinc\n")
+        var cask = makeCask("boinc")
+        cask.artifacts = [
+            ArtifactStanza(keys: ["installer"]),
+            ArtifactStanza(keys: ["uninstall"], packageIdentifiers: ["edu.example.boinc"])
+        ]
+
+        XCTAssertEqual(
+            measuredPaths(cask, homebrew("boinc"), receipts: receipts), [root.appendingPathComponent("boinc").path]
+        )
     }
 
     func test_external_compiled_tool_measures_its_file() {
@@ -167,7 +216,7 @@ final class InstalledSizeTests: XCTestCase {
 
     // MARK: - Production wiring
 
-    func test_service_adds_up_the_space_every_app_uses() async throws {
+    func test_service_adds_up_the_file_sizes_of_every_app() async throws {
         try makeApp("One.app", payload: 40_000)
         try makeApp("Two.app", payload: 60_000)
         let service = makeService()
@@ -178,7 +227,7 @@ final class InstalledSizeTests: XCTestCase {
         let size = await service.installedSize(for: makeCask("pair", appNames: ["One.app", "Two.app"]), probe: SystemMaintenanceProbe())
 
         XCTAssertGreaterThanOrEqual(size, 100_000)
-        XCTAssertLessThan(size, 200_000)
+        XCTAssertLessThan(size, 102_000)
     }
 
     func test_popover_measures_again_when_the_installed_version_changes() async throws {
@@ -233,6 +282,12 @@ final class InstalledSizeTests: XCTestCase {
         InstallationSnapshot(installedCasks: [token: LocalCaskInstallation(
             token: token, installedVersion: "1.0", installedAt: nil, appBundleNames: apps, tap: "homebrew/cask"
         )])
+    }
+
+    private func withInstaller(_ cask: Cask) -> Cask {
+        var cask = cask
+        cask.artifacts?.append(ArtifactStanza(keys: ["installer"]))
+        return cask
     }
 
     private func makeReceipts(_ identifiers: [String], location: URL, files: String) throws -> PackageReceiptResolver {

@@ -48,7 +48,7 @@ nonisolated struct CaskInfoProjectionInput {
     let cask: Cask
     let category: CaskCategoryPresentation?
     let downloadSize: DownloadSizeResult?
-    /// Bytes on disk: nil while measuring, 0 when there is nothing to show.
+    /// Bytes: nil while measuring, 0 when there is nothing to show.
     let installedSize: Int64?
     let actionPresentation: CaskActionPresentation
     let externalVersion: String?

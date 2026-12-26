@@ -12160,7 +12160,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Размер на диске"
+            "value" : "Размер после установки"
           }
         },
         "tr" : {
@@ -12172,7 +12172,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розмір на диску"
+            "value" : "Розмір після встановлення"
           }
         },
         "zh-Hans" : {

@@ -415,6 +415,10 @@ nonisolated final class RecordingMaintenanceProbe: MaintenanceProbing, @unchecke
     }
 
     func directorySize(at url: URL) async -> Int64 {
+        lock.withLock { storedSizes[url.lastPathComponent] ?? 0 }
+    }
+
+    func totalFileSize(at url: URL) async -> Int64 {
         lock.withLock {
             storedMeasured.append(url)
             return storedSizes[url.lastPathComponent] ?? 0

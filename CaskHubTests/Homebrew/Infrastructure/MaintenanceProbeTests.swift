@@ -92,6 +92,16 @@ final class MaintenanceProbeTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(size, 10_000)
     }
 
+    func test_totalFileSize_counts_file_bytes_like_finder_not_disk_blocks() async throws {
+        try Data(repeating: 7, count: 10).write(to: root.appendingPathComponent("tiny"))
+
+        let total = await probe.totalFileSize(at: root)
+        let onDisk = await probe.directorySize(at: root)
+
+        XCTAssertEqual(total, 10)
+        XCTAssertGreaterThan(onDisk, 10)
+    }
+
     func test_removeDirectoryContents_empties_the_directory() async throws {
         try Data("x".utf8).write(to: root.appendingPathComponent("file.txt"))
         let nested = root.appendingPathComponent("dir")
