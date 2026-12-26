@@ -186,7 +186,7 @@ final class HomebrewAppVersionTests: XCTestCase {
             $0.caskPlatformProvider = { CaskPlatform(tag: "arm64_sequoia") }
             $0.homebrewOutdatedProvider = {
                 queries += 1
-                return HomebrewOutdatedReport(upgradable: ["antinote"], pinned: [])
+                return HomebrewOutdatedReport(upgradable: ["antinote": []], pinned: [])
             }
         }
         await service.refresh()
@@ -195,7 +195,7 @@ final class HomebrewAppVersionTests: XCTestCase {
         XCTAssertNil(service.homebrewOutdated)
         await service.refreshHomebrewOutdated()
         XCTAssertEqual(queries, 1)
-        XCTAssertEqual(service.homebrewOutdated?.upgradable, ["antinote"])
+        XCTAssertEqual(service.homebrewOutdated?.upgradable, ["antinote": []])
     }
 
     func test_newer_app_evidence_overrides_a_cached_homebrew_listing() async throws {
@@ -334,7 +334,7 @@ final class HomebrewAppVersionTests: XCTestCase {
             $0.brewVersionProvider = { "test" }
             $0.caskPlatformProvider = { CaskPlatform(tag: "arm64_sequoia") }
             $0.homebrewOutdatedProvider = {
-                homebrewOutdated.map { HomebrewOutdatedReport(upgradable: $0, pinned: pinned) }
+                homebrewOutdated.map { HomebrewOutdatedReport(upgradable: $0.reduce(into: [:]) { $0[$1] = [] }, pinned: pinned) }
             }
         }
     }

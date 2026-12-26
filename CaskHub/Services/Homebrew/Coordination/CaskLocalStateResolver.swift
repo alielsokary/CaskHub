@@ -155,7 +155,7 @@ nonisolated struct CaskLocalStateResolver: Sendable {
            let outdated = Self.isBundleOutdated(application, tapVersion: remoteVersion) {
             return outdated
         }
-        if isListedByHomebrew(token),
+        if isListedByHomebrew(reference),
            !snapshot.installationIndex.verifiedZombieTokens.contains(token) {
             return true
         }
@@ -374,7 +374,7 @@ nonisolated private extension CaskLocalStateResolver {
     func isOutdated(_ cask: Cask, target: CaskUpdateTarget?) -> Bool {
         guard CaskReference.isOfficial(tap: cask.tap) else {
             // Tap versions read as text are unreliable; brew outdated is the authority.
-            return isInstalled(token: cask.reference) && isListedByHomebrew(cask.reference)
+            return isListedByHomebrew(cask.reference)
         }
         return target.map { isOutdated(token: cask.reference, remoteVersion: $0.version, autoUpdates: $0.autoUpdates) } ?? false
     }
@@ -385,8 +385,12 @@ nonisolated private extension CaskLocalStateResolver {
             && (greedyUpdates || target?.autoUpdates != true || isListedByHomebrew(cask.reference))
     }
 
+    /// The list is cached, so an entry counts only while the version Homebrew judged is still installed.
     func isListedByHomebrew(_ reference: String) -> Bool {
-        homebrewOutdated?.upgradable.contains(CaskReference.bareToken(reference)) == true
+        guard let versions = homebrewOutdated?.upgradable[CaskReference.bareToken(reference)],
+              let installation = snapshot.installation(for: reference)
+        else { return false }
+        return versions.isEmpty || versions.contains(installation.installedVersion)
     }
 
     static func comparableVersion(_ version: String) -> Substring {
