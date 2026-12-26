@@ -352,7 +352,6 @@ nonisolated private extension CaskLocalStateResolver {
         let marker = "/Caskroom/\(installation.token)/"
         let declared = cask.adoptionSourcePaths
             .compactMap { path in path.range(of: marker).flatMap { path[$0.upperBound...].split(separator: "/").first } }
-            .filter { $0 != ".." }
             .map { entry.appendingPathComponent(String($0)) }
             .first { fileManager.fileExists(atPath: $0.path) }
         let folder = declared ?? entry.appendingPathComponent(installation.installedVersion)
@@ -361,12 +360,10 @@ nonisolated private extension CaskLocalStateResolver {
 
     /// Google Cloud CLI keeps its files in `share` and leaves only a link in the Caskroom.
     func linkedItems(in folder: URL) -> [URL] {
-        let items = (try? fileManager.contentsOfDirectory(at: folder, includingPropertiesForKeys: [.isSymbolicLinkKey])) ?? []
-        let targets = items
-            .filter { (try? $0.resourceValues(forKeys: [.isSymbolicLinkKey]))?.isSymbolicLink == true }
-            .map { $0.resolvingSymlinksInPath() }
-            .filter { !$0.path.hasPrefix(folder.resolvingSymlinksInPath().path + "/") }
-        return Set(targets).sorted { $0.path < $1.path }
+        let root = folder.resolvingSymlinksInPath().path + "/"
+        let items = (try? fileManager.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+        return Set(items.map { $0.resolvingSymlinksInPath() }.filter { !$0.path.hasPrefix(root) })
+            .sorted { $0.path < $1.path }
     }
 
     /// Tap casks never claim apps installed outside Homebrew.
