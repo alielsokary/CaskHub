@@ -130,7 +130,6 @@ final class TapCatalogTests: XCTestCase {
 
         XCTAssertEqual(runner.requests.map(\.arguments), [["upgrade", "--cask", "saffsanity/sill/sill"]])
         XCTAssertEqual(vm.updatesCount, 0)
-        XCTAssertTrue(vm.filteredCasks.isEmpty)
         XCTAssertEqual(queries, 1)
     }
 

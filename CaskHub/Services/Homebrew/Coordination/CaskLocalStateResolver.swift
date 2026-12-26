@@ -374,7 +374,7 @@ nonisolated private extension CaskLocalStateResolver {
     func isOutdated(_ cask: Cask, target: CaskUpdateTarget?) -> Bool {
         guard CaskReference.isOfficial(tap: cask.tap) else {
             // Tap versions read as text are unreliable; brew outdated is the authority.
-            return isInstalled(token: cask.reference) && isListedByHomebrew(cask.reference)
+            return isListedByHomebrew(cask.reference)
         }
         return target.map { isOutdated(token: cask.reference, remoteVersion: $0.version, autoUpdates: $0.autoUpdates) } ?? false
     }
