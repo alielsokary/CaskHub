@@ -45,6 +45,13 @@ extension LocalHomebrewService {
         makeLocalStateResolver().installationDates(for: cask)
     }
 
+    func installedSize(for cask: Cask, probe: any MaintenanceProbing) async -> Int64 {
+        await makeLocalStateResolver().installedSize(
+            for: cask, caskroomURL: installedSoftwareScanRequest().caskroomURL,
+            receipts: PackageReceiptResolver(), probe: probe
+        )
+    }
+
     func existingBundleURL(named names: [String]) -> URL? {
         makeLocalStateResolver().existingBundleURL(named: names)
     }

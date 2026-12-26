@@ -248,6 +248,27 @@ nonisolated struct PackageReceiptResolver: Sendable {
 }
 
 extension PackageReceiptResolver {
+    /// Regular files from the matching receipts that still exist. Symlinks would count their target twice.
+    func installedFiles(matching patterns: [String]) -> [URL] {
+        guard !patterns.isEmpty, let output = query(["--pkgs"]) else { return [] }
+        let files = output.split(whereSeparator: \.isNewline).map(String.init)
+            .filter { receipt in patterns.contains { Self.identifier(receipt, matches: $0) } }
+            .flatMap(listedFiles)
+        return Set(files)
+            .filter { (try? $0.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true }
+            .sorted { $0.path < $1.path }
+    }
+
+    private func listedFiles(in receipt: String) -> [URL] {
+        guard let location = query(["--pkg-info-plist", receipt]).flatMap({ Self.receiptLocation($0, identifier: receipt) }),
+              let files = query(["--only-files", "--files", receipt])
+        else { return [] }
+        let root = location.volume.appendingPathComponent(location.installLocation)
+        return files.split(whereSeparator: \.isNewline)
+            .filter { !$0.split(separator: "/").contains("..") }
+            .map { root.appendingPathComponent(String($0)).standardizedFileURL }
+    }
+
     private static func receiptLocation(_ output: String, identifier: String) -> ReceiptLocation? {
         guard let plist = try? PropertyListSerialization.propertyList(from: Data(output.utf8), format: nil),
               let values = plist as? [String: Any], values["pkgid"] as? String == identifier,

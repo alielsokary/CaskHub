@@ -139,7 +139,7 @@ final class RetiredCaskCatalogTests: XCTestCase {
         let (local, vm, rows) = (fixture.local, fixture.vm, fixture.rows)
         func info(_ cask: Cask) -> [String: String] {
             Dictionary(uniqueKeysWithValues: CaskInfoProjector.makeRows(from: CaskInfoProjectionInput(
-                cask: cask, category: nil, downloadSize: .unknown,
+                cask: cask, category: nil, downloadSize: .unknown, installedSize: nil,
                 actionPresentation: local.actionPresentation(for: cask, localState: vm.localState(for: cask)),
                 externalVersion: nil, installationDates: nil
             )).map { ($0.property, $0.value) })

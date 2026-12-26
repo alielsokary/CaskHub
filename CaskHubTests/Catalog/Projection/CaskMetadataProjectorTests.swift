@@ -166,6 +166,23 @@ final class CaskMetadataProjectorTests: XCTestCase {
         XCTAssertTrue(brewProperties.contains(String(localized: "Deprecated")))
     }
 
+    func test_installed_size_follows_the_source_and_hides_when_nothing_was_measured() throws {
+        let dates = CaskInstallationDates(installedAt: nil, lastUpdatedAt: nil)
+        let label = String(localized: "Installed Size")
+
+        let measured = makeRows(source: .homebrew, dates: dates, installedSize: 614_600_000)
+        let source = try XCTUnwrap(measured.firstIndex { $0.property == String(localized: "Installed Via") })
+        XCTAssertEqual(measured[source + 1], CaskInfoRow(
+            property: label, value: Int64(614_600_000).formatted(.byteCount(style: .file))
+        ))
+        XCTAssertEqual(
+            valuesByProperty(makeRows(source: .homebrew, dates: dates, installedSize: nil))[label],
+            String(localized: "Loading…")
+        )
+        XCTAssertNil(valuesByProperty(makeRows(source: .homebrew, dates: dates, installedSize: 0))[label])
+        XCTAssertNil(valuesByProperty(makeRows(for: makeCask("absent")))[label])
+    }
+
     private func makeDownloadRows(sha256: String?) -> [CaskInfoRow] {
         makeRows(for: Cask.preview(token: "studio", url: "https://example.com/studio.dmg", sha256: sha256))
     }
@@ -175,6 +192,7 @@ final class CaskMetadataProjectorTests: XCTestCase {
             cask: cask,
             category: nil,
             downloadSize: .unknown,
+            installedSize: nil,
             actionPresentation: CaskActionPresentation(
                 localState: CaskLocalState(
                     installationSource: nil,
@@ -203,7 +221,8 @@ final class CaskMetadataProjectorTests: XCTestCase {
     private func makeRows(
         source: CaskInstallationSource,
         dates: CaskInstallationDates,
-        isIPhoneIPadApp: Bool = false
+        isIPhoneIPadApp: Bool = false,
+        installedSize: Int64? = nil
     ) -> [CaskInfoRow] {
         let cask = makeCask("studio")
         let installation = source == .homebrew
@@ -241,11 +260,11 @@ final class CaskMetadataProjectorTests: XCTestCase {
         return CaskInfoProjector.makeRows(from: CaskInfoProjectionInput(
             cask: cask,
             category: CaskCategoryPresentation(
-                mainID: "developer-tools",
-                mainName: "Developer Tools",
+                mainID: "developer-tools", mainName: "Developer Tools",
                 subcategoryNames: ["Productivity", "Utilities"]
             ),
             downloadSize: .unknown,
+            installedSize: installedSize,
             actionPresentation: CaskActionPresentation(
                 localState: localState,
                 homebrewInstallation: installation,

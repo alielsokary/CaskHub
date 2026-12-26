@@ -294,7 +294,78 @@ nonisolated extension CaskLocalStateResolver {
     }
 }
 
+nonisolated extension CaskLocalStateResolver {
+    /// Total file size, as in Finder's list, or 0 when there is nothing to measure.
+    @concurrent
+    func installedSize(
+        for cask: Cask, caskroomURL: URL?, receipts: PackageReceiptResolver, probe: any MaintenanceProbing
+    ) async -> Int64 {
+        var total: Int64 = 0
+        for url in installedItemURLs(for: cask, caskroomURL: caskroomURL, receipts: receipts) {
+            total += await probe.totalFileSize(at: url)
+        }
+        return total
+    }
+
+    /// Empty when the only size available would mislead, such as a leftover installer or a launcher script.
+    func installedItemURLs(for cask: Cask, caskroomURL: URL?, receipts: PackageReceiptResolver) -> [URL] {
+        switch installationSource(for: cask) {
+        case .homebrew:
+            let apps = homebrewApplicationURLs(for: cask)
+            guard apps.isEmpty else { return apps }
+            let packageFiles = receipts.installedFiles(matching: cask.packageIdentifiers)
+            return packageFiles.isEmpty ? commandLineToolURLs(for: cask, caskroomURL: caskroomURL) : packageFiles
+        case .packageInstaller:
+            return existingBundleURLs(named: snapshot.externalPackageInstallations[cask.token]?.appBundleNames ?? [])
+        case .macAppStore, .externalApplication:
+            return [externalLaunchURL(for: cask)].compactMap { $0 }
+        case .externalExecutable:
+            return [externalCLIPath(cask)].compactMap { $0 }.filter(applicationDiscovery.isCompiledExecutable)
+        case nil:
+            return []
+        }
+    }
+}
+
 nonisolated private extension CaskLocalStateResolver {
+    /// The receipt records what was installed; the catalog may have renamed the app since.
+    func homebrewApplicationURLs(for cask: Cask) -> [URL] {
+        let receiptNames = snapshot.installation(for: cask.reference)?.appBundleNames ?? []
+        return existingBundleURLs(named: receiptNames.isEmpty ? launchableBundleNames(for: cask) : receiptNames)
+    }
+
+    func existingBundleURLs(named names: [String]) -> [URL] {
+        // Guessed package names can differ only by case, which is one app on a case-insensitive disk.
+        var seen: Set<String> = []
+        return names.compactMap { existingBundleURL(named: [$0]) }.filter { seen.insert($0.path.lowercased()).inserted }
+    }
+
+    /// An installer that declares no binary puts its tool elsewhere and leaves only itself in the Caskroom.
+    func commandLineToolURLs(for cask: Cask, caskroomURL: URL?) -> [URL] {
+        let hasInstaller = cask.artifacts?.contains { $0.keys.contains("installer") } == true
+        guard cask.isCLI, cask.appArtifactNames.isEmpty, !cask.hasPackageArtifact,
+              !hasInstaller || !cask.binaryArtifactNames.isEmpty,
+              let installation = snapshot.installation(for: cask.reference),
+              let entry = caskroomURL?.appendingPathComponent(installation.token)
+        else { return [] }
+        // Miniconda declares its binary in `base`, beside the version folder that holds only the installer.
+        let marker = "/Caskroom/\(installation.token)/"
+        let declared = cask.adoptionSourcePaths
+            .compactMap { path in path.range(of: marker).flatMap { path[$0.upperBound...].split(separator: "/").first } }
+            .map { entry.appendingPathComponent(String($0)) }
+            .first { fileManager.fileExists(atPath: $0.path) }
+        let folder = declared ?? entry.appendingPathComponent(installation.installedVersion)
+        return [folder] + linkedItems(in: folder)
+    }
+
+    /// Google Cloud CLI keeps its files in `share` and leaves only a link in the Caskroom.
+    func linkedItems(in folder: URL) -> [URL] {
+        let root = folder.resolvingSymlinksInPath().path + "/"
+        let items = (try? fileManager.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+        return Set(items.map { $0.resolvingSymlinksInPath() }.filter { !$0.path.hasPrefix(root) })
+            .sorted { $0.path < $1.path }
+    }
+
     /// Tap casks never claim apps installed outside Homebrew.
     func detectsExternalInstalls(_ cask: Cask) -> Bool {
         CaskReference.isOfficial(tap: cask.tap)

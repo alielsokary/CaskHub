@@ -25,7 +25,10 @@ nonisolated protocol MaintenanceProbing: Sendable {
         arguments: [String],
         environment: [String: String]?
     ) async -> BrewProbeResult?
+    /// Space used on disk.
     func directorySize(at url: URL) async -> Int64
+    /// Total file size, the number Finder's list shows.
+    func totalFileSize(at url: URL) async -> Int64
     func removeDirectoryContents(at url: URL) async -> Bool
     func cachedInstallers(at cacheURL: URL) async -> [CachedInstaller]
 }
@@ -94,11 +97,23 @@ nonisolated struct SystemMaintenanceProbe: MaintenanceProbing {
 
     @concurrent
     func directorySize(at url: URL) async -> Int64 {
-        let keys: Set<URLResourceKey> = [
-            .totalFileAllocatedSizeKey, .fileSizeKey, .isRegularFileKey
-        ]
+        Self.sum(at: url, keys: [.totalFileAllocatedSizeKey, .fileSizeKey]) { $0.totalFileAllocatedSize ?? $0.fileSize }
+    }
+
+    @concurrent
+    func totalFileSize(at url: URL) async -> Int64 {
+        Self.sum(at: url, keys: [.totalFileSizeKey, .fileSizeKey]) { $0.totalFileSize ?? $0.fileSize }
+    }
+
+    private static func sum(at url: URL, keys: Set<URLResourceKey>, size: (URLResourceValues) -> Int?) -> Int64 {
+        let keys = keys.union([.isRegularFileKey])
+        // The enumerator yields nothing for a symlink or a single file.
+        let root = url.resolvingSymlinksInPath()
+        if let values = try? root.resourceValues(forKeys: keys), values.isRegularFile == true {
+            return Int64(size(values) ?? 0)
+        }
         guard let enumerator = FileManager.default.enumerator(
-            at: url,
+            at: root,
             includingPropertiesForKeys: Array(keys)
         ) else { return 0 }
         var total: Int64 = 0
@@ -106,7 +121,7 @@ nonisolated struct SystemMaintenanceProbe: MaintenanceProbing {
             guard let values = try? fileURL.resourceValues(forKeys: keys),
                   values.isRegularFile == true
             else { continue }
-            total += Int64(values.totalFileAllocatedSize ?? values.fileSize ?? 0)
+            total += Int64(size(values) ?? 0)
         }
         return total
     }
