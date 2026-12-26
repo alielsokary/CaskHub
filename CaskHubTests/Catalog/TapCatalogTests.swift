@@ -83,12 +83,17 @@ final class TapCatalogTests: XCTestCase {
         XCTAssertEqual(vm.localHomebrew.tapIndex.tapsWithCasks.map(\.name), ["user/big"])
     }
 
-    func test_tap_page_search_filters_sections() async throws {
+    func test_tap_page_search_shows_only_taps_with_a_match() async throws {
         let vm = await makeSUT(official: [], taps: ["user/a": ["alpha", "beta"], "user/b": ["gamma"]])
 
         vm.searchText = "gam"
 
-        XCTAssertEqual(vm.tapSections.map { $0.casks.map(\.token) }, [[], ["gamma"]])
+        XCTAssertEqual(vm.tapSections.map(\.id), ["user/b"])
+        XCTAssertEqual(vm.tapSections.map { $0.casks.map(\.token) }, [["gamma"]])
+
+        vm.searchText = ""
+
+        XCTAssertEqual(vm.tapSections.map(\.id), ["user/a", "user/b"])
     }
 
     func test_installed_tap_cask_uses_tap_row() async throws {
