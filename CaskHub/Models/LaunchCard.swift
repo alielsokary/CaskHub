@@ -17,26 +17,21 @@ struct WhatsNewRelease {
     let version: String
     let features: [Feature]
 
-    static let latest = WhatsNewRelease(version: "0.10.0", features: [
+    static let latest = WhatsNewRelease(version: "0.11.0", features: [
         Feature(
-            symbol: "spigot",
+            symbol: "bookmark",
             title: .WhatsNew.feature1Title,
             detail: .WhatsNew.feature1Detail
         ),
         Feature(
-            symbol: "touchid",
+            symbol: "globe",
             title: .WhatsNew.feature2Title,
             detail: .WhatsNew.feature2Detail
         ),
         Feature(
-            symbol: "pin",
+            symbol: "internaldrive",
             title: .WhatsNew.feature3Title,
             detail: .WhatsNew.feature3Detail
-        ),
-        Feature(
-            symbol: "textformat",
-            title: .WhatsNew.feature4Title,
-            detail: .WhatsNew.feature4Detail
         )
     ])
 }
