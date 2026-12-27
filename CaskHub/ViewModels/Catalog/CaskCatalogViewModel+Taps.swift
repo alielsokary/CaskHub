@@ -22,8 +22,9 @@ extension CaskCatalogViewModel {
     static let tapSectionSize = 8
 
     var tapSections: [TapSection] {
-        localHomebrew.tapIndex.tapsWithCasks.map { tap in
+        localHomebrew.tapIndex.tapsWithCasks.compactMap { tap in
             let matches = tapCasks(in: tap.name)
+            guard appliedSearchText.isEmpty || !matches.isEmpty else { return nil }
             return TapSection(tap: tap, casks: Array(matches.prefix(Self.tapSectionSize)), matchCount: matches.count)
         }
     }

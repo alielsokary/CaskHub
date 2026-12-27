@@ -38,7 +38,7 @@ final class TapCaskIdentityTests: XCTestCase {
         let (vm, service) = await makeSUT(
             official: [makeCask("opensuperwhisper", version: "0.1.0")],
             installed: [tapInstallation("opensuperwhisper", tap: "my-monkeys/tap", version: "0.12.4")],
-            outdated: HomebrewOutdatedReport(upgradable: ["opensuperwhisper"], pinned: [])
+            outdated: HomebrewOutdatedReport(upgradable: ["opensuperwhisper": []], pinned: [])
         )
         let official = try XCTUnwrap(vm.catalogCask(for: "opensuperwhisper"))
 
@@ -270,7 +270,7 @@ final class TapCaskIdentityTests: XCTestCase {
     private func makeSUT(
         official: [Cask],
         installed: [LocalCaskInstallation],
-        outdated: HomebrewOutdatedReport = HomebrewOutdatedReport(upgradable: [], pinned: [])
+        outdated: HomebrewOutdatedReport = HomebrewOutdatedReport(upgradable: [:], pinned: [])
     ) async -> (CaskCatalogViewModel, LocalHomebrewService) {
         let service = LocalHomebrewService(defaults: makeScratchDefaults("tap-identity-\(UUID().uuidString)")) {
             $0.softwareScanner = MutableInstalledSoftwareScanner()

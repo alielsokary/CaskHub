@@ -377,6 +377,7 @@ final class IconRefreshTests: XCTestCase {
             .environment(images))
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 60, height: 60),
                               styleMask: .borderless, backing: .buffered, defer: false)
+        window.colorSpace = .sRGB // Wide-gamut displays shift the captured colors.
         window.contentView = host
         window.orderFront(nil)
         defer { window.orderOut(nil) }

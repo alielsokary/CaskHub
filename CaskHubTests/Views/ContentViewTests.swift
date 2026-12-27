@@ -162,7 +162,8 @@ final class ContentViewTests: XCTestCase {
             presentQuitConfirmation: {
                 probe.confirmationCount += 1
                 return false
-            }
+            },
+            relaunchApplication: {}
         )
         probe.terminationCoordinator = terminationCoordinator
         let window = NSWindow(

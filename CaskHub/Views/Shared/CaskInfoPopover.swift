@@ -11,18 +11,22 @@ struct CaskInfoPopover: View {
     let cask: Cask
     let category: CaskCategoryPresentation?
     let downloadMetadataProvider: DownloadMetadataProvider
+    let sizeProbe: any MaintenanceProbing
 
     @Environment(LocalHomebrewService.self) private var localHomebrew
     @State private var downloadSize: DownloadSizeResult?
+    @State private var installedSize: Int64?
 
     init(
         cask: Cask,
         category: CaskCategoryPresentation?,
-        downloadMetadataProvider: DownloadMetadataProvider = .shared
+        downloadMetadataProvider: DownloadMetadataProvider = .shared,
+        sizeProbe: any MaintenanceProbing = SystemMaintenanceProbe()
     ) {
         self.cask = cask
         self.category = category
         self.downloadMetadataProvider = downloadMetadataProvider
+        self.sizeProbe = sizeProbe
     }
 
     var body: some View {
@@ -59,6 +63,9 @@ struct CaskInfoPopover: View {
         .task(id: cask.reference) {
             downloadSize = await downloadMetadataProvider.downloadSize(for: cask.url)
         }
+        .task(id: installedVersions) {
+            installedSize = await localHomebrew.installedSize(for: cask, probe: sizeProbe)
+        }
     }
 
     private var headerRow: some View {
@@ -72,12 +79,23 @@ struct CaskInfoPopover: View {
         }
     }
 
+    /// Changes on install, update, and removal, when the size must be measured again.
+    private var installedVersions: [String?] {
+        let presentation = localHomebrew.actionPresentation(for: cask)
+        return [
+            presentation.localState.homebrewAppVersion,
+            presentation.homebrewInstallation?.installedVersion,
+            localHomebrew.externalAppVersion(for: cask)
+        ]
+    }
+
     private var rows: [CaskInfoRow] {
         let presentation = localHomebrew.actionPresentation(for: cask)
         return CaskInfoProjector.makeRows(from: CaskInfoProjectionInput(
             cask: cask,
             category: category,
             downloadSize: downloadSize,
+            installedSize: installedSize,
             actionPresentation: presentation,
             externalVersion: localHomebrew.externalAppVersion(for: cask),
             installationDates: localHomebrew.installationDates(for: cask)

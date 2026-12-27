@@ -106,6 +106,8 @@ final class LocalHomebrewService {
         didSet { catalogStateRevision &+= 1 }
     }
 
+    let savedCasks: SavedCaskStore
+
     let fileManager: FileManager
     let defaults: UserDefaults
     private let baseApplicationDirectories: [URL]
@@ -170,6 +172,7 @@ final class LocalHomebrewService {
         zapOnUninstall = defaults.bool(forKey: Self.zapOnUninstallKey)
         greedyUpdates = defaults.bool(forKey: Self.greedyKey)
         adoptIgnoredDates = defaults.dictionary(forKey: Self.adoptIgnoredKey) as? [String: Date] ?? [:]
+        savedCasks = SavedCaskStore(defaults: defaults)
         customBrewPrefix = defaults.string(forKey: HomebrewLocator.customPrefixKey)
         applicationDirectoryOverride = defaults.string(forKey: Self.applicationDirectoryKey)
             .map { URL(fileURLWithPath: $0) }

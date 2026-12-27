@@ -13,8 +13,14 @@ import XCTest
 @MainActor
 final class TapsViewTests: XCTestCase {
     func test_sidebar_puts_taps_in_library_and_adopt_under_manage() {
-        XCTAssertEqual(SidebarView.libraryRows(showTaps: true), [.library(.installed), .library(.updates), .library(.taps)])
-        XCTAssertEqual(SidebarView.libraryRows(showTaps: false), [.library(.installed), .library(.updates)])
+        XCTAssertEqual(
+            SidebarView.libraryRows(showTaps: true),
+            [.library(.installed), .library(.updates), .library(.taps), .library(.saved)]
+        )
+        XCTAssertEqual(
+            SidebarView.libraryRows(showTaps: false),
+            [.library(.installed), .library(.updates), .library(.saved)]
+        )
         XCTAssertEqual(SidebarView.manageRows(showAdopt: true), [.shelfSetup, .library(.adopt)])
         XCTAssertEqual(SidebarView.manageRows(showAdopt: false), [.shelfSetup])
     }
@@ -118,7 +124,7 @@ final class TapsViewTests: XCTestCase {
             $0.softwareScanner = MutableInstalledSoftwareScanner()
             $0.brewBinaryProvider = { nil }
             $0.brewVersionProvider = { "test" }
-            $0.homebrewOutdatedProvider = { HomebrewOutdatedReport(upgradable: [], pinned: []) }
+            $0.homebrewOutdatedProvider = { HomebrewOutdatedReport(upgradable: [:], pinned: []) }
             $0.tapIndexProvider = { index }
             $0.tapUpdateProvider = {}
         }

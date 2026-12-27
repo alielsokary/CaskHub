@@ -8,13 +8,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add a developer's own Homebrew tap to browse and install its apps alongside the rest."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Agrega el tap de Homebrew de un desarrollador para explorar e instalar sus apps junto con las demás."
+            "value" : "Bookmark any app to try it later. Your list is under Saved in the sidebar."
           }
         }
       }
@@ -26,13 +20,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Third-Party Taps"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Taps de terceros"
+            "value" : "Saved Apps"
           }
         }
       }
@@ -44,13 +32,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When Homebrew asks for your administrator password, approve it with Touch ID instead of typing it."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuando Homebrew te pida la contraseña de administrador, apruébala con Touch ID en lugar de escribirla."
+            "value" : "Set CaskHub's language in Settings, General, now with Spanish and Turkish."
           }
         }
       }
@@ -62,13 +44,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Touch ID for Passwords"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Touch ID para contraseñas"
+            "value" : "Choose Your Language"
           }
         }
       }
@@ -80,13 +56,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pin an app to keep it at its installed version. Manage pins in Shelf Setup."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fija una app para mantenerla en la versión instalada. Gestiona las apps fijadas en Configuración de la colección."
+            "value" : "See how large an installed app is when you open its info."
           }
         }
       }
@@ -98,49 +68,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pinned Apps"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apps fijadas"
-          }
-        }
-      }
-    },
-    "feature4.detail" : {
-      "comment" : "What's New card: description of feature row 4. The text is rewritten for each announced release.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Browse and install fonts from the new Fonts category, listed just like apps."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Explora e instala tipografías desde la nueva categoría Tipografías, con el mismo formato que las apps."
-          }
-        }
-      }
-    },
-    "feature4.title" : {
-      "comment" : "What's New card: title of feature row 4. The text is rewritten for each announced release.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fonts"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tipografías"
+            "value" : "Installed Size"
           }
         }
       }

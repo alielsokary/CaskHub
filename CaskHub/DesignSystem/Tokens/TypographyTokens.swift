@@ -68,6 +68,8 @@ enum CHType {
 enum CatalogTextSize: String, CaseIterable {
     case standard, larger, largest
 
+    static let storageKey = "catalogTextSize"
+
     var scale: CGFloat {
         switch self {
         case .standard: 1
@@ -79,6 +81,43 @@ enum CatalogTextSize: String, CaseIterable {
 
 extension EnvironmentValues {
     @Entry var catalogTextScale: CGFloat = 1
+    var settingsTypography: CHType.Settings { CHType.Settings(scale: catalogTextScale) }
+}
+
+extension CHType {
+    /// Settings window text: native macOS text styles, scaled like the catalog.
+    struct Settings {
+        let scale: CGFloat
+
+        /// nil at the standard size, so SwiftUI keeps its own default.
+        var defaultFont: Font? { scale == 1 ? nil : .system(size: NSFont.systemFontSize * scale) }
+        var sectionTitle: Font { sized(.body, weight: .semibold) }
+        var headline: Font { sized(.headline, weight: .bold) }
+        var subheadline: Font { sized(.subheadline) }
+        var callout: Font { sized(.callout) }
+        var footnote: Font { sized(.footnote) }
+        var caption: Font { sized(.caption) }
+        var title2: Font { sized(.title2) }
+
+        private func sized(_ style: Font.TextStyle, weight: Font.Weight? = nil) -> Font {
+            // Text styles carry their own line spacing; keep them exact at the standard size.
+            guard scale != 1 else { return .system(style, weight: weight) }
+            return .system(size: Self.pointSize(style) * scale, weight: weight ?? .regular)
+        }
+
+        private static func pointSize(_ style: Font.TextStyle) -> CGFloat {
+            let appKitStyle: NSFont.TextStyle = switch style {
+            case .headline: .headline
+            case .subheadline: .subheadline
+            case .callout: .callout
+            case .footnote: .footnote
+            case .caption: .caption1
+            case .title2: .title2
+            default: .body
+            }
+            return NSFont.preferredFont(forTextStyle: appKitStyle).pointSize
+        }
+    }
 }
 
 extension CHType {

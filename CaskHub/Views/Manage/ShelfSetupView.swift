@@ -55,6 +55,10 @@ struct ShelfSetupView: View {
             Text(String(localized: .shelfSetupBrewfileTitle))
                 .font(CHType.section)
                 .foregroundStyle(Color.chTextTitle)
+            Text(String(localized: .shelfSetupBrewfileDescription))
+                .font(CHType.bodySm)
+                .foregroundStyle(Color.chTextMuted)
+                .padding(.top, 2)
                 .padding(.bottom, 10)
             brewfileRow(
                 title: String(localized: .shelfSetupBrewfileExportTitle),

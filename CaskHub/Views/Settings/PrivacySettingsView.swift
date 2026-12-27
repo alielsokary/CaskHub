@@ -10,29 +10,28 @@ import SwiftUI
 struct PrivacySettingsView: View {
     @AppStorage(Analytics.enabledKey) private var analyticsEnabled = true
     @AppStorage(CrashReporter.enabledKey) private var crashReportingEnabled = true
+    @Environment(\.settingsTypography) private var typography
 
     var body: some View {
         Form {
-            Section("Usage Analytics") {
-                Toggle(
-                    "Share anonymous usage analytics",
-                    isOn: $analyticsEnabled
-                )
-
+            Section {
+                Toggle("Share anonymous usage analytics", isOn: $analyticsEnabled)
+            } header: {
+                Text("Usage Analytics").font(typography.sectionTitle)
+            } footer: {
                 Text(.settingsPrivacyUsageAnalytics)
-                .font(.callout)
-                .foregroundStyle(.secondary)
+                    .font(typography.footnote)
+                    .foregroundStyle(.secondary)
             }
 
-            Section("Crash Reports") {
-                Toggle(
-                    "Share crash reports",
-                    isOn: $crashReportingEnabled
-                )
-
+            Section {
+                Toggle("Share crash reports", isOn: $crashReportingEnabled)
+            } header: {
+                Text("Crash Reports").font(typography.sectionTitle)
+            } footer: {
                 Text(.settingsPrivacyCrashReports)
-                .font(.callout)
-                .foregroundStyle(.secondary)
+                    .font(typography.footnote)
+                    .foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)

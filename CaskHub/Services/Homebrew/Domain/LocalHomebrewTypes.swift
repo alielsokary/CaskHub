@@ -230,7 +230,8 @@ nonisolated enum CaskUninstallAvailability: Equatable, Sendable {
 }
 
 nonisolated struct HomebrewOutdatedReport: Equatable, Sendable {
-    let upgradable: Set<String>
+    /// Installed versions `brew outdated` compared, by token; empty when it named none.
+    let upgradable: [String: [String]]
     let pinned: Set<String>
 }
 

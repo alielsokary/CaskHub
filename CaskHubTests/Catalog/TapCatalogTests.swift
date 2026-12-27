@@ -83,12 +83,17 @@ final class TapCatalogTests: XCTestCase {
         XCTAssertEqual(vm.localHomebrew.tapIndex.tapsWithCasks.map(\.name), ["user/big"])
     }
 
-    func test_tap_page_search_filters_sections() async throws {
+    func test_tap_page_search_shows_only_taps_with_a_match() async throws {
         let vm = await makeSUT(official: [], taps: ["user/a": ["alpha", "beta"], "user/b": ["gamma"]])
 
         vm.searchText = "gam"
 
-        XCTAssertEqual(vm.tapSections.map { $0.casks.map(\.token) }, [[], ["gamma"]])
+        XCTAssertEqual(vm.tapSections.map(\.id), ["user/b"])
+        XCTAssertEqual(vm.tapSections.map { $0.casks.map(\.token) }, [["gamma"]])
+
+        vm.searchText = ""
+
+        XCTAssertEqual(vm.tapSections.map(\.id), ["user/a", "user/b"])
     }
 
     func test_installed_tap_cask_uses_tap_row() async throws {
@@ -101,11 +106,36 @@ final class TapCatalogTests: XCTestCase {
     }
 
     func test_tap_cask_update_follows_brew_outdated() async throws {
-        let vm = await makeInstalledSillSUT(official: [makeCask("sill", version: "9.0")], outdated: ["sill"])
+        let vm = await makeInstalledSillSUT(official: [makeCask("sill", version: "9.0")], outdated: ["sill": ["1.0"]])
 
         vm.selectedSidebar = .library(.updates)
 
         XCTAssertEqual(vm.filteredCasks.map(\.id), ["saffsanity/sill/sill"])
+    }
+
+    func test_updating_a_tap_cask_clears_its_update_without_asking_brew_again() async throws {
+        var queries = 0
+        let runner = StubBrewProcessRunner()
+        let vm = await makeInstalledSillSUT {
+            $0.processRunner = runner
+            $0.brewBinaryProvider = { URL(fileURLWithPath: "/test/bin/brew") }
+            $0.homebrewOutdatedProvider = {
+                queries += 1
+                return HomebrewOutdatedReport(upgradable: ["sill": ["1.0"]], pinned: [])
+            }
+        }
+        vm.selectedSidebar = .library(.updates)
+        XCTAssertEqual(vm.updatesCount, 1)
+
+        runner.onRequest = { [self] _ in
+            updateInstalledCask(tapInstallation("sill", tap: "saffsanity/sill", version: "2.0"), in: vm.localHomebrew)
+        }
+        try await vm.localHomebrew.upgrade(token: "saffsanity/sill/sill")
+        await vm.projectionsSettled()
+
+        XCTAssertEqual(runner.requests.map(\.arguments), [["upgrade", "--cask", "saffsanity/sill/sill"]])
+        XCTAssertEqual(vm.updatesCount, 0)
+        XCTAssertEqual(queries, 1)
     }
 
     func test_tap_cask_not_listed_by_brew_has_no_update() async throws {
@@ -135,8 +165,9 @@ final class TapCatalogTests: XCTestCase {
         official: [Cask],
         taps: [String: [String]],
         installed: [LocalCaskInstallation] = [],
-        outdated: Set<String> = [],
-        categories: CategoryService? = nil
+        outdated: [String: [String]] = [:],
+        categories: CategoryService? = nil,
+        configure: (inout LocalHomebrewDependencies) -> Void = { _ in }
     ) async -> CaskCatalogViewModel {
         let index = makeTapIndex(taps, source: { "cask \"\($0)\" do\n  name \"\($0)\"\nend\n" })
         let service = LocalHomebrewService(defaults: makeScratchDefaults("tap-catalog-\(UUID().uuidString)")) {
@@ -145,6 +176,7 @@ final class TapCatalogTests: XCTestCase {
             $0.brewVersionProvider = { "test" }
             $0.homebrewOutdatedProvider = { HomebrewOutdatedReport(upgradable: outdated, pinned: []) }
             $0.tapIndexProvider = { index }
+            configure(&$0)
         }
         for installation in installed {
             updateInstalledCask(installation, in: service)
@@ -172,11 +204,14 @@ final class TapCatalogTests: XCTestCase {
         )
     }
 
-    private func makeInstalledSillSUT(official: [Cask] = [], outdated: Set<String> = []) async -> CaskCatalogViewModel {
+    private func makeInstalledSillSUT(
+        official: [Cask] = [], outdated: [String: [String]] = [:],
+        configure: (inout LocalHomebrewDependencies) -> Void = { _ in }
+    ) async -> CaskCatalogViewModel {
         await makeSUT(
             official: official, taps: ["saffsanity/sill": ["sill"]],
             installed: [tapInstallation("sill", tap: "saffsanity/sill", version: "1.0")],
-            outdated: outdated
+            outdated: outdated, configure: configure
         )
     }
 

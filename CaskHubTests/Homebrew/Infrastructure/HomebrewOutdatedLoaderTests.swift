@@ -10,14 +10,17 @@ import XCTest
 
 final class HomebrewOutdatedLoaderTests: XCTestCase {
     func test_report_separates_pinned_casks_and_rejects_unparseable_output() {
-        let output = #"{"formulae":[],"casks":[{"name":"brewy","pinned":false},{"name":"vlc","pinned":true},{"name":"old"}]}"#
+        let output = """
+        {"formulae":[],"casks":[{"name":"brewy","installed_versions":["1.0"],"pinned":false},
+                                {"name":"vlc","pinned":true},{"name":"old"}]}
+        """
         XCTAssertEqual(
             HomebrewOutdatedLoader.report(in: output),
-            HomebrewOutdatedReport(upgradable: ["brewy", "old"], pinned: ["vlc"])
+            HomebrewOutdatedReport(upgradable: ["brewy": ["1.0"], "old": []], pinned: ["vlc"])
         )
         XCTAssertEqual(
             HomebrewOutdatedLoader.report(in: #"{"formulae":[],"casks":[]}"#),
-            HomebrewOutdatedReport(upgradable: [], pinned: [])
+            HomebrewOutdatedReport(upgradable: [:], pinned: [])
         )
         XCTAssertNil(HomebrewOutdatedLoader.report(in: "Error: brew is broken"))
     }

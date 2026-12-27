@@ -15,6 +15,7 @@ final class ApplicationTerminationCoordinatorTests: XCTestCase {
         var requestCount = 0
         var confirmationResult = false
         var confirmationCount = 0
+        var relaunchCount = 0
     }
 
     @MainActor
@@ -27,7 +28,8 @@ final class ApplicationTerminationCoordinatorTests: XCTestCase {
             presentQuitConfirmation: {
                 probe.confirmationCount += 1
                 return probe.confirmationResult
-            }
+            },
+            relaunchApplication: { probe.relaunchCount += 1 }
         )
     }
 
@@ -86,7 +88,8 @@ final class ApplicationTerminationCoordinatorTests: XCTestCase {
             presentQuitConfirmation: {
                 probe.confirmationCount += 1
                 return false
-            }
+            },
+            relaunchApplication: {}
         )
         coordinator.configure {
             true
@@ -96,5 +99,60 @@ final class ApplicationTerminationCoordinatorTests: XCTestCase {
 
         XCTAssertEqual(reply, .terminateCancel)
         XCTAssertEqual(probe.confirmationCount, 1)
+    }
+
+    @MainActor
+    func test_relaunch_request_terminates_then_relaunches() {
+        let probe = Probe()
+        let coordinator = makeCoordinator(probe: probe)
+
+        coordinator.requestRelaunch()
+
+        XCTAssertEqual(probe.requestCount, 1)
+        XCTAssertEqual(coordinator.applicationShouldTerminate(.shared), .terminateNow)
+        coordinator.applicationWillTerminate(Notification(name: NSApplication.willTerminateNotification))
+        XCTAssertEqual(probe.relaunchCount, 1)
+    }
+
+    @MainActor
+    func test_keeping_an_operation_running_cancels_the_relaunch() {
+        let probe = Probe()
+        probe.hasActiveOperations = true
+        let coordinator = makeCoordinator(probe: probe)
+
+        coordinator.requestRelaunch()
+        XCTAssertEqual(coordinator.applicationShouldTerminate(.shared), .terminateCancel)
+
+        probe.hasActiveOperations = false
+        coordinator.requestTermination()
+        XCTAssertEqual(coordinator.applicationShouldTerminate(.shared), .terminateNow)
+        coordinator.applicationWillTerminate(Notification(name: NSApplication.willTerminateNotification))
+        XCTAssertEqual(probe.relaunchCount, 0)
+    }
+
+    @MainActor
+    func test_confirming_quit_during_an_operation_still_relaunches() {
+        let probe = Probe()
+        probe.hasActiveOperations = true
+        probe.confirmationResult = true
+        let coordinator = makeCoordinator(probe: probe)
+
+        coordinator.requestRelaunch()
+
+        XCTAssertEqual(coordinator.applicationShouldTerminate(.shared), .terminateNow)
+        coordinator.applicationWillTerminate(Notification(name: NSApplication.willTerminateNotification))
+        XCTAssertEqual(probe.relaunchCount, 1)
+    }
+
+    @MainActor
+    func test_normal_quit_never_relaunches() {
+        let probe = Probe()
+        let coordinator = makeCoordinator(probe: probe)
+
+        coordinator.requestTermination()
+
+        XCTAssertEqual(coordinator.applicationShouldTerminate(.shared), .terminateNow)
+        coordinator.applicationWillTerminate(Notification(name: NSApplication.willTerminateNotification))
+        XCTAssertEqual(probe.relaunchCount, 0)
     }
 }

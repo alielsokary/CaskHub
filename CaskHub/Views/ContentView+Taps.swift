@@ -35,7 +35,19 @@ extension ContentView {
     @ViewBuilder
     var tapsContent: some View {
         if localHomebrew.tapIndex.tapsWithCasks.isEmpty {
-            TapsEmptyStateView { tapDialog = .add }
+            LibraryEmptyStateView(
+                icon: LibraryItem.taps.icon,
+                title: "Bring in apps from other taps",
+                message: """
+                    Some developers publish their Mac apps in their own Homebrew repository, called a tap. \
+                    Add one to browse and install its apps here.
+                    """
+            ) {
+                Button { tapDialog = .add } label: {
+                    Label("Add Tap", systemImage: "plus")
+                }
+                .controlSize(.large)
+            }
         } else {
             VStack(alignment: .leading, spacing: CHSpace.s4) {
                 ForEach(viewModel.tapSections) { section in

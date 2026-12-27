@@ -23,6 +23,7 @@ enum SortOption: String, CaseIterable, Identifiable {
     case nameAZ = "Name (A→Z)"
     case nameZA = "Name (Z→A)"
     case recentlyInstalled = "Recently Installed"
+    case recentlySaved = "Recently Saved"
     case newest = "Newest"
     case oldest = "Oldest"
 
@@ -38,6 +39,7 @@ enum SortOption: String, CaseIterable, Identifiable {
         case .nameAZ: return String(localized: "Name (A→Z)")
         case .nameZA: return String(localized: "Name (Z→A)")
         case .recentlyInstalled: return String(localized: "Recently Installed")
+        case .recentlySaved: return String(localized: "Recently Saved")
         case .newest: return String(localized: "Newest")
         case .oldest: return String(localized: "Oldest")
         }
@@ -45,6 +47,7 @@ enum SortOption: String, CaseIterable, Identifiable {
 
     static let standard: [SortOption] = [.mostPopular, .nameAZ, .nameZA]
     static let installed: [SortOption] = [.recentlyInstalled] + standard
+    static let saved: [SortOption] = [.recentlySaved] + standard
 }
 
 @MainActor
@@ -126,6 +129,8 @@ final class CaskCatalogViewModel {
             switch selectedSidebar {
             case .library(.installed):
                 sortOption = .recentlyInstalled
+            case .library(.saved):
+                sortOption = .recentlySaved
             case .library(.updates), .library(.adopt), .library(.taps), .tap:
                 sortOption = .nameAZ
             case .discover(.recentlyAdded):

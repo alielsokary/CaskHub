@@ -19,7 +19,7 @@ struct ContentView: View {
     @Environment(CategoryService.self) private var categoryService
     @Environment(LocalHomebrewService.self) var localHomebrew
     @Environment(MaintenanceViewModel.self) private var maintenance
-    @AppStorage("catalogTextSize") private var catalogTextSize: CatalogTextSize = .standard
+    @AppStorage(CatalogTextSize.storageKey) private var catalogTextSize: CatalogTextSize = .standard
     @AppStorage("viewMode") var viewMode: ViewMode = .grid
     @AppStorage(Self.showExternallyManagedAppsKey) var showExternallyManagedApps = true
     @FocusState private var searchFocused: Bool
@@ -48,6 +48,7 @@ struct ContentView: View {
                 updatesCount: viewModel.updatesCount,
                 installedCount: viewModel.installedCount(includingExternallyManaged: showExternallyManagedApps),
                 adoptableCount: viewModel.adoptableCasks.count,
+                savedCount: viewModel.savedCasks.count,
                 tapsCount: localHomebrew.tapIndex.tapsWithCasks.count,
                 categoryCounts: viewModel.categoryCounts
             )
@@ -277,6 +278,8 @@ private extension ContentView {
         switch selectedSidebar {
         case .library(.installed):
             return SortOption.installed
+        case .library(.saved):
+            return SortOption.saved
         case .discover(.recentlyAdded):
             return SortOption.standard + [.oldest, .newest]
         default:
