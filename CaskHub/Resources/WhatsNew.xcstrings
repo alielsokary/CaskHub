@@ -16,6 +16,12 @@
             "state" : "translated",
             "value" : "Agrega el tap de Homebrew de un desarrollador para explorar e instalar sus apps junto con las demás."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加开发者自己的 Homebrew 软件源，即可与其他应用一起浏览和安装其中的应用。"
+          }
         }
       }
     },
@@ -33,6 +39,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taps de terceros"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第三方软件源"
           }
         }
       }
@@ -52,6 +64,12 @@
             "state" : "translated",
             "value" : "Cuando Homebrew te pida la contraseña de administrador, apruébala con Touch ID en lugar de escribirla."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Homebrew 请求管理员密码时，可以使用 Touch ID 授权，无需输入密码。"
+          }
         }
       }
     },
@@ -69,6 +87,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Touch ID para contraseñas"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Touch ID 授权"
           }
         }
       }
@@ -88,6 +112,12 @@
             "state" : "translated",
             "value" : "Fija una app para mantenerla en la versión instalada. Gestiona las apps fijadas en Configuración de la colección."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "固定应用可使其保持当前已安装版本。你可以在“应用收纳架设置”中管理固定的应用。"
+          }
         }
       }
     },
@@ -105,6 +135,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apps fijadas"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "固定应用"
           }
         }
       }
@@ -124,6 +160,12 @@
             "state" : "translated",
             "value" : "Explora e instala tipografías desde la nueva categoría Tipografías, con el mismo formato que las apps."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在新增的“字体”分类中浏览和安装字体，操作方式与应用相同。"
+          }
         }
       }
     },
@@ -141,6 +183,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tipografías"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "字体"
           }
         }
       }
