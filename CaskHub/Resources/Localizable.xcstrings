@@ -37,6 +37,12 @@
             "state" : "translated",
             "value" : "（較舊）"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "（较旧）"
+          }
         }
       }
     },
@@ -69,6 +75,12 @@
           }
         },
         "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "!"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "!"
@@ -651,7 +663,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld 个 Formula"
+                  "value" : "%lld 个 Homebrew 配方"
                 }
               }
             }
@@ -2710,6 +2722,12 @@
             "state" : "translated",
             "value" : "✓"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "✓"
+          }
         }
       }
     },
@@ -2906,6 +2924,12 @@
             "state" : "translated",
             "value" : "關於 CaskHub"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关于 CaskHub"
+          }
         }
       }
     },
@@ -2981,6 +3005,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "調整 App 卡片、列表、側邊欄與狀態列中的文字。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "调整应用卡片、列表、侧边栏和状态栏中的文字大小。"
           }
         }
       }
@@ -4287,7 +4317,7 @@
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "同时列出 Homebrew 无法验证的自动更新应用"
           }
         },
@@ -4775,6 +4805,12 @@
             "state" : "translated",
             "value" : "自動更新"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动更新"
+          }
         }
       }
     },
@@ -4888,6 +4924,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "瀏覽 App"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "浏览应用"
           }
         }
       }
@@ -5244,6 +5286,12 @@
           }
         },
         "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cask：%@"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cask：%@"
@@ -6624,6 +6672,12 @@
             "state" : "translated",
             "value" : "CaskHub 無法識別哪個 App 阻擋了此次安裝。請先解決 Homebrew 中的 App 衝突，再重試。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CaskHub 无法确定是哪一个应用阻止了此次安装。请先在 Homebrew 中解决应用冲突，然后重试。"
+          }
         }
       }
     },
@@ -6693,6 +6747,12 @@
             "state" : "translated",
             "value" : "CaskHub 無法驗證 %@ 對應的已安裝 App。請重新整理目錄後再試一次。若問題持續發生，請先將現有 App 移出安裝檔案夾，再透過 Homebrew 安裝。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CaskHub 无法验证 %@ 对应的已安装应用。请刷新目录后重试。如果问题仍然存在，请先将现有应用移出安装文件夹，再使用 Homebrew 安装。"
+          }
         }
       }
     },
@@ -6721,6 +6781,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CaskHub 無法確認此副本是否屬於 %@。請重新整理目錄後再試一次，或先將現有 App 移出安裝檔案夾。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CaskHub 无法验证此副本是否属于 %@。请刷新目录后重试，或先将现有应用移出安装文件夹。"
           }
         }
       }
@@ -6757,6 +6823,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CaskHub 輔助說明"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CaskHub 帮助"
           }
         }
       }
@@ -6831,6 +6903,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CaskHub 官網"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CaskHub 网站"
           }
         }
       }
@@ -7858,6 +7936,12 @@
             "state" : "translated",
             "value" : "檢查 Homebrew 設定"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "检查 Homebrew 配置"
+          }
         }
       }
     },
@@ -7893,6 +7977,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "立即檢查"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即检查"
           }
         }
       }
@@ -7970,6 +8060,12 @@
             "state" : "translated",
             "value" : "正在檢查更新"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在检查更新"
+          }
         }
       }
     },
@@ -8005,6 +8101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在檢查…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在检查…"
           }
         }
       }
@@ -8284,6 +8386,12 @@
             "state" : "translated",
             "value" : "複製指令"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "复制命令"
+          }
         }
       }
     },
@@ -8399,6 +8507,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "當機報告"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "崩溃报告"
           }
         }
       }
@@ -9862,6 +9976,12 @@
             "state" : "translated",
             "value" : "格狀顯示"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "网格"
+          }
         }
       }
     },
@@ -9938,6 +10058,12 @@
             "state" : "translated",
             "value" : "如果已安裝的 App 套件與 Cask 不符，CaskHub 可以改為提供 Homebrew 版本。接受前請先確認這項復原操作。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果已安装应用的程序包与 cask 不匹配，CaskHub 可以提供 Homebrew 版本。接受此恢复操作前，请先确认。"
+          }
         }
       }
     },
@@ -9980,6 +10106,12 @@
             "state" : "translated",
             "value" : "透過套件安裝的 App 可能需要再次執行 Homebrew 安裝程式。CaskHub 會先說明並徵求你的同意。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过安装包安装的应用可能需要再次运行 Homebrew 安装程序。CaskHub 会说明原因，并在继续前征求确认。"
+          }
         }
       }
     },
@@ -10021,6 +10153,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CaskHub 會請 Homebrew 為現有 App 建立管理記錄。你的文件、帳號與 App 偏好設定仍會留在原本的位置。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CaskHub 会让 Homebrew 为现有应用创建管理记录。你的文档、账户和应用偏好设置仍保留在原位置。"
           }
         }
       }
@@ -10112,6 +10250,12 @@
             "state" : "translated",
             "value" : "你可以瀏覽精選 App、排行榜、近期版本與分類。即使尚未安裝 Homebrew，也能瀏覽。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "浏览精选应用、热门榜单、近期发布和分类。即使尚未安装 Homebrew，也可以浏览。"
+          }
         }
       }
     },
@@ -10202,6 +10346,12 @@
             "state" : "translated",
             "value" : "如果 Homebrew 不在 /opt/homebrew 或 /usr/local，請在 CaskHub 設定中選擇它的執行檔或安裝資料夾。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果 Homebrew 安装在 /opt/homebrew 或 /usr/local 以外的位置，请在 CaskHub 设置中选择其可执行文件或安装文件夹。"
+          }
         }
       }
     },
@@ -10243,6 +10393,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請從 Homebrew 官網安裝，接著回到 CaskHub，App 便會自動偵測。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从 Homebrew 官方网站安装 Homebrew，然后返回 CaskHub；应用会自动检测到它。"
           }
         }
       }
@@ -10334,6 +10490,12 @@
             "state" : "translated",
             "value" : "在目錄中的任一 App 卡片上選擇「安裝」。CaskHub 會顯示即時進度，並在 Homebrew 能安全取消時讓你取消下載。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在任意目录卡片上选择“安装”。CaskHub 会显示实时进度，并在 Homebrew 支持安全取消时允许你取消下载。"
+          }
         }
       }
     },
@@ -10424,6 +10586,12 @@
             "state" : "translated",
             "value" : "安裝新 App、更新由 Homebrew 管理的 App，或接管 Mac 上已安裝且相容的 App。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安装新应用、更新由 Homebrew 管理的应用，或接管 Mac 上已安装且兼容的应用。"
+          }
         }
       }
     },
@@ -10465,6 +10633,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "開啟「系統設定」→「隱私權與安全性」→「App 管理」，然後啟用 CaskHub。完成後回到 CaskHub，等待中的接管作業會自動繼續。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开“系统设置”>“隐私与安全性”>“应用程序管理”，然后启用 CaskHub。之后返回 CaskHub；等待中的接管操作可以自动继续。"
           }
         }
       }
@@ -10556,6 +10730,12 @@
             "state" : "translated",
             "value" : "部分接管與更新作業需要取代或修改其他 App 的套件。macOS 會以「App 管理」權限保護這類變更。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分接管和更新操作需要替换或修改其他应用的程序包。macOS 使用“应用程序管理”权限保护这些更改。"
+          }
         }
       }
     },
@@ -10597,6 +10777,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請確認已安裝 Homebrew。如果使用自訂前綴，請在 Homebrew 設定中選擇該位置。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "确认已安装 Homebrew。如果使用自定义安装前缀，请在 Homebrew 设置中选择该位置。"
           }
         }
       }
@@ -10640,6 +10826,12 @@
             "state" : "translated",
             "value" : "請授予「App 管理」權限後重試。只有在作業可能修改其他 App 套件時，CaskHub 才會要求這項權限。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请授予“应用程序管理”权限后重试。CaskHub 仅在操作可能修改其他应用程序包时请求此权限。"
+          }
         }
       }
     },
@@ -10681,6 +10873,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "安裝中斷或版本不符時，可能會出現「修復並重新安裝」或「以 Homebrew 版本取代」。只有符合偵測到的問題時，才會顯示這些操作。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安装中断或不匹配时，可能会显示“修复并重新安装”或“替换为 Homebrew 版本”。只有在检测到的故障适用时才会显示这些操作。"
           }
         }
       }
@@ -10772,6 +10970,12 @@
             "state" : "needs_review",
             "value" : "「更新」會列出 Homebrew 回報為過期的項目。啟用 Greedy 可同時納入 Homebrew 無法驗證的自動更新 App。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“更新”会列出 Homebrew 报告为过时的应用。启用“包括自动更新应用”后，也会列出 Homebrew 无法验证的自动更新应用。"
+          }
         }
       }
     },
@@ -10814,6 +11018,12 @@
             "state" : "translated",
             "value" : "「更新」頁面會列出由 Homebrew 管理且有實質更新的 App。「全部更新」會在開始批次作業前要求確認。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“更新”页面会列出有可用更新的 Homebrew 管理应用。选择“全部更新”后，CaskHub 会在开始批量更新前征求确认。"
+          }
         }
       }
     },
@@ -10845,6 +11055,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "您必須先閱讀並接受 Xcode 授權條款，Homebrew 才能執行。請開啟 Xcode 閱讀條款，或在「終端機」中執行 `sudo xcodebuild -license`。接受條款後，請在 CaskHub 中重試此操作。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请先查看并接受 Xcode 许可协议，Homebrew 才能运行。打开 Xcode 查看，或在终端中运行 `sudo xcodebuild -license`。接受许可协议后，请在 CaskHub 中重试此操作。"
           }
         }
       }
@@ -11202,6 +11418,12 @@
             "state" : "translated",
             "value" : "Homebrew 路徑"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Homebrew 路径"
+          }
         }
       }
     },
@@ -11271,6 +11493,12 @@
             "state" : "translated",
             "value" : "Homebrew 已停止，因為 %@ 已有 App 存在。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由于 %@ 位置已存在应用，Homebrew 已停止操作。"
+          }
         }
       }
     },
@@ -11299,6 +11527,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Homebrew 已停止，因為安裝位置已有 App 存在。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由于安装目标位置已存在应用，Homebrew 已停止操作。"
           }
         }
       }
@@ -11448,6 +11682,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Homebrew 也會執行此 App 的輔助安裝程式，這些程式可能會要求管理員權限。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Homebrew 还会运行此应用的辅助安装程序，它们可能会请求管理员权限。"
           }
         }
       }
@@ -11970,6 +12210,12 @@
             "state" : "translated",
             "value" : "已安裝：%@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已安装：%@"
+          }
         }
       }
     },
@@ -12160,6 +12406,12 @@
             "state" : "translated",
             "value" : "較大（110%）"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "较大（110%）"
+          }
         }
       }
     },
@@ -12186,6 +12438,12 @@
           }
         },
         "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大（120%）"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "最大（120%）"
@@ -12334,6 +12592,12 @@
             "state" : "translated",
             "value" : "Geri"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "返回"
+          }
         }
       }
     },
@@ -12357,6 +12621,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sürdür"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "继续"
           }
         }
       }
@@ -12382,6 +12652,12 @@
             "state" : "translated",
             "value" : "Başla"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始使用"
+          }
         }
       }
     },
@@ -12405,6 +12681,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "İleri"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一步"
           }
         }
       }
@@ -12430,6 +12712,12 @@
             "state" : "translated",
             "value" : "Atla"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳过"
+          }
         }
       }
     },
@@ -12453,6 +12741,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uygulamalarınızı elle mi yüklediniz? Homebrew’un onları güncel tutabilmesi için yönetime alın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手动安装了应用？接管后，Homebrew 就能帮你保持应用更新。"
           }
         }
       }
@@ -12478,6 +12772,12 @@
             "state" : "translated",
             "value" : "Mevcut Uygulamalarınızı Yönetime Alın"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接管现有应用"
+          }
         }
       }
     },
@@ -12501,6 +12801,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Binlerce cask kategorilere ayrılır ve her biri kendi uygulama simgesiyle gösterilir. Böylece bir tasarım aracını veya veritabanı istemcisini saniyeler içinde bulabilirsiniz."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "数千个 cask 按类别整理，每个都有真实应用图标；查找设计工具或数据库客户端只需几秒钟。"
           }
         }
       }
@@ -12526,6 +12832,12 @@
             "state" : "translated",
             "value" : "Kategoriye Göre Göz Atın"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按类别浏览"
+          }
         }
       }
     },
@@ -12549,6 +12861,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Homebrew cask’leri için yerel bir Mac uygulaması. Terminal’i açmadan göz atın, yükleyin, güncelleyin ve temizlik yapın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为每个 Homebrew cask 提供原生应用体验。无需打开终端，即可浏览、安装、更新和整理应用。"
           }
         }
       }
@@ -12574,6 +12892,12 @@
             "state" : "translated",
             "value" : "CaskHub’a Hoş Geldiniz"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "欢迎使用 CaskHub"
+          }
         }
       }
     },
@@ -12597,6 +12921,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Standart görünüm macOS ile uyumludur. Klasik görünüm daha sıcak ve renkli bir tarz sunar. Görünümü Ayarlar’dan dilediğiniz zaman değiştirebilirsiniz."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "标准风格贴合 macOS 原生外观；经典风格温暖活泼。你可以随时在设置中更改。"
           }
         }
       }
@@ -12622,6 +12952,12 @@
             "state" : "translated",
             "value" : "Görünümünüzü Seçin"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择外观"
+          }
         }
       }
     },
@@ -12645,6 +12981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yüklü tüm uygulamaları görün, hangilerinin güncel olmadığını kontrol edin ve hepsini tek tıklamayla güncelleyin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看所有已安装应用、检查过期项目，并一键全部更新。"
           }
         }
       }
@@ -12670,6 +13012,12 @@
             "state" : "translated",
             "value" : "Her Şey Tek Bir Yerde"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一站式管理"
+          }
         }
       }
     },
@@ -12693,6 +13041,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sayfa %1$lld / %2$lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %1$lld 页，共 %2$lld 页"
           }
         }
       }
@@ -12718,6 +13072,12 @@
             "state" : "translated",
             "value" : "Anonim kullanım ve çökme verileri CaskHub’u geliştirmeye yardımcı olur. Kişisel veri toplanmaz ve her ikisini de ayrı ayrı kapatabilirsiniz."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匿名使用数据和崩溃报告有助于改进 CaskHub。我们不会收集个人信息，你可以随时关闭其中任一项。"
+          }
         }
       }
     },
@@ -12741,6 +13101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gizliliğiniz"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的隐私"
           }
         }
       }
@@ -12766,6 +13132,12 @@
             "state" : "translated",
             "value" : "Daha hızlı gezinmek için birkaç klavye kısayolu."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "了解几个快捷键，让操作更快。"
+          }
         }
       }
     },
@@ -12789,6 +13161,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hazırsınız"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一切就绪"
           }
         }
       }
@@ -12814,6 +13192,12 @@
             "state" : "translated",
             "value" : "Son Eklenenler, Homebrew’a yeni eklenen cask’leri gösterir."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“最近添加”会追踪 Homebrew 中新出现的 cask。"
+          }
         }
       }
     },
@@ -12837,6 +13221,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yeni Eklenenleri Keşfedin"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看看新上架的应用"
           }
         }
       }
@@ -12862,6 +13252,12 @@
             "state" : "translated",
             "value" : "Katalogda ara"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜索目录"
+          }
         }
       }
     },
@@ -12885,6 +13281,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ayarları aç"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开设置"
           }
         }
       }
@@ -12910,6 +13312,12 @@
             "state" : "translated",
             "value" : "Izgara ve liste arasında geçiş yap"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在网格视图和列表视图之间切换"
+          }
         }
       }
     },
@@ -12933,6 +13341,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CaskHub’daki Yenilikler"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CaskHub 新功能"
           }
         }
       }
@@ -13086,6 +13500,12 @@
           }
         },
         "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "列表"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "列表"
@@ -17728,6 +18148,12 @@
             "state" : "translated",
             "value" : "開啟 brew.sh"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 brew.sh"
+          }
         }
       }
     },
@@ -17761,6 +18187,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "開啟 Homebrew 設定"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 Homebrew 设置"
           }
         }
       }
@@ -18513,7 +18945,7 @@
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "刷新更新列表"
           }
         },
@@ -18672,6 +19104,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "回報問題"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "报告问题"
           }
         }
       }
@@ -19051,6 +19489,12 @@
             "state" : "translated",
             "value" : "透過 Sentry 傳送當機報告與技術診斷資料，協助找出並修正問題。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过 Sentry 发送崩溃报告和技术诊断信息，以帮助发现并修复问题。"
+          }
         }
       }
     },
@@ -19092,6 +19536,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "透過 Sentry 傳送匿名使用資料。TelemetryDeck 只會收到匿名工作階段與新安裝訊號。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过 Sentry 发送匿名使用指标。TelemetryDeck 仅接收匿名会话和新安装信号。"
           }
         }
       }
@@ -19327,6 +19777,12 @@
             "state" : "translated",
             "value" : "啟用自動檢查後，CaskHub 會在背景下載更新，並在安裝前一律顯示更新提示。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "启用自动检查后，CaskHub 会在后台下载更新，并始终在安装前显示更新提示。"
+          }
         }
       }
     },
@@ -19362,6 +19818,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "sha256 :no_check（滾動式下載網址）"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sha256 :no_check（滚动下载 URL）"
           }
         }
       }
@@ -21737,6 +22199,12 @@
             "state" : "translated",
             "value" : "顯示可接管的 App"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示可接管的应用"
+          }
         }
       }
     },
@@ -21811,6 +22279,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "顯示可用更新"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示可用更新"
           }
         }
       }
@@ -22114,6 +22588,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "標準"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "标准"
           }
         }
       }
@@ -22443,6 +22923,12 @@
             "state" : "translated",
             "value" : "支援"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支持"
+          }
         }
       }
     },
@@ -22627,6 +23113,12 @@
             "state" : "translated",
             "value" : "文字大小"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文字大小"
+          }
         }
       }
     },
@@ -22651,6 +23143,12 @@
           }
         },
         "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文字大小"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "文字大小"
@@ -22689,6 +23187,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "衝突涉及 %1$@，這可能是必要的 App。請先在 CaskHub 中個別接管或修復該 App，再重試 %2$@。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "冲突应用是 %@，它可能是必需应用。请先在 CaskHub 中单独接管或修复该应用，然后重试 %@。"
           }
         }
       }
@@ -23766,6 +24270,12 @@
             "state" : "translated",
             "value" : "使用情況分析"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用情况分析"
+          }
         }
       }
     },
@@ -24043,6 +24553,12 @@
             "state" : "translated",
             "value" : "檢視"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看"
+          }
         }
       }
     },
@@ -24156,6 +24672,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "檢視權限狀態"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看权限状态"
           }
         }
       }
@@ -24556,6 +25078,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的 Homebrew 設定要求總和檢查碼，但此 Cask 使用不帶總和檢查碼的未版本化下載。請從 `HOMEBREW_CASK_OPTS` 中移除 `--require-sha` 以安裝它。"
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "语言"
+          }
+        }
+      }
+    },
+    "CaskHub follows your Mac's preferred language list and uses the first supported language. If none are supported, it falls back to English. Change the language order in System Settings > General > Language & Region." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CaskHub 会按照 Mac 的首选语言列表，使用首个受支持的语言；如果列表中的语言均不受支持，则回退到英语。请在“系统设置”>“通用”>“语言与地区”中调整语言顺序。"
           }
         }
       }

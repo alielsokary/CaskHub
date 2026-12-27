@@ -190,6 +190,15 @@ struct GeneralSettingsView: View {
                     )
                 )
             }
+            Section("Language") {
+                Text("""
+                CaskHub follows your Mac's preferred language list and uses the first supported language. \
+                If none are supported, it falls back to English. \
+                Change the language order in System Settings > General > Language & Region.
+                """)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+            }
             Section("Sidebar") {
                 Toggle("Show Adopt Apps", isOn: $showAdoptApps)
                 Text("Adopt Apps lists installed apps that Homebrew can start managing for you.")
