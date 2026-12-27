@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "generatedDate": "2026-12-05",
-  "totalCasks": 5058,
+  "generatedDate": "2026-12-26",
+  "totalCasks": 5149,
   "categories": {
     "developerTools": {
       "displayName": "Developer Tools",
@@ -546,7 +546,9 @@
     },
     "airscroll": {
       "primary": "utilities",
-      "secondary": []
+      "secondary": [
+        "menuBar"
+      ]
     },
     "airserver": {
       "primary": "utilities",
@@ -1380,6 +1382,12 @@
         "ai"
       ]
     },
+    "atomic-chat": {
+      "primary": "productivity",
+      "secondary": [
+        "ai"
+      ]
+    },
     "atomic-wallet": {
       "primary": "financeCrypto",
       "secondary": []
@@ -1456,6 +1464,12 @@
         "developerTools"
       ]
     },
+    "auracle-x": {
+      "primary": "audioMusic",
+      "secondary": [
+        "utilities"
+      ]
+    },
     "aural": {
       "primary": "audioMusic",
       "secondary": []
@@ -1484,6 +1498,12 @@
       "primary": "audioMusic",
       "secondary": [
         "utilities"
+      ]
+    },
+    "autoclip": {
+      "primary": "videoMedia",
+      "secondary": [
+        "ai"
       ]
     },
     "autodesk-fusion": {
@@ -1644,6 +1664,12 @@
       "primary": "screensaverWallpaper",
       "secondary": []
     },
+    "backglow": {
+      "primary": "menuBar",
+      "secondary": [
+        "utilities"
+      ]
+    },
     "background-music": {
       "primary": "audioMusic",
       "secondary": []
@@ -1680,10 +1706,6 @@
       "secondary": []
     },
     "balance-lock": {
-      "primary": "utilities",
-      "secondary": []
-    },
-    "balenaetcher": {
       "primary": "utilities",
       "secondary": []
     },
@@ -1921,7 +1943,9 @@
     },
     "betterandbetter": {
       "primary": "utilities",
-      "secondary": []
+      "secondary": [
+        "menuBar"
+      ]
     },
     "betteraudio": {
       "primary": "audioMusic",
@@ -1959,7 +1983,9 @@
     },
     "bettermouse": {
       "primary": "utilities",
-      "secondary": []
+      "secondary": [
+        "menuBar"
+      ]
     },
     "bettershot": {
       "primary": "utilities",
@@ -1968,6 +1994,12 @@
     "bettertouchtool": {
       "primary": "utilities",
       "secondary": []
+    },
+    "betterwispr": {
+      "primary": "productivity",
+      "secondary": [
+        "ai"
+      ]
     },
     "betterzip": {
       "primary": "utilities",
@@ -2910,6 +2942,12 @@
       "primary": "videoMedia",
       "secondary": []
     },
+    "capy": {
+      "primary": "developerTools",
+      "secondary": [
+        "ai"
+      ]
+    },
     "carbide-create": {
       "primary": "designGraphics",
       "secondary": []
@@ -2936,6 +2974,10 @@
     },
     "cardpresso": {
       "primary": "designGraphics",
+      "secondary": []
+    },
+    "casement-home": {
+      "primary": "utilities",
       "secondary": []
     },
     "cashnotify": {
@@ -3087,6 +3129,12 @@
         "ai"
       ]
     },
+    "chatcut": {
+      "primary": "videoMedia",
+      "secondary": [
+        "ai"
+      ]
+    },
     "chatglm": {
       "primary": "productivity",
       "secondary": [
@@ -3115,6 +3163,12 @@
       "primary": "communication",
       "secondary": [
         "utilities"
+      ]
+    },
+    "chatterfly": {
+      "primary": "productivity",
+      "secondary": [
+        "ai"
       ]
     },
     "chatterino": {
@@ -3411,6 +3465,12 @@
         "ai"
       ]
     },
+    "claude-duet": {
+      "primary": "productivity",
+      "secondary": [
+        "ai"
+      ]
+    },
     "claude-status-bar": {
       "primary": "menuBar",
       "secondary": [
@@ -3659,6 +3719,10 @@
       "secondary": [
         "menuBar"
       ]
+    },
+    "cmdr": {
+      "primary": "utilities",
+      "secondary": []
     },
     "cmpxat": {
       "primary": "developerTools",
@@ -4230,6 +4294,12 @@
       "primary": "games",
       "secondary": []
     },
+    "crossdesk": {
+      "primary": "utilities",
+      "secondary": [
+        "ai"
+      ]
+    },
     "crossover": {
       "primary": "utilities",
       "secondary": []
@@ -4247,6 +4317,12 @@
     "crushftp": {
       "primary": "developerTools",
       "secondary": []
+    },
+    "crypt": {
+      "primary": "communication",
+      "secondary": [
+        "securityPrivacy"
+      ]
     },
     "crypto-native-app-ng": {
       "primary": "securityPrivacy",
@@ -4324,7 +4400,9 @@
     },
     "cursr": {
       "primary": "utilities",
-      "secondary": []
+      "secondary": [
+        "menuBar"
+      ]
     },
     "customshortcuts": {
       "primary": "utilities",
@@ -4346,6 +4424,12 @@
       "primary": "audioMusic",
       "secondary": [
         "developerTools"
+      ]
+    },
+    "cycliqplus": {
+      "primary": "videoMedia",
+      "secondary": [
+        "utilities"
       ]
     },
     "cyd": {
@@ -4383,6 +4467,18 @@
     "dante-via": {
       "primary": "audioMusic",
       "secondary": []
+    },
+    "dante-virtual-soundcard": {
+      "primary": "audioMusic",
+      "secondary": [
+        "utilities"
+      ]
+    },
+    "darkline": {
+      "primary": "productivity",
+      "secondary": [
+        "developerTools"
+      ]
     },
     "darkmodebuddy": {
       "primary": "utilities",
@@ -4475,6 +4571,10 @@
         "utilities"
       ]
     },
+    "dawn": {
+      "primary": "games",
+      "secondary": []
+    },
     "dayflow": {
       "primary": "productivity",
       "secondary": []
@@ -4484,6 +4584,12 @@
       "secondary": []
     },
     "db-pro": {
+      "primary": "developerTools",
+      "secondary": [
+        "ai"
+      ]
+    },
+    "dbcode": {
       "primary": "developerTools",
       "secondary": [
         "ai"
@@ -4610,6 +4716,12 @@
     "decentr": {
       "primary": "browsers",
       "secondary": []
+    },
+    "decimator-ucp": {
+      "primary": "videoMedia",
+      "secondary": [
+        "utilities"
+      ]
     },
     "deckcraft": {
       "primary": "officeTools",
@@ -4874,6 +4986,10 @@
     },
     "dictionaries": {
       "primary": "productivity",
+      "secondary": []
+    },
+    "diffcode": {
+      "primary": "developerTools",
       "secondary": []
     },
     "diffmerge": {
@@ -5210,6 +5326,12 @@
       "primary": "productivity",
       "secondary": []
     },
+    "doubao-cli": {
+      "primary": "developerTools",
+      "secondary": [
+        "ai"
+      ]
+    },
     "doubaoime": {
       "primary": "utilities",
       "secondary": [
@@ -5276,6 +5398,12 @@
       "primary": "designGraphics",
       "secondary": []
     },
+    "drivecraft": {
+      "primary": "cloudStorage",
+      "secondary": [
+        "utilities"
+      ]
+    },
     "drivedx": {
       "primary": "utilities",
       "secondary": []
@@ -5338,6 +5466,13 @@
     "drovio": {
       "primary": "developerTools",
       "secondary": []
+    },
+    "druva-insync": {
+      "primary": "utilities",
+      "secondary": [
+        "cloudStorage",
+        "securityPrivacy"
+      ]
     },
     "ds4-control": {
       "primary": "menuBar",
@@ -5510,6 +5645,12 @@
         "developerTools"
       ]
     },
+    "easyeda-pro": {
+      "primary": "designGraphics",
+      "secondary": [
+        "developerTools"
+      ]
+    },
     "easyfind": {
       "primary": "utilities",
       "secondary": []
@@ -5580,6 +5721,12 @@
       "primary": "productivity",
       "secondary": []
     },
+    "editroom": {
+      "primary": "videoMedia",
+      "secondary": [
+        "ai"
+      ]
+    },
     "edrawmind": {
       "primary": "designGraphics",
       "secondary": []
@@ -5606,6 +5753,13 @@
       "primary": "cloudStorage",
       "secondary": []
     },
+    "ego-lite": {
+      "primary": "developerTools",
+      "secondary": [
+        "ai",
+        "browsers"
+      ]
+    },
     "egovframedev": {
       "primary": "developerTools",
       "secondary": []
@@ -5630,7 +5784,9 @@
     },
     "elecom-mouse-util": {
       "primary": "utilities",
-      "secondary": []
+      "secondary": [
+        "menuBar"
+      ]
     },
     "electerm": {
       "primary": "developerTools",
@@ -5752,6 +5908,10 @@
       "primary": "audioMusic",
       "secondary": []
     },
+    "ellipsus": {
+      "primary": "productivity",
+      "secondary": []
+    },
     "elmedia-player": {
       "primary": "videoMedia",
       "secondary": []
@@ -5813,6 +5973,12 @@
     "empoche": {
       "primary": "productivity",
       "secondary": []
+    },
+    "empryo": {
+      "primary": "developerTools",
+      "secondary": [
+        "ai"
+      ]
     },
     "enclave": {
       "primary": "securityPrivacy",
@@ -5877,6 +6043,18 @@
     "entry": {
       "primary": "scienceEducation",
       "secondary": []
+    },
+    "enttec-emu": {
+      "primary": "utilities",
+      "secondary": [
+        "audioMusic"
+      ]
+    },
+    "enviouswispr": {
+      "primary": "productivity",
+      "secondary": [
+        "ai"
+      ]
     },
     "envkey": {
       "primary": "securityPrivacy",
@@ -5946,6 +6124,10 @@
     },
     "espresso": {
       "primary": "developerTools",
+      "secondary": []
+    },
+    "etcher": {
+      "primary": "utilities",
       "secondary": []
     },
     "ethui": {
@@ -6268,6 +6450,12 @@
       "primary": "audioMusic",
       "secondary": []
     },
+    "fenn": {
+      "primary": "utilities",
+      "secondary": [
+        "ai"
+      ]
+    },
     "ferdium": {
       "primary": "communication",
       "secondary": []
@@ -6574,6 +6762,12 @@
       "primary": "communication",
       "secondary": []
     },
+    "floe": {
+      "primary": "productivity",
+      "secondary": [
+        "utilities"
+      ]
+    },
     "floodtide": {
       "primary": "utilities",
       "secondary": []
@@ -6804,6 +6998,12 @@
       "primary": "audioMusic",
       "secondary": []
     },
+    "foqos": {
+      "primary": "productivity",
+      "secondary": [
+        "utilities"
+      ]
+    },
     "fore-studio-vitals": {
       "primary": "utilities",
       "secondary": [
@@ -6918,6 +7118,12 @@
       "primary": "scienceEducation",
       "secondary": []
     },
+    "freebuff": {
+      "primary": "developerTools",
+      "secondary": [
+        "ai"
+      ]
+    },
     "freecad": {
       "primary": "designGraphics",
       "secondary": []
@@ -6996,6 +7202,10 @@
     },
     "frhelper": {
       "primary": "scienceEducation",
+      "secondary": []
+    },
+    "fritax-2025": {
+      "primary": "financeCrypto",
       "secondary": []
     },
     "front": {
@@ -7445,6 +7655,10 @@
       "primary": "developerTools",
       "secondary": []
     },
+    "githalo": {
+      "primary": "developerTools",
+      "secondary": []
+    },
     "github": {
       "primary": "developerTools",
       "secondary": []
@@ -7719,6 +7933,10 @@
         "games"
       ]
     },
+    "gp-connect": {
+      "primary": "securityPrivacy",
+      "secondary": []
+    },
     "gpg-suite": {
       "primary": "securityPrivacy",
       "secondary": []
@@ -7940,6 +8158,12 @@
       "primary": "utilities",
       "secondary": []
     },
+    "gwscli": {
+      "primary": "developerTools",
+      "secondary": [
+        "productivity"
+      ]
+    },
     "gyazmail": {
       "primary": "communication",
       "secondary": []
@@ -8046,6 +8270,12 @@
       "primary": "utilities",
       "secondary": [
         "menuBar"
+      ]
+    },
+    "hark": {
+      "primary": "productivity",
+      "secondary": [
+        "ai"
       ]
     },
     "haroopad": {
@@ -8169,6 +8399,12 @@
     },
     "herdr-app": {
       "primary": "developerTools",
+      "secondary": [
+        "ai"
+      ]
+    },
+    "hermes-conduit": {
+      "primary": "communication",
       "secondary": [
         "ai"
       ]
@@ -8831,6 +9067,12 @@
         "utilities"
       ]
     },
+    "inputconfig": {
+      "primary": "utilities",
+      "secondary": [
+        "games"
+      ]
+    },
     "inso": {
       "primary": "developerTools",
       "secondary": []
@@ -8908,6 +9150,13 @@
     "internxt-drive": {
       "primary": "cloudStorage",
       "secondary": []
+    },
+    "interviewman": {
+      "primary": "productivity",
+      "secondary": [
+        "ai",
+        "communication"
+      ]
     },
     "intiface-central": {
       "primary": "utilities",
@@ -9243,6 +9492,10 @@
       "secondary": [
         "productivity"
       ]
+    },
+    "jayjay": {
+      "primary": "developerTools",
+      "secondary": []
     },
     "jazz2-resurrection": {
       "primary": "games",
@@ -9671,6 +9924,13 @@
         "ai"
       ]
     },
+    "kettu": {
+      "primary": "developerTools",
+      "secondary": [
+        "ai",
+        "productivity"
+      ]
+    },
     "kext-updater": {
       "primary": "utilities",
       "secondary": []
@@ -9784,6 +10044,10 @@
       "secondary": [
         "videoMedia"
       ]
+    },
+    "khua": {
+      "primary": "videoMedia",
+      "secondary": []
     },
     "kicad": {
       "primary": "developerTools",
@@ -10041,6 +10305,12 @@
     "kubernetic": {
       "primary": "developerTools",
       "secondary": []
+    },
+    "kubetail-app": {
+      "primary": "developerTools",
+      "secondary": [
+        "ai"
+      ]
     },
     "kubeterm": {
       "primary": "developerTools",
@@ -10469,7 +10739,9 @@
     },
     "linearmouse": {
       "primary": "utilities",
-      "secondary": []
+      "secondary": [
+        "menuBar"
+      ]
     },
     "lingon-pro": {
       "primary": "utilities",
@@ -10762,6 +11034,13 @@
       "primary": "utilities",
       "secondary": []
     },
+    "loomfy": {
+      "primary": "productivity",
+      "secondary": [
+        "ai",
+        "communication"
+      ]
+    },
     "loop": {
       "primary": "utilities",
       "secondary": []
@@ -10773,6 +11052,12 @@
     "loopback": {
       "primary": "audioMusic",
       "secondary": []
+    },
+    "loopcraft": {
+      "primary": "audioMusic",
+      "secondary": [
+        "developerTools"
+      ]
     },
     "losslesscut": {
       "primary": "videoMedia",
@@ -10895,6 +11180,12 @@
     "luniistore": {
       "primary": "utilities",
       "secondary": []
+    },
+    "lutris": {
+      "primary": "games",
+      "secondary": [
+        "utilities"
+      ]
     },
     "luxury-yacht": {
       "primary": "developerTools",
@@ -11050,7 +11341,9 @@
     },
     "macgesture": {
       "primary": "utilities",
-      "secondary": []
+      "secondary": [
+        "menuBar"
+      ]
     },
     "machoview": {
       "primary": "developerTools",
@@ -11249,6 +11542,12 @@
       "primary": "utilities",
       "secondary": []
     },
+    "magnitude": {
+      "primary": "developerTools",
+      "secondary": [
+        "ai"
+      ]
+    },
     "magpie": {
       "primary": "developerTools",
       "secondary": [
@@ -11292,6 +11591,12 @@
       "primary": "securityPrivacy",
       "secondary": [
         "communication"
+      ]
+    },
+    "mailx": {
+      "primary": "communication",
+      "secondary": [
+        "ai"
       ]
     },
     "maintenance": {
@@ -11542,6 +11847,12 @@
         "ai"
       ]
     },
+    "mcpsafari": {
+      "primary": "developerTools",
+      "secondary": [
+        "ai"
+      ]
+    },
     "mcreator": {
       "primary": "developerTools",
       "secondary": []
@@ -11778,7 +12089,7 @@
       "primary": "audioMusic",
       "secondary": []
     },
-    "meta-quest-remote-desktop": {
+    "meta-quest-virtual-display": {
       "primary": "utilities",
       "secondary": []
     },
@@ -11932,15 +12243,21 @@
     },
     "middle": {
       "primary": "utilities",
-      "secondary": []
+      "secondary": [
+        "menuBar"
+      ]
     },
     "middleclick": {
       "primary": "utilities",
-      "secondary": []
+      "secondary": [
+        "menuBar"
+      ]
     },
     "middledrag": {
       "primary": "utilities",
-      "secondary": []
+      "secondary": [
+        "menuBar"
+      ]
     },
     "midi-monitor": {
       "primary": "audioMusic",
@@ -12534,6 +12851,13 @@
       "primary": "developerTools",
       "secondary": []
     },
+    "mrbizarro-phosphene": {
+      "primary": "videoMedia",
+      "secondary": [
+        "ai",
+        "audioMusic"
+      ]
+    },
     "msgfiler": {
       "primary": "communication",
       "secondary": []
@@ -12542,6 +12866,12 @@
       "primary": "productivity",
       "secondary": [
         "ai"
+      ]
+    },
+    "msty-handy": {
+      "primary": "utilities",
+      "secondary": [
+        "productivity"
       ]
     },
     "mstystudio": {
@@ -12619,7 +12949,9 @@
     },
     "multitouch": {
       "primary": "utilities",
-      "secondary": []
+      "secondary": [
+        "menuBar"
+      ]
     },
     "multiviewer": {
       "primary": "videoMedia",
@@ -12740,6 +13072,13 @@
     "my-image-garden": {
       "primary": "designGraphics",
       "secondary": []
+    },
+    "myagents": {
+      "primary": "productivity",
+      "secondary": [
+        "ai",
+        "developerTools"
+      ]
     },
     "mycard": {
       "primary": "games",
@@ -13187,7 +13526,7 @@
       "primary": "utilities",
       "secondary": []
     },
-    "nomachine-enterprise-client": {
+    "nomachine-player": {
       "primary": "utilities",
       "secondary": []
     },
@@ -13377,7 +13716,7 @@
         "scienceEducation"
       ]
     },
-    "ntfstool": {
+    "ntfstool-pro": {
       "primary": "utilities",
       "secondary": []
     },
@@ -13563,6 +13902,13 @@
         "productivity"
       ]
     },
+    "ohmyshot": {
+      "primary": "utilities",
+      "secondary": [
+        "videoMedia",
+        "menuBar"
+      ]
+    },
     "ok-json": {
       "primary": "developerTools",
       "secondary": []
@@ -13623,6 +13969,18 @@
         "scienceEducation"
       ]
     },
+    "omlx": {
+      "primary": "developerTools",
+      "secondary": [
+        "ai"
+      ]
+    },
+    "omni": {
+      "primary": "utilities",
+      "secondary": [
+        "ai"
+      ]
+    },
     "omnidisksweeper": {
       "primary": "utilities",
       "secondary": []
@@ -13630,6 +13988,12 @@
     "omnifocus": {
       "primary": "productivity",
       "secondary": []
+    },
+    "omnigent": {
+      "primary": "developerTools",
+      "secondary": [
+        "ai"
+      ]
     },
     "omnigraffle": {
       "primary": "productivity",
@@ -13712,6 +14076,12 @@
     "onyx": {
       "primary": "utilities",
       "secondary": []
+    },
+    "op-studio": {
+      "primary": "designGraphics",
+      "secondary": [
+        "ai"
+      ]
     },
     "opal-app": {
       "primary": "utilities",
@@ -14105,6 +14475,13 @@
         "ai"
       ]
     },
+    "openworker": {
+      "primary": "productivity",
+      "secondary": [
+        "ai",
+        "developerTools"
+      ]
+    },
     "openzfs": {
       "primary": "utilities",
       "secondary": []
@@ -14233,6 +14610,13 @@
     "osirix-quicklook": {
       "primary": "scienceEducation",
       "secondary": [
+        "utilities"
+      ]
+    },
+    "osmates": {
+      "primary": "developerTools",
+      "secondary": [
+        "ai",
         "utilities"
       ]
     },
@@ -14506,6 +14890,12 @@
       "primary": "designGraphics",
       "secondary": []
     },
+    "paperback": {
+      "primary": "productivity",
+      "secondary": [
+        "scienceEducation"
+      ]
+    },
     "papercut-mobility-print-client": {
       "primary": "utilities",
       "secondary": []
@@ -14521,6 +14911,12 @@
     "paperspace": {
       "primary": "utilities",
       "secondary": []
+    },
+    "paperweight": {
+      "primary": "securityPrivacy",
+      "secondary": [
+        "productivity"
+      ]
     },
     "papyrus": {
       "primary": "developerTools",
@@ -14543,6 +14939,12 @@
     "paragon-ntfs": {
       "primary": "utilities",
       "secondary": []
+    },
+    "parallel-code": {
+      "primary": "developerTools",
+      "secondary": [
+        "ai"
+      ]
     },
     "parallels": {
       "primary": "developerTools",
@@ -14620,6 +15022,10 @@
     },
     "pastenow": {
       "primary": "productivity",
+      "secondary": []
+    },
+    "patchy": {
+      "primary": "designGraphics",
       "secondary": []
     },
     "path-finder": {
@@ -14882,6 +15288,13 @@
       "primary": "scienceEducation",
       "secondary": []
     },
+    "pi-roam": {
+      "primary": "productivity",
+      "secondary": [
+        "ai",
+        "developerTools"
+      ]
+    },
     "pia": {
       "primary": "securityPrivacy",
       "secondary": []
@@ -14903,6 +15316,12 @@
     "pichon": {
       "primary": "designGraphics",
       "secondary": []
+    },
+    "pickle-app": {
+      "primary": "productivity",
+      "secondary": [
+        "ai"
+      ]
     },
     "piclist": {
       "primary": "cloudStorage",
@@ -15599,6 +16018,12 @@
       "primary": "financeCrypto",
       "secondary": []
     },
+    "programmabletooltip": {
+      "primary": "utilities",
+      "secondary": [
+        "developerTools"
+      ]
+    },
     "programmer-dvorak": {
       "primary": "utilities",
       "secondary": []
@@ -15672,6 +16097,12 @@
     "proton-pass": {
       "primary": "utilities",
       "secondary": []
+    },
+    "protonplus": {
+      "primary": "games",
+      "secondary": [
+        "utilities"
+      ]
     },
     "protonvpn": {
       "primary": "securityPrivacy",
@@ -15790,6 +16221,12 @@
     "pulse-sms": {
       "primary": "communication",
       "secondary": []
+    },
+    "punkto": {
+      "primary": "menuBar",
+      "secondary": [
+        "utilities"
+      ]
     },
     "puppetry": {
       "primary": "developerTools",
@@ -16038,6 +16475,12 @@
       "secondary": []
     },
     "qoder": {
+      "primary": "developerTools",
+      "secondary": [
+        "ai"
+      ]
+    },
+    "qoder-cn": {
       "primary": "developerTools",
       "secondary": [
         "ai"
@@ -16386,6 +16829,13 @@
         "ai"
       ]
     },
+    "raycast-agents": {
+      "primary": "developerTools",
+      "secondary": [
+        "ai",
+        "productivity"
+      ]
+    },
     "raycast-glaze": {
       "primary": "developerTools",
       "secondary": [
@@ -16651,6 +17101,12 @@
     "removebg": {
       "primary": "designGraphics",
       "secondary": []
+    },
+    "removemacai": {
+      "primary": "utilities",
+      "secondary": [
+        "securityPrivacy"
+      ]
     },
     "renameclick": {
       "primary": "utilities",
@@ -17035,6 +17491,12 @@
         "communication"
       ]
     },
+    "rooftop": {
+      "primary": "communication",
+      "secondary": [
+        "videoMedia"
+      ]
+    },
     "roon": {
       "primary": "audioMusic",
       "secondary": []
@@ -17093,6 +17555,10 @@
         "utilities"
       ]
     },
+    "rscode": {
+      "primary": "developerTools",
+      "secondary": []
+    },
     "rstudio": {
       "primary": "scienceEducation",
       "secondary": []
@@ -17107,6 +17573,12 @@
     },
     "ruffle": {
       "primary": "videoMedia",
+      "secondary": [
+        "utilities"
+      ]
+    },
+    "runcat-neo": {
+      "primary": "menuBar",
       "secondary": [
         "utilities"
       ]
@@ -17255,8 +17727,10 @@
       ]
     },
     "sanesidebuttons": {
-      "primary": "menuBar",
-      "secondary": []
+      "primary": "utilities",
+      "secondary": [
+        "menuBar"
+      ]
     },
     "santa": {
       "primary": "developerTools",
@@ -17456,7 +17930,9 @@
     },
     "scroll-reverser": {
       "primary": "utilities",
-      "secondary": []
+      "secondary": [
+        "menuBar"
+      ]
     },
     "scrolla": {
       "primary": "utilities",
@@ -17606,7 +18082,9 @@
     },
     "sensiblesidebuttons": {
       "primary": "utilities",
-      "secondary": []
+      "secondary": [
+        "menuBar"
+      ]
     },
     "sentinel": {
       "primary": "developerTools",
@@ -18092,6 +18570,13 @@
       "primary": "scienceEducation",
       "secondary": []
     },
+    "skyfall": {
+      "primary": "productivity",
+      "secondary": [
+        "ai",
+        "utilities"
+      ]
+    },
     "skyfonts": {
       "primary": "utilities",
       "secondary": [
@@ -18220,7 +18705,9 @@
     },
     "smoothscroll": {
       "primary": "utilities",
-      "secondary": []
+      "secondary": [
+        "menuBar"
+      ]
     },
     "smooze-pro": {
       "primary": "utilities",
@@ -18293,6 +18780,18 @@
     "snowflake-snowsql": {
       "primary": "developerTools",
       "secondary": []
+    },
+    "snowhush": {
+      "primary": "screensaverWallpaper",
+      "secondary": [
+        "utilities"
+      ]
+    },
+    "snug": {
+      "primary": "utilities",
+      "secondary": [
+        "productivity"
+      ]
     },
     "soapui": {
       "primary": "developerTools",
@@ -18966,6 +19465,12 @@
       "primary": "scienceEducation",
       "secondary": []
     },
+    "stencil-tern": {
+      "primary": "developerTools",
+      "secondary": [
+        "utilities"
+      ]
+    },
     "stillcolor": {
       "primary": "designGraphics",
       "secondary": []
@@ -18991,6 +19496,10 @@
       "secondary": [
         "designGraphics"
       ]
+    },
+    "strata-files": {
+      "primary": "utilities",
+      "secondary": []
     },
     "stratoshark": {
       "primary": "developerTools",
@@ -19058,7 +19567,7 @@
       "primary": "developerTools",
       "secondary": []
     },
-    "studiolinkstandalone": {
+    "studiolink": {
       "primary": "audioMusic",
       "secondary": []
     },
@@ -19248,6 +19757,13 @@
     "suuntodm5": {
       "primary": "utilities",
       "secondary": []
+    },
+    "suzuri": {
+      "primary": "developerTools",
+      "secondary": [
+        "productivity",
+        "ai"
+      ]
     },
     "svp": {
       "primary": "videoMedia",
@@ -19611,6 +20127,12 @@
       "primary": "games",
       "secondary": []
     },
+    "tally-arbiter": {
+      "primary": "videoMedia",
+      "secondary": [
+        "utilities"
+      ]
+    },
     "talon": {
       "primary": "utilities",
       "secondary": []
@@ -19706,10 +20228,20 @@
         "scienceEducation"
       ]
     },
+    "tauon": {
+      "primary": "audioMusic",
+      "secondary": []
+    },
     "tauritavern": {
       "primary": "productivity",
       "secondary": [
         "ai"
+      ]
+    },
+    "tavotto": {
+      "primary": "scienceEducation",
+      "secondary": [
+        "designGraphics"
       ]
     },
     "tcp-viewer": {
@@ -20379,12 +20911,6 @@
       "primary": "designGraphics",
       "secondary": [
         "utilities"
-      ]
-    },
-    "tip": {
-      "primary": "utilities",
-      "secondary": [
-        "developerTools"
       ]
     },
     "tiptoi-manager": {
@@ -21232,7 +21758,9 @@
     },
     "unnaturalscrollwheels": {
       "primary": "utilities",
-      "secondary": []
+      "secondary": [
+        "menuBar"
+      ]
     },
     "unpkg": {
       "primary": "utilities",
@@ -21780,6 +22308,12 @@
         "developerTools"
       ]
     },
+    "vmpal": {
+      "primary": "developerTools",
+      "secondary": [
+        "utilities"
+      ]
+    },
     "vmpk": {
       "primary": "audioMusic",
       "secondary": [
@@ -22161,6 +22695,12 @@
     "website-watchman": {
       "primary": "utilities",
       "secondary": []
+    },
+    "webspace": {
+      "primary": "browsers",
+      "secondary": [
+        "utilities"
+      ]
     },
     "webstorm": {
       "primary": "developerTools",
@@ -22860,6 +23400,12 @@
       "primary": "developerTools",
       "secondary": []
     },
+    "yab": {
+      "primary": "browsers",
+      "secondary": [
+        "ai"
+      ]
+    },
     "yacreader": {
       "primary": "productivity",
       "secondary": []
@@ -22962,6 +23508,13 @@
         "utilities"
       ]
     },
+    "yogurt": {
+      "primary": "productivity",
+      "secondary": [
+        "ai",
+        "videoMedia"
+      ]
+    },
     "yoink": {
       "primary": "utilities",
       "secondary": []
@@ -22976,6 +23529,12 @@
     "yojimbo": {
       "primary": "productivity",
       "secondary": []
+    },
+    "yosei": {
+      "primary": "utilities",
+      "secondary": [
+        "videoMedia"
+      ]
     },
     "youdaodict": {
       "primary": "productivity",
@@ -23040,6 +23599,12 @@
     "yuque": {
       "primary": "productivity",
       "secondary": []
+    },
+    "yuzeguitarist-deck": {
+      "primary": "productivity",
+      "secondary": [
+        "utilities"
+      ]
     },
     "zalo": {
       "primary": "communication",
@@ -24629,6 +25194,12 @@
         "bundleIdentifier": "com.Ebullioscopic.Atoll"
       }
     ],
+    "atomic-chat": [
+      {
+        "bundleName": "Atomic Chat.app",
+        "bundleIdentifier": "chat.atomic.app"
+      }
+    ],
     "atomic-wallet": [
       {
         "bundleName": "Atomic Wallet.app",
@@ -24755,6 +25326,12 @@
         "bundleIdentifier": "com.Antares.AutoTuneCentral"
       }
     ],
+    "autoclip": [
+      {
+        "bundleName": "AutoClip Desktop.app",
+        "bundleIdentifier": "com.autoclip.desktop"
+      }
+    ],
     "autodmg": [
       {
         "bundleName": "AutoDMG.app",
@@ -24777,6 +25354,12 @@
       {
         "bundleName": "Autumn.app",
         "bundleIdentifier": "com.sephware.autumn"
+      }
+    ],
+    "avbeam": [
+      {
+        "bundleName": "avbeam.app",
+        "bundleIdentifier": "avbeam"
       }
     ],
     "avec": [
@@ -24873,6 +25456,12 @@
       {
         "bundleName": "Backdrop.app",
         "bundleIdentifier": "com.cindori.Backdrop"
+      }
+    ],
+    "backglow": [
+      {
+        "bundleName": "Backglow.app",
+        "bundleIdentifier": "co.supershort.backglow"
       }
     ],
     "background-music": [
@@ -25119,7 +25708,7 @@
     ],
     "beatunes": [
       {
-        "bundleName": "beaTunes5.app",
+        "bundleName": "beaTunes.app",
         "bundleIdentifier": "com.tagtraum.beatunes"
       }
     ],
@@ -25243,6 +25832,12 @@
         "bundleIdentifier": "com.hegenberg.BetterTouchTool"
       }
     ],
+    "betterwispr": [
+      {
+        "bundleName": "BetterWispr.app",
+        "bundleIdentifier": "org.betterwispr.app"
+      }
+    ],
     "betterzip": [
       {
         "bundleName": "BetterZip.app",
@@ -25279,6 +25874,12 @@
         "bundleIdentifier": "edu.ucsd.cs.mmccrack.bibdesk"
       }
     ],
+    "bibigpt": [
+      {
+        "bundleName": "BibiGPT.app",
+        "bundleIdentifier": "co.bibigpt.desktop"
+      }
+    ],
     "bifrost": [
       {
         "bundleName": "Bifrost.app",
@@ -25295,6 +25896,12 @@
       {
         "bundleName": "Bike.app",
         "bundleIdentifier": "com.hogbaysoftware.Bike"
+      }
+    ],
+    "bili-downloader": [
+      {
+        "bundleName": "biliDownloader_GUI.app",
+        "bundleIdentifier": "biliDownloader_GUI"
       }
     ],
     "bilibili": [
@@ -25831,6 +26438,12 @@
         "bundleIdentifier": "io.linnane.brewy"
       }
     ],
+    "bria": [
+      {
+        "bundleName": "Bria.app",
+        "bundleIdentifier": "com.CounterPath_Corporation.Bria"
+      }
+    ],
     "bricksmith": [
       {
         "bundleName": "Bricksmith.app",
@@ -26137,6 +26750,12 @@
         "bundleIdentifier": "com.calibrite.profiler"
       }
     ],
+    "calmly-writer": [
+      {
+        "bundleName": "Calmly Writer.app",
+        "bundleIdentifier": "calmlywriter"
+      }
+    ],
     "calyx": [
       {
         "bundleName": "Calyx.app",
@@ -26263,6 +26882,18 @@
         "bundleIdentifier": "com.globaldelight.Capto"
       }
     ],
+    "capy": [
+      {
+        "bundleName": "Capy.app",
+        "bundleIdentifier": "ai.capy.desktop"
+      }
+    ],
+    "carbide-create": [
+      {
+        "bundleName": "Carbide Create.app",
+        "bundleIdentifier": "com.carbide3d.Carbide Create"
+      }
+    ],
     "carbon-copy-cloner": [
       {
         "bundleName": "Carbon Copy Cloner.app",
@@ -26285,6 +26916,12 @@
       {
         "bundleName": "Cardo Update.app",
         "bundleIdentifier": "com.cardo.fwupdater"
+      }
+    ],
+    "casement-home": [
+      {
+        "bundleName": "Casement Home.app",
+        "bundleIdentifier": "win.casement.home"
       }
     ],
     "cashnotify": [
@@ -26315,6 +26952,12 @@
       {
         "bundleName": "Cate.app",
         "bundleIdentifier": "com.cate.app"
+      }
+    ],
+    "catlight": [
+      {
+        "bundleName": "Catlight.app",
+        "bundleIdentifier": "Catlight"
       }
     ],
     "cavalry": [
@@ -26449,6 +27092,12 @@
         "bundleIdentifier": "xyz.chatboxapp.app"
       }
     ],
+    "chatcut": [
+      {
+        "bundleName": "ChatCut.app",
+        "bundleIdentifier": "io.chatcut.desktop"
+      }
+    ],
     "chatglm": [
       {
         "bundleName": "智谱清言.app",
@@ -26459,6 +27108,12 @@
       {
         "bundleName": "ChatGPT.app",
         "bundleIdentifier": "com.openai.codex"
+      }
+    ],
+    "chatgpt-atlas": [
+      {
+        "bundleName": "ChatGPT Atlas.app",
+        "bundleIdentifier": "com.openai.atlas"
       }
     ],
     "chatgpt-classic": [
@@ -26731,6 +27386,12 @@
       {
         "bundleName": "claude-devtools.app",
         "bundleIdentifier": "com.claudecode.context"
+      }
+    ],
+    "claude-duet": [
+      {
+        "bundleName": "Claude Duet.app",
+        "bundleIdentifier": "com.anthropic.aibo.macOS"
       }
     ],
     "claude-status-bar": [
@@ -27021,6 +27682,12 @@
       {
         "bundleName": "⌘英かな.app",
         "bundleIdentifier": "io.github.imasanari.cmd-eikana"
+      }
+    ],
+    "cmdr": [
+      {
+        "bundleName": "Cmdr.app",
+        "bundleIdentifier": "com.veszelovszki.cmdr"
       }
     ],
     "cmtrace-open": [
@@ -27623,6 +28290,14 @@
         "bundleIdentifier": "io.jor.cromagrally"
       }
     ],
+    "crossdesk": [
+      {
+        "bundleName": "CrossDesk.app",
+        "bundleIdentifier": "cn.crossdesk.app",
+        "packageIdentifier": "cn.crossdesk.app",
+        "installedPath": "/Applications/CrossDesk.app"
+      }
+    ],
     "crossover": [
       {
         "bundleName": "CrossOver.app",
@@ -27639,6 +28314,12 @@
       {
         "bundleName": "Crunch.app",
         "bundleIdentifier": "com.csimpkins.Crunch"
+      }
+    ],
+    "crypt": [
+      {
+        "bundleName": "Crypt.app",
+        "bundleIdentifier": "ly.anoma.inbox"
       }
     ],
     "cryptomator": [
@@ -27767,6 +28448,12 @@
         "bundleIdentifier": "com.cycling74.Max"
       }
     ],
+    "cycliqplus": [
+      {
+        "bundleName": "CycliqPlus.app",
+        "bundleIdentifier": "com.cycliq.CycliqPlus-macos"
+      }
+    ],
     "cyd": [
       {
         "bundleName": "Cyd.app",
@@ -27795,6 +28482,12 @@
       {
         "bundleName": "Dangerzone.app",
         "bundleIdentifier": "press.freedom.dangerzone"
+      }
+    ],
+    "darkline": [
+      {
+        "bundleName": "Darkline.app",
+        "bundleIdentifier": "anomaly.darkline"
       }
     ],
     "darkmodebuddy": [
@@ -27899,6 +28592,12 @@
         "bundleIdentifier": "dev.wouter.davit"
       }
     ],
+    "dawn": [
+      {
+        "bundleName": "Dawn (Feather).app",
+        "bundleIdentifier": "gg.dawn.launcher"
+      }
+    ],
     "dayflow": [
       {
         "bundleName": "Dayflow.app",
@@ -27915,6 +28614,12 @@
       {
         "bundleName": "DB Pro.app",
         "bundleIdentifier": "com.dbpro.app"
+      }
+    ],
+    "dbcode": [
+      {
+        "bundleName": "DBCode.app",
+        "bundleIdentifier": "io.dbcode.desktop"
       }
     ],
     "dbeaver-community": [
@@ -28065,6 +28770,12 @@
       {
         "bundleName": "Decentr.app",
         "bundleIdentifier": "com.Decentr.Decentr"
+      }
+    ],
+    "decimator-ucp": [
+      {
+        "bundleName": "UCP 3.0.6 ARM.app",
+        "bundleIdentifier": "ucp"
       }
     ],
     "deckcraft": [
@@ -28345,6 +29056,12 @@
         "bundleIdentifier": "io.dictionaries.Dictionaries"
       }
     ],
+    "diffcode": [
+      {
+        "bundleName": "DiffCode.app",
+        "bundleIdentifier": "com.nanshanbei.DiffCode"
+      }
+    ],
     "diffmerge": [
       {
         "bundleName": "DiffMerge.app",
@@ -28475,6 +29192,12 @@
       {
         "bundleName": "Divvy.app",
         "bundleIdentifier": "com.mizage.direct.Divvy"
+      }
+    ],
+    "dixa": [
+      {
+        "bundleName": "Dixa.app",
+        "bundleIdentifier": "dixa"
       }
     ],
     "djstudio": [
@@ -28751,6 +29474,12 @@
         "bundleIdentifier": "com.eht3.slicer"
       }
     ],
+    "drivecraft": [
+      {
+        "bundleName": "DriveCraft.app",
+        "bundleIdentifier": "io.github.fballiano.drivecraft"
+      }
+    ],
     "drivedx": [
       {
         "bundleName": "DriveDx.app",
@@ -28985,6 +29714,12 @@
         "bundleIdentifier": "com.easyeda"
       }
     ],
+    "easyeda-pro": [
+      {
+        "bundleName": "EasyEDA-Pro.app",
+        "bundleIdentifier": "com.easyeda.pro"
+      }
+    ],
     "easyfind": [
       {
         "bundleName": "EasyFind.app",
@@ -29075,6 +29810,12 @@
         "bundleIdentifier": "com.electron.editaro"
       }
     ],
+    "editroom": [
+      {
+        "bundleName": "Editroom.app",
+        "bundleIdentifier": "com.wonderassembly.Editroom"
+      }
+    ],
     "edrawmind": [
       {
         "bundleName": "EdrawMind.app",
@@ -29103,6 +29844,12 @@
       {
         "bundleName": "Egnyte.app",
         "bundleIdentifier": "com.egnyte.DesktopApp"
+      }
+    ],
+    "ego-lite": [
+      {
+        "bundleName": "ego lite.app",
+        "bundleIdentifier": "com.citrolabs.ego.lite"
       }
     ],
     "egovframedev": [
@@ -29191,6 +29938,12 @@
         "bundleIdentifier": "Electrum"
       }
     ],
+    "electrum-grs": [
+      {
+        "bundleName": "Electrum-GRS.app",
+        "bundleIdentifier": "Electrum-GRS"
+      }
+    ],
     "electrumsv": [
       {
         "bundleName": "ElectrumSV.app",
@@ -29267,6 +30020,12 @@
       {
         "bundleName": "Elgato Wave Link.app",
         "bundleIdentifier": "com.elgato.WaveLink3"
+      }
+    ],
+    "ellipsus": [
+      {
+        "bundleName": "Ellipsus.app",
+        "bundleIdentifier": "com.ellipsus.app"
       }
     ],
     "elmedia-player": [
@@ -29381,6 +30140,12 @@
         "bundleIdentifier": "io.ente.auth.mac"
       }
     ],
+    "enviouswispr": [
+      {
+        "bundleName": "EnviousWispr.app",
+        "bundleIdentifier": "com.enviouswispr.app"
+      }
+    ],
     "envkey": [
       {
         "bundleName": "EnvKey.app",
@@ -29451,6 +30216,12 @@
       {
         "bundleName": "Espresso.app",
         "bundleIdentifier": "au.ixian.espresso"
+      }
+    ],
+    "etcher": [
+      {
+        "bundleName": "Etcher.app",
+        "bundleIdentifier": "io.balena.etcher"
       }
     ],
     "ethui": [
@@ -29729,6 +30500,12 @@
         "bundleIdentifier": "com.electron.fellow"
       }
     ],
+    "fenn": [
+      {
+        "bundleName": "Fenn.app",
+        "bundleIdentifier": "com.fenn.app"
+      }
+    ],
     "ferdium": [
       {
         "bundleName": "Ferdium.app",
@@ -29983,6 +30760,12 @@
         "bundleIdentifier": "com.fitbit.os.simulator"
       }
     ],
+    "fixkey": [
+      {
+        "bundleName": "fixkey.app",
+        "bundleIdentifier": "fixkey"
+      }
+    ],
     "flacon": [
       {
         "bundleName": "Flacon.app",
@@ -30085,6 +30868,12 @@
       {
         "bundleName": "Flock.app",
         "bundleIdentifier": "to.go.osx"
+      }
+    ],
+    "floe": [
+      {
+        "bundleName": "Floe.app",
+        "bundleIdentifier": "org.thaw.floe"
       }
     ],
     "floodtide": [
@@ -30291,6 +31080,12 @@
         "bundleIdentifier": "com.dominiklevitsky.fontbase"
       }
     ],
+    "fontcreator": [
+      {
+        "bundleName": "FontCreator.app",
+        "bundleIdentifier": "FontCreator"
+      }
+    ],
     "fontfinagler": [
       {
         "bundleName": "Font Finagler.app",
@@ -30469,6 +31264,12 @@
       {
         "bundleName": "Free42 Decimal.app",
         "bundleIdentifier": "com.thomasokken.Free42"
+      }
+    ],
+    "freebuff": [
+      {
+        "bundleName": "Freebuff.app",
+        "bundleIdentifier": "com.freebuff.desktop"
       }
     ],
     "freecad": [
@@ -30661,6 +31462,18 @@
       {
         "bundleName": "Gallery Remote.app",
         "bundleIdentifier": "com.ntwind.remote.gallery"
+      }
+    ],
+    "gama-jdk": [
+      {
+        "bundleName": "Gama.app",
+        "bundleIdentifier": "Gama"
+      }
+    ],
+    "gama-platform": [
+      {
+        "bundleName": "Gama.app",
+        "bundleIdentifier": "Gama"
       }
     ],
     "gamehub": [
@@ -31333,6 +32146,12 @@
         "bundleIdentifier": "com.noctuasoftware.goxel"
       }
     ],
+    "gp-connect": [
+      {
+        "bundleName": "GP Connect.app",
+        "bundleIdentifier": "com.yuezk.gpgui"
+      }
+    ],
     "gpgfrontend": [
       {
         "bundleName": "GpgFrontend.app",
@@ -31609,6 +32428,12 @@
         "bundleIdentifier": "at.niw.HapticKey"
       }
     ],
+    "hark": [
+      {
+        "bundleName": "Hark.app",
+        "bundleIdentifier": "com.harklabs.hark.mac"
+      }
+    ],
     "haroopad": [
       {
         "bundleName": "Haroopad.app",
@@ -31741,6 +32566,12 @@
       {
         "bundleName": "Herdr.app",
         "bundleIdentifier": "dev.herdr.app"
+      }
+    ],
+    "hermes-conduit": [
+      {
+        "bundleName": "Conduit.app",
+        "bundleIdentifier": "dev.conduit.desktop"
       }
     ],
     "hermes-desktop": [
@@ -31975,6 +32806,12 @@
       {
         "bundleName": "HSTracker.app",
         "bundleIdentifier": "net.hearthsim.hstracker"
+      }
+    ],
+    "html-mangareader": [
+      {
+        "bundleName": "HTML Mangareader.app",
+        "bundleIdentifier": "HTML Mangareader"
       }
     ],
     "http-toolkit": [
@@ -32427,6 +33264,12 @@
         "bundleIdentifier": "com.input0"
       }
     ],
+    "inputconfig": [
+      {
+        "bundleName": "InputConfig.app",
+        "bundleIdentifier": "com.inputconfig.app"
+      }
+    ],
     "insomnia": [
       {
         "bundleName": "Insomnia.app",
@@ -32503,6 +33346,12 @@
       {
         "bundleName": "Internxt Drive.app",
         "bundleIdentifier": "internxt.InternxtDesktop"
+      }
+    ],
+    "interviewman": [
+      {
+        "bundleName": "InterviewMan Launcher.app",
+        "bundleIdentifier": "com.interviewman.launcher"
       }
     ],
     "intiface-central": [
@@ -32843,6 +33692,12 @@
       {
         "bundleName": "Jasper.app",
         "bundleIdentifier": "io.jasperapp"
+      }
+    ],
+    "jayjay": [
+      {
+        "bundleName": "JayJay.app",
+        "bundleIdentifier": "dev.hewig.jayjay"
       }
     ],
     "jazz2-resurrection": [
@@ -33395,6 +34250,12 @@
         "bundleIdentifier": "sh.kero"
       }
     ],
+    "kettu": [
+      {
+        "bundleName": "Kettu.app",
+        "bundleIdentifier": "sh.kettu.app"
+      }
+    ],
     "kext-updater": [
       {
         "bundleName": "Kext Updater.app",
@@ -33497,6 +34358,12 @@
         "bundleIdentifier": "com.artemchep.keyguard"
       }
     ],
+    "keymanager": [
+      {
+        "bundleName": "KeyManager.app",
+        "bundleIdentifier": "keymanager"
+      }
+    ],
     "keymapp": [
       {
         "bundleName": "Keymapp.app",
@@ -33531,6 +34398,12 @@
       {
         "bundleName": "Keyty.app",
         "bundleIdentifier": "app.keyty.Keyty"
+      }
+    ],
+    "khua": [
+      {
+        "bundleName": "Khua.app",
+        "bundleIdentifier": "app.khuaplayer.KhuaPlayer"
       }
     ],
     "kicad": [
@@ -33795,6 +34668,12 @@
       {
         "bundleName": "Kubernetic.app",
         "bundleIdentifier": "com.kubernetic.desktop"
+      }
+    ],
+    "kubetail-app": [
+      {
+        "bundleName": "Kubetail.app",
+        "bundleIdentifier": "com.kubetail.desktop"
       }
     ],
     "kubeterm": [
@@ -34257,6 +35136,12 @@
         "bundleIdentifier": "com.deepzz.LinguaX"
       }
     ],
+    "linkandroid": [
+      {
+        "bundleName": "LinkAndroid.app",
+        "bundleIdentifier": "LinkAndroid"
+      }
+    ],
     "linkliar": [
       {
         "bundleName": "LinkLiar.app",
@@ -34531,6 +35416,12 @@
         "bundleIdentifier": "com.loom.desktop"
       }
     ],
+    "loomfy": [
+      {
+        "bundleName": "Loomfy.app",
+        "bundleIdentifier": "ai.loomfy.app"
+      }
+    ],
     "loop": [
       {
         "bundleName": "Loop.app",
@@ -34547,6 +35438,12 @@
       {
         "bundleName": "Loopback.app",
         "bundleIdentifier": "com.rogueamoeba.Loopback"
+      }
+    ],
+    "loopcraft": [
+      {
+        "bundleName": "LoopCraft Nightly.app",
+        "bundleIdentifier": "ai.storyteller.loopcraft.nightly"
       }
     ],
     "losslesscut": [
@@ -34897,6 +35794,12 @@
         "bundleIdentifier": "com.jupe.MacPulse"
       }
     ],
+    "macrorecorder": [
+      {
+        "bundleName": "MacroRecorder.app",
+        "bundleIdentifier": "MacroRecorder"
+      }
+    ],
     "macs-fan-control": [
       {
         "bundleName": "Macs Fan Control.app",
@@ -35041,6 +35944,12 @@
         "bundleIdentifier": "com.MagicQuit"
       }
     ],
+    "magnitude": [
+      {
+        "bundleName": "Magnitude.app",
+        "bundleIdentifier": "dev.magnitude.desktop"
+      }
+    ],
     "magpie": [
       {
         "bundleName": "magpie.app",
@@ -35087,6 +35996,12 @@
       {
         "bundleName": "MailSteward.app",
         "bundleIdentifier": "com.pubblog.MailSteward"
+      }
+    ],
+    "mailx": [
+      {
+        "bundleName": "MailX.app",
+        "bundleIdentifier": "com.mailxapp.desktop"
       }
     ],
     "maintenance": [
@@ -35335,6 +36250,12 @@
         "bundleIdentifier": "dev.milisp.mcplinker"
       }
     ],
+    "mcpsafari": [
+      {
+        "bundleName": "MCPSafari.app",
+        "bundleIdentifier": "com.epistates.MCPSafari"
+      }
+    ],
     "mcreator": [
       {
         "bundleName": "MCreator.app",
@@ -35381,6 +36302,12 @@
       {
         "bundleName": "MediaHuman Audio Converter.app",
         "bundleIdentifier": "com.mediahuman.AudioConverter"
+      }
+    ],
+    "mediahuman-youtube-downloader": [
+      {
+        "bundleName": "MediaHuman YouTube Downloader.app",
+        "bundleIdentifier": "com.mediahuman.YouTube Downloader"
       }
     ],
     "mediainfo": [
@@ -35603,6 +36530,12 @@
       {
         "bundleName": "Meta Quest Developer Hub.app",
         "bundleIdentifier": "com.oculus.odh"
+      }
+    ],
+    "meta-quest-virtual-display": [
+      {
+        "bundleName": "Meta Quest Virtual Display.app",
+        "bundleIdentifier": "com.meta.virtualdesktop"
       }
     ],
     "meta-vr-developer-hub": [
@@ -36303,6 +37236,12 @@
         "bundleIdentifier": "app.motrix.native"
       }
     ],
+    "motty": [
+      {
+        "bundleName": "Motty.app",
+        "bundleIdentifier": "dev.motty.app"
+      }
+    ],
     "mountain": [
       {
         "bundleName": "Mountain.app",
@@ -36351,6 +37290,12 @@
         "bundleIdentifier": "com.movist.MovistPro"
       }
     ],
+    "mozregression-gui": [
+      {
+        "bundleName": "mozregression GUI.app",
+        "bundleIdentifier": "mozregression GUI"
+      }
+    ],
     "mp3gain-express": [
       {
         "bundleName": "MP3Gain Express.app",
@@ -36393,6 +37338,12 @@
         "bundleIdentifier": "com.electron.mqttx"
       }
     ],
+    "mrbizarro-phosphene": [
+      {
+        "bundleName": "Phosphene.app",
+        "bundleIdentifier": "app.phosphene.mac"
+      }
+    ],
     "msgfiler": [
       {
         "bundleName": "MsgFiler 4.app",
@@ -36403,6 +37354,12 @@
       {
         "bundleName": "Msty.app",
         "bundleIdentifier": "app.msty.app"
+      }
+    ],
+    "msty-handy": [
+      {
+        "bundleName": "Msty Handy.app",
+        "bundleIdentifier": "ai.msty.handy"
       }
     ],
     "mstystudio": [
@@ -36627,6 +37584,12 @@
         "bundleIdentifier": "com.fabriceleyne.MxPowerGadget"
       }
     ],
+    "myagents": [
+      {
+        "bundleName": "MyAgents.app",
+        "bundleIdentifier": "com.myagents.app"
+      }
+    ],
     "mycard": [
       {
         "bundleName": "MyCard.app",
@@ -36703,6 +37666,12 @@
       {
         "bundleName": "Nani.app",
         "bundleIdentifier": "jp.kiok.nani"
+      }
+    ],
+    "nano-node": [
+      {
+        "bundleName": "Nano.app",
+        "bundleIdentifier": "org.nano.nano_wallet"
       }
     ],
     "nanoem": [
@@ -36973,6 +37942,12 @@
         "bundleIdentifier": "de.fau.rrze.NetworkShareMounter"
       }
     ],
+    "netxms-console": [
+      {
+        "bundleName": "NetXMS 6.2.app",
+        "bundleIdentifier": "org.netxms.console"
+      }
+    ],
     "nextcloud-office": [
       {
         "bundleName": "Nextcloud Office.app",
@@ -37025,6 +38000,12 @@
       {
         "bundleName": "Nightfall.app",
         "bundleIdentifier": "net.ryanthomson.Nightfall"
+      }
+    ],
+    "nightshade": [
+      {
+        "bundleName": "Nightshade.app",
+        "bundleIdentifier": "Nightshade"
       }
     ],
     "nimbalyst": [
@@ -37289,6 +38270,12 @@
         "bundleIdentifier": "org.nteract.desktop"
       }
     ],
+    "ntfstool-pro": [
+      {
+        "bundleName": "NTFSTool Pro.app",
+        "bundleIdentifier": "com.ntfstool.pro"
+      }
+    ],
     "nuage": [
       {
         "bundleName": "Nuage.app",
@@ -37369,7 +38356,7 @@
     ],
     "nvidia-pair": [
       {
-        "bundleName": "PAIR.app",
+        "bundleName": "NVIDIA PAIR.app",
         "bundleIdentifier": "com.nvidia.nvpair"
       }
     ],
@@ -37457,6 +38444,12 @@
         "bundleIdentifier": "tw.ogdesign.eagle"
       }
     ],
+    "ohmyshot": [
+      {
+        "bundleName": "OhMyShot.app",
+        "bundleIdentifier": "io.github.fzlzjerry.ohmyshot"
+      }
+    ],
     "ok-json": [
       {
         "bundleName": "OK JSON.app",
@@ -37505,6 +38498,12 @@
         "bundleIdentifier": "org.omegat.OmegaT"
       }
     ],
+    "omni": [
+      {
+        "bundleName": "Omni.app",
+        "bundleIdentifier": "io.hanxiao.omni"
+      }
+    ],
     "omnidisksweeper": [
       {
         "bundleName": "OmniDiskSweeper.app",
@@ -37515,6 +38514,12 @@
       {
         "bundleName": "OmniFocus.app",
         "bundleIdentifier": "com.omnigroup.OmniFocus4"
+      }
+    ],
+    "omnigent": [
+      {
+        "bundleName": "Omnigent.app",
+        "bundleIdentifier": "ai.omnigent.desktop"
       }
     ],
     "omnigraffle": [
@@ -37619,6 +38624,12 @@
         "bundleIdentifier": "com.titanium.OnyX"
       }
     ],
+    "op-studio": [
+      {
+        "bundleName": "OP Studio.app",
+        "bundleIdentifier": "com.zseven-w.openpencil"
+      }
+    ],
     "opal-app": [
       {
         "bundleName": "Opal.app",
@@ -37685,6 +38696,12 @@
       {
         "bundleName": "OpenAudible.app",
         "bundleIdentifier": "org.openaudible.openaudible"
+      }
+    ],
+    "openbci": [
+      {
+        "bundleName": "OpenBCI_GUI.app",
+        "bundleIdentifier": "OpenBCI_GUI"
       }
     ],
     "openboard": [
@@ -37769,6 +38786,12 @@
       {
         "bundleName": "OpenDisplay Receiver.app",
         "bundleIdentifier": "com.peetzweg.opensidecar.mac.receiver"
+      }
+    ],
+    "opendnsupdater": [
+      {
+        "bundleName": "OpenDNSUpdater.app",
+        "bundleIdentifier": "com.opendns.OpenDNS_Updater"
       }
     ],
     "openemu": [
@@ -38007,6 +39030,12 @@
         "bundleIdentifier": "com.differentai.openwork"
       }
     ],
+    "openworker": [
+      {
+        "bundleName": "OpenWorker.app",
+        "bundleIdentifier": "com.openworker.desktop"
+      }
+    ],
     "opera": [
       {
         "bundleName": "Opera.app",
@@ -38131,6 +39160,12 @@
       {
         "bundleName": "Oscilloscope.app",
         "bundleIdentifier": "org.sd.oscilloscope"
+      }
+    ],
+    "osmates": [
+      {
+        "bundleName": "OSMates.app",
+        "bundleIdentifier": "com.osmates.OSMates"
       }
     ],
     "osmc": [
@@ -38411,6 +39446,12 @@
         "bundleIdentifier": "com.todesktop.2601167vjw8xe"
       }
     ],
+    "paperback": [
+      {
+        "bundleName": "Paperback.app",
+        "bundleIdentifier": "com.trypsynth.paperback"
+      }
+    ],
     "paperpile": [
       {
         "bundleName": "Paperpile.app",
@@ -38429,6 +39470,12 @@
         "bundleIdentifier": "paperspace.Paperspace"
       }
     ],
+    "paperweight": [
+      {
+        "bundleName": "Paperweight.app",
+        "bundleIdentifier": "email.paperweight"
+      }
+    ],
     "papyrus": [
       {
         "bundleName": "Papyrus.app",
@@ -38445,6 +39492,12 @@
       {
         "bundleName": "Paragon CampTune.app",
         "bundleIdentifier": "com.paragon-software.camptunex"
+      }
+    ],
+    "parallel-code": [
+      {
+        "bundleName": "Parallel Code.app",
+        "bundleIdentifier": "com.parallel-code.app"
       }
     ],
     "parallels": [
@@ -38517,6 +39570,12 @@
       {
         "bundleName": "PasteNow.app",
         "bundleIdentifier": "app.pastenow.PasteNow"
+      }
+    ],
+    "patchy": [
+      {
+        "bundleName": "Patchy.app",
+        "bundleIdentifier": "com.rtsoft.patchy"
       }
     ],
     "path-finder": [
@@ -38693,6 +39752,12 @@
         "bundleIdentifier": "ai.perplexity.macv3"
       }
     ],
+    "persepolis-download-manager": [
+      {
+        "bundleName": "Persepolis Download Manager.app",
+        "bundleIdentifier": "Persepolis Download Manager"
+      }
+    ],
     "petal": [
       {
         "bundleName": "Petal.app",
@@ -38807,6 +39872,12 @@
         "bundleIdentifier": "com.praetersoftware.physics101se"
       }
     ],
+    "pi-roam": [
+      {
+        "bundleName": "Pi Roam.app",
+        "bundleIdentifier": "com.earendil.pi-roam"
+      }
+    ],
     "pia": [
       {
         "bundleName": "pia.app",
@@ -38835,6 +39906,12 @@
       {
         "bundleName": "Pichon.app",
         "bundleIdentifier": "com.icons8.Pichon"
+      }
+    ],
+    "pickle-app": [
+      {
+        "bundleName": "Pickle.app",
+        "bundleIdentifier": "com.pickle.desktop"
       }
     ],
     "piclist": [
@@ -39611,6 +40688,12 @@
         "bundleIdentifier": "com.nelogica.profit"
       }
     ],
+    "programmabletooltip": [
+      {
+        "bundleName": "ProgrammableTooltip.app",
+        "bundleIdentifier": "tanin.tip"
+      }
+    ],
     "progressive-downloader": [
       {
         "bundleName": "Progressive Downloader.app",
@@ -39825,6 +40908,12 @@
       {
         "bundleName": "Pulse SMS.app",
         "bundleIdentifier": "xyz.klinker.messenger"
+      }
+    ],
+    "punkto": [
+      {
+        "bundleName": "Punkto.app",
+        "bundleIdentifier": "org.thaw.punkto"
       }
     ],
     "puppetry": [
@@ -40137,6 +41226,12 @@
         "bundleIdentifier": "org.quassel-irc.client"
       }
     ],
+    "quaternion": [
+      {
+        "bundleName": "quaternion.app",
+        "bundleIdentifier": "io.github.quotient_im.Quaternion"
+      }
+    ],
     "quba": [
       {
         "bundleName": "Quba.app",
@@ -40185,6 +41280,12 @@
       {
         "bundleName": "QuickTune.app",
         "bundleIdentifier": "com.marioaguzman.QuickTune"
+      }
+    ],
+    "quiet": [
+      {
+        "bundleName": "Quiet.app",
+        "bundleIdentifier": "Quiet"
       }
     ],
     "quiet-md": [
@@ -40349,6 +41450,12 @@
         "bundleIdentifier": "com.raycast.macos"
       }
     ],
+    "raycast-agents": [
+      {
+        "bundleName": "Raycast Agents.app",
+        "bundleIdentifier": "com.raycast.agents"
+      }
+    ],
     "raycast-glaze": [
       {
         "bundleName": "Glaze.app",
@@ -40457,7 +41564,7 @@
     ],
     "readyapi": [
       {
-        "bundleName": "ReadyAPI-4.2.0.app",
+        "bundleName": "ReadyAPI-4.4.0.app",
         "bundleIdentifier": "com.install4j.3080-8797-1984-6034.102895"
       }
     ],
@@ -40633,6 +41740,12 @@
       {
         "bundleName": "remove.bg.app",
         "bundleIdentifier": "bg.remove.mac.new"
+      }
+    ],
+    "removemacai": [
+      {
+        "bundleName": "RemoveMacAI.app",
+        "bundleIdentifier": "io.github.omlahore.removemacai.app"
       }
     ],
     "renameclick": [
@@ -41117,6 +42230,12 @@
         "bundleIdentifier": "com.lemonmojo.RoyalTSX.App"
       }
     ],
+    "rscode": [
+      {
+        "bundleName": "RSCode.app",
+        "bundleIdentifier": "com.rokartur.rscode"
+      }
+    ],
     "rstudio": [
       {
         "bundleName": "RStudio.app",
@@ -41139,6 +42258,12 @@
       {
         "bundleName": "Ruffle.app",
         "bundleIdentifier": "rs.ruffle.ruffle"
+      }
+    ],
+    "runcat-neo": [
+      {
+        "bundleName": "RunCat Neo.app",
+        "bundleIdentifier": "com.kyome.Neo.RunCat"
       }
     ],
     "runelite": [
@@ -42143,6 +43268,12 @@
         "bundleIdentifier": "com.kitze.sizzy"
       }
     ],
+    "sjmcl": [
+      {
+        "bundleName": "SJMCL.app",
+        "bundleIdentifier": "SJMCL"
+      }
+    ],
     "sketch": [
       {
         "bundleName": "Sketch.app",
@@ -42411,6 +43542,18 @@
       {
         "bundleName": "Snippety.app",
         "bundleIdentifier": "pl.wojciechkulik.Snippety"
+      }
+    ],
+    "snowhush": [
+      {
+        "bundleName": "Snowhush.app",
+        "bundleIdentifier": "com.mbezruchko.Snowhush"
+      }
+    ],
+    "snug": [
+      {
+        "bundleName": "Snug.app",
+        "bundleIdentifier": "com.zephyr4123.snug"
       }
     ],
     "socialstream": [
@@ -42985,6 +44128,12 @@
         "bundleIdentifier": "org.standardnotes.standardnotes"
       }
     ],
+    "starsector": [
+      {
+        "bundleName": "Starsector.app",
+        "bundleIdentifier": "com.Fractal Softworks LLC.Starsector.Starsector"
+      }
+    ],
     "start": [
       {
         "bundleName": "START.app",
@@ -43081,6 +44230,12 @@
         "bundleIdentifier": "org.stellarium.Stellarium"
       }
     ],
+    "stencil-tern": [
+      {
+        "bundleName": "Tern.app",
+        "bundleIdentifier": "so.stencil.tern"
+      }
+    ],
     "stillcolor": [
       {
         "bundleName": "Stillcolor.app",
@@ -43115,6 +44270,12 @@
       {
         "bundleName": "Storyboarder.app",
         "bundleIdentifier": "com.wonderunit.storyboarder"
+      }
+    ],
+    "strata-files": [
+      {
+        "bundleName": "Strata Files.app",
+        "bundleIdentifier": "dev.strata.app"
       }
     ],
     "stratoshark": [
@@ -43193,6 +44354,12 @@
       {
         "bundleName": "Studio 3T Community Edition.app",
         "bundleIdentifier": "com.install4j.0526-4458-1435-8154.837"
+      }
+    ],
+    "studiolink": [
+      {
+        "bundleName": "StudioLink.app",
+        "bundleIdentifier": "link.studio.standalone"
       }
     ],
     "studiolinkstandalone": [
@@ -43369,6 +44536,12 @@
         "bundleIdentifier": "nl.root3.support"
       }
     ],
+    "supremo": [
+      {
+        "bundleName": "Supremo.app",
+        "bundleIdentifier": "Supremo"
+      }
+    ],
     "surfeasy-vpn": [
       {
         "bundleName": "SurfEasy VPN.app",
@@ -43391,6 +44564,18 @@
       {
         "bundleName": "Suspicious Package.app",
         "bundleIdentifier": "com.mothersruin.SuspiciousPackageApp"
+      }
+    ],
+    "suuntodm5": [
+      {
+        "bundleName": "SuuntoDM5.app",
+        "bundleIdentifier": "SuuntoDM5"
+      }
+    ],
+    "suzuri": [
+      {
+        "bundleName": "Suzuri.app",
+        "bundleIdentifier": "app.suzuri.Suzuri"
       }
     ],
     "svp": [
@@ -43753,6 +44938,12 @@
         "bundleIdentifier": "org.te4.T-Engine"
       }
     ],
+    "tally-arbiter": [
+      {
+        "bundleName": "Tally Arbiter.app",
+        "bundleIdentifier": "dev.josephadams.tallyarbiter"
+      }
+    ],
     "talon": [
       {
         "bundleName": "Talon.app",
@@ -43855,10 +45046,22 @@
         "bundleIdentifier": "com.tastytrade.desktop"
       }
     ],
+    "tauon": [
+      {
+        "bundleName": "Tauon.app",
+        "bundleIdentifier": "com.github.taiko2k.tauonmb"
+      }
+    ],
     "tauritavern": [
       {
         "bundleName": "TauriTavern.app",
         "bundleIdentifier": "com.tauritavern.client"
+      }
+    ],
+    "tavotto": [
+      {
+        "bundleName": "Tavotto.app",
+        "bundleIdentifier": "com.tavotto.tavotto"
       }
     ],
     "tcp-viewer": [
@@ -44317,6 +45520,12 @@
         "bundleIdentifier": "threema-consumer-web"
       }
     ],
+    "threema-work": [
+      {
+        "bundleName": "Threema Work.app",
+        "bundleIdentifier": "threema-work-web"
+      }
+    ],
     "ths": [
       {
         "bundleName": "同花顺.app",
@@ -44523,8 +45732,8 @@
     ],
     "tinderbox": [
       {
-        "bundleName": "Tinderbox 11.app",
-        "bundleIdentifier": "com.eastgate.Tinderbox-11"
+        "bundleName": "Tinderbox 12.app",
+        "bundleIdentifier": "com.eastgate.Tinderbox-12"
       }
     ],
     "tine": [
@@ -45967,6 +47176,12 @@
         "bundleIdentifier": "net.vmlx.app"
       }
     ],
+    "vmpal": [
+      {
+        "bundleName": "VMPal.app",
+        "bundleIdentifier": "com.tableplus.VMPal"
+      }
+    ],
     "vmpk": [
       {
         "bundleName": "vmpk.app",
@@ -46237,6 +47452,12 @@
         "bundleIdentifier": "com.zfdang.WanNianLi"
       }
     ],
+    "warcraft-logs-uploader": [
+      {
+        "bundleName": "Warcraft Logs Uploader.app",
+        "bundleIdentifier": "warcraftlogs"
+      }
+    ],
     "warp": [
       {
         "bundleName": "Warp.app",
@@ -46351,6 +47572,12 @@
       {
         "bundleName": "Website Watchman.app",
         "bundleIdentifier": "com.peacockmedia.watchtower"
+      }
+    ],
+    "webspace": [
+      {
+        "bundleName": "Webspace.app",
+        "bundleIdentifier": "org.codeberg.theoden8.webspace"
       }
     ],
     "webstorm": [
@@ -46869,6 +48096,12 @@
         "bundleIdentifier": "com.jetbrains.writerside-EAP"
       }
     ],
+    "wrkspace": [
+      {
+        "bundleName": "Wrkspace.app",
+        "bundleIdentifier": "D7ZSWZ7KMM"
+      }
+    ],
     "wsl-manager": [
       {
         "bundleName": "WSL Manager.app",
@@ -47109,6 +48342,12 @@
         "bundleIdentifier": "app.yaak.desktop"
       }
     ],
+    "yab": [
+      {
+        "bundleName": "yab.app",
+        "bundleIdentifier": "dev.serafim.fast"
+      }
+    ],
     "yacreader": [
       {
         "bundleName": "YACReader.app",
@@ -47241,6 +48480,12 @@
         "bundleIdentifier": "MatthewDavidson.Yippy"
       }
     ],
+    "yogurt": [
+      {
+        "bundleName": "Yogurt.app",
+        "bundleIdentifier": "so.yogurt.app"
+      }
+    ],
     "yoink": [
       {
         "bundleName": "Yoink.app",
@@ -47257,6 +48502,12 @@
       {
         "bundleName": "Yojimbo.app",
         "bundleIdentifier": "com.barebones.yojimbo4"
+      }
+    ],
+    "yosei": [
+      {
+        "bundleName": "Yosei.app",
+        "bundleIdentifier": "app.yosei.mac"
       }
     ],
     "youdaodict": [
@@ -47329,6 +48580,12 @@
       {
         "bundleName": "语雀.app",
         "bundleIdentifier": "com.yuque.app"
+      }
+    ],
+    "yuzeguitarist-deck": [
+      {
+        "bundleName": "Deck.app",
+        "bundleIdentifier": "com.yuzeguitar.Deck"
       }
     ],
     "zalo": [
@@ -47548,8 +48805,8 @@
       }
     ]
   },
-  "metadataUpdatedAt": "2026-12-06T22:29:25.481788+00:00",
-  "releaseTag": "caskflow-v2026.12.06",
+  "metadataUpdatedAt": "2026-12-27T07:24:59.242503+00:00",
+  "releaseTag": "caskflow-v2026.12.27",
   "cliTokens": [
     "aptible",
     "cleanmymac-cli",
@@ -47560,7 +48817,7 @@
     "segger-jlink"
   ],
   "housePick": {
-    "token": "thaw",
+    "token": "finetune",
     "note": null
   },
   "iconTokens": [
@@ -47831,6 +49088,7 @@
     "atlas-app",
     "atlauncher",
     "atoll",
+    "atomic-chat",
     "atomic-wallet",
     "atuin-desktop",
     "atv-remote",
@@ -47853,6 +49111,7 @@
     "auto-claude",
     "auto-subs",
     "auto-tune-central",
+    "autoclip",
     "autodesk-fusion",
     "autodmg",
     "autofirma",
@@ -47884,6 +49143,7 @@
     "backblaze-downloader",
     "backblaze-restore",
     "backdrop",
+    "backglow",
     "background-music",
     "backlog",
     "backuploupe",
@@ -47953,6 +49213,7 @@
     "bettermouse",
     "bettershot",
     "bettertouchtool",
+    "betterwispr",
     "betterzip",
     "betwixt",
     "beutl",
@@ -47961,6 +49222,7 @@
     "bezel",
     "bias-fx",
     "bibdesk",
+    "bibigpt",
     "bifrost",
     "big-mean-folder-machine",
     "biglybt",
@@ -48148,6 +49410,7 @@
     "captains-deck",
     "captin",
     "capto",
+    "capy",
     "carbide-create",
     "carbon-copy-cloner",
     "cardhop",
@@ -48155,6 +49418,7 @@
     "cardinal-search",
     "cardo-update",
     "cardpresso",
+    "casement-home",
     "cashnotify",
     "caskhub",
     "castr",
@@ -48187,11 +49451,13 @@
     "charmstone",
     "chatall",
     "chatbox",
+    "chatcut",
     "chatglm",
     "chatgpt",
     "chatgpt-atlas",
     "chatgpt-classic",
     "chatmate-for-whatsapp",
+    "chatterfly",
     "chatterino",
     "chatty",
     "chatwise",
@@ -48246,6 +49512,7 @@
     "classroom-mode-for-minecraft",
     "claude",
     "claude-devtools",
+    "claude-duet",
     "claude-status-bar",
     "claudebar",
     "claudoscope",
@@ -48296,6 +49563,7 @@
     "cmake-app",
     "cmd",
     "cmd-eikana",
+    "cmdr",
     "cmtrace-open",
     "cmux",
     "cncjs",
@@ -48399,9 +49667,11 @@
     "crest-browser",
     "crisp",
     "cro-mag-rally",
+    "crossdesk",
     "crossover",
     "crosspaste",
     "crunch-app",
+    "crypt",
     "crypto-native-app-ng",
     "cryptomator",
     "crystaldiffract",
@@ -48424,6 +49694,7 @@
     "cyberduck",
     "cyberghost-vpn",
     "cycling74-max",
+    "cycliqplus",
     "cyd",
     "dadroit-json-viewer",
     "daedalus-mainnet",
@@ -48432,6 +49703,8 @@
     "dangerzone",
     "dante-controller",
     "dante-via",
+    "dante-virtual-soundcard",
+    "darkline",
     "darkmodebuddy",
     "darktable",
     "daruma",
@@ -48451,9 +49724,11 @@
     "datweatherdoe",
     "davit",
     "davmail-app",
+    "dawn",
     "dayflow",
     "db-browser-for-sqlite",
     "db-pro",
+    "dbcode",
     "dbeaver-community",
     "dbeaver-enterprise",
     "dbeaverlite",
@@ -48481,6 +49756,7 @@
     "ddpm",
     "deadbolt",
     "decentr",
+    "decimator-ucp",
     "deckcraft",
     "deckset",
     "decloner",
@@ -48532,6 +49808,7 @@
     "diagnostics",
     "dialpad",
     "dictionaries",
+    "diffcode",
     "diffmerge",
     "diffusionbee",
     "digicheck-ng",
@@ -48612,6 +49889,7 @@
     "drawpen",
     "drawpile",
     "dremel-slicer",
+    "drivecraft",
     "drivedx",
     "drivethrurpg",
     "dropbox",
@@ -48659,6 +49937,7 @@
     "easydict",
     "easydmg",
     "easyeda",
+    "easyeda-pro",
     "easyfind",
     "easymac-cleaner",
     "ebmac",
@@ -48676,11 +49955,13 @@
     "ecodms-client",
     "eddie",
     "editaro",
+    "editroom",
     "edrawmind",
     "eez-studio",
     "effect-house",
     "effectcraft",
     "egnyte",
+    "ego-lite",
     "egovframedev",
     "eigent",
     "eiskaltdcpp",
@@ -48713,6 +49994,7 @@
     "elgato-studio",
     "elgato-video-capture",
     "elgato-wave-link",
+    "ellipsus",
     "elmedia-player",
     "eloquent",
     "elpass",
@@ -48739,6 +50021,8 @@
     "ente",
     "ente-auth",
     "entry",
+    "enttec-emu",
+    "enviouswispr",
     "envkey",
     "enzymex",
     "eobcanka",
@@ -48754,6 +50038,7 @@
     "espanso",
     "esphome-device-builder",
     "espresso",
+    "etcher",
     "ethui",
     "etrecheckpro",
     "eu",
@@ -48808,6 +50093,7 @@
     "feishu",
     "fellow",
     "fender-universal-control",
+    "fenn",
     "ferdium",
     "fertigt-slate",
     "festnetz-check",
@@ -48878,6 +50164,7 @@
     "flirc",
     "flixtools",
     "flock-app",
+    "floe",
     "floodtide",
     "floorp",
     "flow5",
@@ -48951,6 +50238,7 @@
     "free-ruler",
     "free42-binary",
     "free42-decimal",
+    "freebuff",
     "freecad",
     "freecol",
     "freedom",
@@ -49120,6 +50408,7 @@
     "gotiengviet",
     "gotomeeting",
     "goxel",
+    "gp-connect",
     "gpg-suite",
     "gpg-suite-no-mail",
     "gpg-suite-pinentry",
@@ -49182,6 +50471,7 @@
     "happymac",
     "haptic-touch-bar",
     "haptickey",
+    "hark",
     "haroopad",
     "harper-desktop",
     "harvest",
@@ -49204,6 +50494,7 @@
     "heptabase",
     "herd",
     "herdr-app",
+    "hermes-conduit",
     "hermes-desktop",
     "hermit-crab",
     "heroic",
@@ -49332,6 +50623,7 @@
     "inmusic-software-center",
     "input-source-pro",
     "input0",
+    "inputconfig",
     "insomnia",
     "inssider",
     "insta360-link-controller",
@@ -49348,6 +50640,7 @@
     "intellij-idea-oss",
     "interact-scratchpad",
     "internxt-drive",
+    "interviewman",
     "intiface-central",
     "intune-company-portal",
     "invesalius",
@@ -49416,6 +50709,7 @@
     "jandi-statusbar",
     "jasp",
     "jasper-app",
+    "jayjay",
     "jazz2-resurrection",
     "jazzup",
     "jbrowse",
@@ -49506,6 +50800,7 @@
     "keka",
     "kekaexternalhelper",
     "kero",
+    "kettu",
     "kext-updater",
     "kextviewr",
     "key-codes",
@@ -49531,6 +50826,7 @@
     "keysmith",
     "keystore-explorer",
     "keyty",
+    "khua",
     "kicad",
     "kid3",
     "kigb",
@@ -49582,6 +50878,7 @@
     "kuaitie",
     "kubecontext",
     "kubernetic",
+    "kubetail-app",
     "kubeterm",
     "kugelblitz",
     "kui",
@@ -49717,9 +51014,11 @@
     "lookin",
     "lookingglassstudio",
     "loom",
+    "loomfy",
     "loop",
     "loop-messenger",
     "loopback",
+    "loopcraft",
     "losslesscut",
     "losslessswitcher",
     "loungy",
@@ -49819,6 +51118,7 @@
     "magicavoxel",
     "magicplot",
     "magicquit",
+    "magnitude",
     "magpie",
     "mail-assistant",
     "mailbird",
@@ -49828,6 +51128,7 @@
     "mailplane",
     "mailspring",
     "mailsteward",
+    "mailx",
     "maintenance",
     "majsoul-plus",
     "makeracam",
@@ -49875,6 +51176,7 @@
     "mcloud",
     "mcpbundler",
     "mcplinker",
+    "mcpsafari",
     "mcreator",
     "mdb-accdb-viewer",
     "mdhero",
@@ -49925,6 +51227,7 @@
     "meta",
     "meta-quest-developer-hub",
     "meta-quest-remote-desktop",
+    "meta-quest-virtual-display",
     "meta-vr-developer-hub",
     "metaimage",
     "metamer",
@@ -50067,6 +51370,7 @@
     "motion",
     "motionik",
     "motrix",
+    "motty",
     "motu-m-series",
     "mountain",
     "mountain-duck",
@@ -50088,8 +51392,10 @@
     "mqtt-explorer",
     "mqttfx",
     "mqttx",
+    "mrbizarro-phosphene",
     "msgfiler",
     "msty",
+    "msty-handy",
     "mstystudio",
     "mtmr",
     "mu-editor",
@@ -50131,6 +51437,7 @@
     "mweb-pro",
     "mx-power-gadget",
     "my-image-garden",
+    "myagents",
     "mycard",
     "mycrypto",
     "mylio",
@@ -50224,6 +51531,7 @@
     "nodeterm",
     "nomachine",
     "nomachine-enterprise-client",
+    "nomachine-player",
     "nook",
     "nordlayer",
     "nordlocker",
@@ -50263,6 +51571,7 @@
     "nslogger",
     "nteract",
     "ntfstool",
+    "ntfstool-pro",
     "nuage",
     "nuclear",
     "nucleo",
@@ -50296,6 +51605,7 @@
     "odrive",
     "offset-explorer",
     "ogdesign-eagle",
+    "ohmyshot",
     "ok-json",
     "oka-unarchiver",
     "okta-advanced-server-access",
@@ -50306,8 +51616,10 @@
     "ollama-app",
     "ollamac",
     "omegat",
+    "omni",
     "omnidisksweeper",
     "omnifocus",
+    "omnigent",
     "omnigraffle",
     "omnioutliner",
     "omniplan",
@@ -50327,6 +51639,7 @@
     "onlyoffice",
     "ontime",
     "onyx",
+    "op-studio",
     "opal-app",
     "opal-composer",
     "opcode",
@@ -50403,6 +51716,7 @@
     "openwebstart",
     "openwhispr",
     "openwork",
+    "openworker",
     "openzfs",
     "opera",
     "opera-air",
@@ -50430,6 +51744,7 @@
     "osaurus",
     "oscar",
     "oscilloscope",
+    "osmates",
     "osmc",
     "osp-tracker",
     "osquery",
@@ -50486,14 +51801,17 @@
     "paparazzi",
     "paper",
     "paper-design",
+    "paperback",
     "papercut-mobility-print-client",
     "paperpile",
     "papers",
     "paperspace",
+    "paperweight",
     "papyrus",
     "paradev",
     "paragon-camptune",
     "paragon-extfs",
+    "parallel-code",
     "parallels",
     "parallels-client",
     "parallels-virtualization-sdk",
@@ -50511,6 +51829,7 @@
     "paste",
     "pastebot",
     "pastenow",
+    "patchy",
     "path-finder",
     "paulxstretch",
     "pb",
@@ -50565,11 +51884,13 @@
     "phpstorm",
     "phtv",
     "physics-101",
+    "pi-roam",
     "pia",
     "pibar",
     "picfindr",
     "picgo",
     "pichon",
+    "pickle-app",
     "piclist",
     "picmal",
     "picoscope",
@@ -50716,6 +52037,7 @@
     "profilecreator",
     "profind",
     "profit",
+    "programmabletooltip",
     "progressive-downloader",
     "projectlibre",
     "pronotes",
@@ -50756,6 +52078,7 @@
     "pulsar",
     "pulse",
     "pulse-sms",
+    "punkto",
     "puppetry",
     "pure-writer",
     "purei-play",
@@ -50858,6 +52181,7 @@
     "rawtherapee",
     "ray",
     "raycast",
+    "raycast-agents",
     "raycast-glaze",
     "rayon",
     "raze",
@@ -50913,6 +52237,7 @@
     "remoteviewer",
     "remotix-agent",
     "removebg",
+    "removemacai",
     "renameclick",
     "renamer",
     "rencal",
@@ -51005,10 +52330,12 @@
     "rowel",
     "rowmote-helper",
     "royal-tsx",
+    "rscode",
     "rstudio",
     "rsyncui",
     "rubymine",
     "ruffle",
+    "runcat-neo",
     "runelite",
     "runescape",
     "runjs",
@@ -51210,6 +52537,7 @@
     "skint",
     "sky",
     "skychart",
+    "skyfall",
     "slab",
     "slack",
     "slashy",
@@ -51250,6 +52578,8 @@
     "snipaste",
     "snippety",
     "snowflake-snowsql",
+    "snowhush",
+    "snug",
     "soapui",
     "socialstream",
     "sococo",
@@ -51377,12 +52707,14 @@
     "steinberg-library-manager",
     "stella-app",
     "stellarium",
+    "stencil-tern",
     "stillcolor",
     "stirling-pdf",
     "stockbit",
     "stolendata-mpv",
     "stoplight-studio",
     "storyboarder",
+    "strata-files",
     "stratoshark",
     "stravu-crystal",
     "strawberry",
@@ -51398,6 +52730,7 @@
     "structuredlogviewer",
     "studio-3t",
     "studio-3t-community",
+    "studiolink",
     "studiolinkstandalone",
     "subethaedit",
     "subler",
@@ -51437,6 +52770,7 @@
     "surge-xt",
     "suspicious-package",
     "suuntodm5",
+    "suzuri",
     "svp",
     "swama",
     "sweet-home3d",
@@ -51509,6 +52843,7 @@
     "tagspaces",
     "tailscale-app",
     "tales-of-majeyal",
+    "tally-arbiter",
     "talon",
     "tamery",
     "tana",
@@ -51526,7 +52861,9 @@
     "taskpaper",
     "taskwarrior-pomodoro",
     "tastytrade",
+    "tauon",
     "tauritavern",
+    "tavotto",
     "tcp-viewer",
     "teacode",
     "teambition",
@@ -51938,6 +53275,7 @@
     "vlc-setup",
     "vlcstreamer",
     "vmlx",
+    "vmpal",
     "vmpk",
     "vnc-server",
     "vnote",
@@ -52016,6 +53354,7 @@
     "webots",
     "website-audit",
     "website-watchman",
+    "webspace",
     "webstorm",
     "webtorrent",
     "webull",
@@ -52165,6 +53504,7 @@
     "xsplit-vcam",
     "xtool-studio",
     "yaak",
+    "yab",
     "yacreader",
     "yakit",
     "yam-display",
@@ -52186,9 +53526,11 @@
     "yingfu-online",
     "yinxiangbiji",
     "yippy",
+    "yogurt",
     "yoink",
     "yojam",
     "yojimbo",
+    "yosei",
     "youdaodict",
     "youdaonote",
     "youku",
@@ -52202,6 +53544,7 @@
     "yuanbao",
     "yubico-authenticator",
     "yuque",
+    "yuzeguitarist-deck",
     "zalo",
     "zandronum",
     "zap",
@@ -52407,6 +53750,14 @@
         "bundleIdentifier": "com.audinate.DanteViaApp",
         "packageIdentifier": "com.audinate.dante.pkg.DanteVia",
         "installedPath": "/Applications/Dante Via.app"
+      }
+    ],
+    "dante-virtual-soundcard": [
+      {
+        "bundleName": "Dante Virtual Soundcard.app",
+        "bundleIdentifier": "com.audinate.DanteVirtualSoundcard",
+        "packageIdentifier": "com.audinate.dante.pkg.dvs.ui",
+        "installedPath": "/Applications/Dante Virtual Soundcard.app"
       }
     ],
     "displaylink": [
