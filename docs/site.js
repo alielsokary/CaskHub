@@ -4,12 +4,10 @@ const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 
 if (demo) {
   const respectMotionPreference = () => {
-    if (motionPreference.matches) {
-      demo.pause();
-      demo.controls = true;
-    } else
+    if (motionPreference.matches) demo.pause();
+    else
       demo.play().catch(() => {
-        demo.controls = true;
+        // The visible controls let visitors start it when autoplay is blocked.
       });
   };
   motionPreference.addEventListener("change", respectMotionPreference);
