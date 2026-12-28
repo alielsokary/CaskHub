@@ -6,6 +6,7 @@
   <a href="https://codecov.io/gh/alielsokary/CaskHub"><img src="https://codecov.io/gh/alielsokary/CaskHub/branch/develop/graph/badge.svg" alt="codecov"></a>
   <a href="https://github.com/alielsokary/CaskHub/releases/latest"><img src="https://img.shields.io/badge/macOS-15.6%2B-blue" alt="macOS"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="https://github.com/alielsokary/CaskHub/releases"><img src="https://img.shields.io/github/downloads/alielsokary/CaskHub/total" alt="Downloads"></a>
   <a href="https://github.com/alielsokary/CaskHub/releases/latest"><img src="https://img.shields.io/github/v/release/alielsokary/CaskHub" alt="Latest release"></a>
 </p>
 
