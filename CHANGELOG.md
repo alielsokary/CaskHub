@@ -5,6 +5,24 @@ release body, and the five most recent entries become the Sparkle update dialog
 notes (see `.claude/skills/release-notes`).
 Releases before 0.6.4 are on the [releases page](https://github.com/alielsokary/CaskHub/releases).
 
+## 0.11.0 — 2026-12-27
+
+### What's New
+
+- Added a Saved list for apps you want to try later. Click the bookmark on any app, then find it under Saved in the sidebar. Contributed by @therustyrobot
+- Added an app language setting in Settings, General, so CaskHub can use a different language than your Mac
+- Added the installed size to an app's info, matching the size Finder shows
+
+### Improvements
+
+- Improved Settings so its text follows the Text Size chosen in Appearance
+- Improved the Shelf Setup page with an explanation of what a Brewfile is for
+
+### Bug Fixes
+
+- Fixed apps from third-party taps still offering an update after it was installed
+- Fixed searching the Taps page listing every tap, including those with no match
+
 ## 0.10.2 — 2026-12-07
 
 ### What's New
