@@ -44,10 +44,23 @@ nonisolated enum Brewfile {
         return taps
     }
 
-    static func contents(forCaskReferences references: [String]) -> String {
-        let taps = Set(references.compactMap(CaskReference.tap(of:))).sorted()
-        return taps.map { "tap \"\($0)\"\n" }.joined()
+    /// `taps` supplies the custom remotes: from its name alone, brew would clone a tap from GitHub.
+    static func contents(forCaskReferences references: [String], taps: [TapSummary] = []) -> String {
+        let tapNames = Set(references.compactMap(CaskReference.tap(of:))).sorted()
+        return tapNames.map { name in
+            let remote = taps.first { $0.name == name }.flatMap(customRemote(of:))
+            return "tap \"\(name)\"\(remote.map { ", \"\($0)\"" } ?? "")\n"
+        }.joined()
             + references.sorted().map { "cask \"\($0)\"\n" }.joined()
+    }
+
+    private static func customRemote(of tap: TapSummary) -> String? {
+        guard tap.customRemote, let remote = tap.remote else { return nil }
+        return remote
+            // A Brewfile gets shared, so credentials stay out of it; git asks for them again.
+            .replacing(/^(https?:\/\/)[^\/]*@/.ignoresCase()) { $0.output.1 }
+            // A Brewfile is Ruby, which would evaluate `#{…}`.
+            .replacing(/["\\#]/) { "\\\($0.output)" }
     }
 }
 

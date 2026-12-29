@@ -94,4 +94,89 @@ final class BrewfileTests: XCTestCase {
             "tap \"saffsanity/sill\"\ncask \"figma\"\ncask \"saffsanity/sill/sill\"\n"
         )
     }
+
+    func test_export_keeps_a_custom_remote_so_import_finds_the_same_repository() {
+        let contents = Brewfile.contents(
+            forCaskReferences: ["twoplus11/tap/copyr"],
+            taps: [makeTap("twoplus11/tap", remote: "https://twoplus11.com/brew/tap.git", customRemote: true)]
+        )
+
+        XCTAssertEqual(contents, """
+        tap "twoplus11/tap", "https://twoplus11.com/brew/tap.git"
+        cask "twoplus11/tap/copyr"
+
+        """)
+        XCTAssertEqual(
+            Brewfile.taps(in: contents).toAdd.map(\.repositoryURL.absoluteString),
+            ["https://twoplus11.com/brew/tap.git"]
+        )
+    }
+
+    func test_export_writes_no_remote_for_taps_brew_finds_by_name() {
+        let contents = Brewfile.contents(
+            forCaskReferences: ["user/default/app", "user/local/app"],
+            taps: [
+                makeTap("user/default", remote: "https://github.com/user/homebrew-default", customRemote: false),
+                makeTap("user/local", remote: nil, customRemote: true),
+                makeTap("user/unused", remote: "https://gitlab.com/user/homebrew-unused", customRemote: true)
+            ]
+        )
+
+        XCTAssertEqual(contents, """
+        tap "user/default"
+        tap "user/local"
+        cask "user/default/app"
+        cask "user/local/app"
+
+        """)
+    }
+
+    func test_export_writes_a_remote_import_refuses_instead_of_dropping_it() {
+        let contents = Brewfile.contents(
+            forCaskReferences: ["user/ssh/app"],
+            taps: [makeTap("user/ssh", remote: "git@gitlab.com:user/homebrew-ssh.git", customRemote: true)]
+        )
+
+        XCTAssertEqual(contents, """
+        tap "user/ssh", "git@gitlab.com:user/homebrew-ssh.git"
+        cask "user/ssh/app"
+
+        """)
+        XCTAssertEqual(Brewfile.taps(in: contents), BrewfileTaps(unsupported: ["user/ssh"]))
+    }
+
+    func test_export_leaves_credentials_out_of_the_file() {
+        for credentials in ["token", "user:p@ss"] {
+            let contents = Brewfile.contents(
+                forCaskReferences: ["user/private/app"],
+                taps: [makeTap("user/private", remote: "https://\(credentials)@example.com/user/homebrew-private", customRemote: true)]
+            )
+
+            XCTAssertEqual(contents, """
+            tap "user/private", "https://example.com/user/homebrew-private"
+            cask "user/private/app"
+
+            """)
+        }
+    }
+
+    func test_export_escapes_what_ruby_would_evaluate() {
+        let contents = Brewfile.contents(
+            forCaskReferences: ["user/odd/app"],
+            taps: [makeTap("user/odd", remote: #"/taps/"odd"/#{name}\dir"#, customRemote: true)]
+        )
+
+        XCTAssertEqual(contents, ##"""
+        tap "user/odd", "/taps/\"odd\"/\#{name}\\dir"
+        cask "user/odd/app"
+
+        """##)
+    }
+
+    private func makeTap(_ name: String, remote: String?, customRemote: Bool) -> TapSummary {
+        TapSummary(
+            name: name, remote: remote, official: false, trusted: false, customRemote: customRemote,
+            caskTokens: [], formulaNames: [], caskFiles: []
+        )
+    }
 }
