@@ -1303,6 +1303,7 @@
 				uk,
 				tr,
 				es,
+				"pt-BR",
 			);
 			mainGroup = 41EBDCD82F37FD8B00BEABB8;
 			minimizedProjectReferenceProxies = 1;
