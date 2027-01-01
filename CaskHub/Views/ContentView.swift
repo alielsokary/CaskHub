@@ -244,8 +244,8 @@ struct ContentView: View {
 
     private var sectionName: String {
         switch selectedSidebar {
-        case let .discover(item): return item.rawValue
-        case let .library(item): return item.rawValue
+        case let .discover(item): return item.title
+        case let .library(item): return item.title
         case .shelfSetup: return String(localized: .sidebarShelfSetup)
         case .maintenance: return String(localized: .sidebarHealth)
         case let .category(categoryID): return categoryService.displayName(for: categoryID)
