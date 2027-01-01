@@ -137,6 +137,7 @@ nonisolated struct CaskLocalStateResolver: Sendable {
             isOutdated: outdated,
             isZombie: isZombie(cask),
             canOpen: canOpen(cask),
+            packageApplications: packageApplications(for: cask, source: source),
             isIPhoneIPadApp: source == .macAppStore && macAppStoreApplication(for: cask)?.isIPhoneIPadApp == true,
             retirement: cask.retirement(for: platform),
             foreignInstallationSource: snapshot.foreignInstallationSource(for: cask.reference)
@@ -198,11 +199,12 @@ nonisolated struct CaskLocalStateResolver: Sendable {
 
     func launchURL(for cask: Cask) -> URL? {
         guard isInstalled(token: cask.reference) else { return externalLaunchURL(for: cask) }
-        return existingBundleURL(named: launchableBundleNames(for: cask))
+        let preferred = packageApplications(for: cask, source: .homebrew)
+        return existingBundleURL(named: preferred.map(\.bundleName) + launchableBundleNames(for: cask))
     }
 
     func externalLaunchURL(for cask: Cask) -> URL? {
-        externalApplication(for: cask)?.url
+        packageApplications(for: cask, source: installationSource(for: cask)).first?.url ?? externalApplication(for: cask)?.url
     }
 
     func externalAppVersion(for cask: Cask) -> String? {
@@ -288,6 +290,27 @@ nonisolated struct CaskLocalStateResolver: Sendable {
 }
 
 nonisolated extension CaskLocalStateResolver {
+    /// Homebrew lists a package's apps alphabetically, helpers included, so the first one is rarely the one to open.
+    func packageApplications(for cask: Cask, source: CaskInstallationSource?) -> [DetectedApplication] {
+        let names: [String]
+        switch source {
+        case .homebrew: names = launchableBundleNames(for: cask)
+        case .packageInstaller: names = snapshot.externalPackageInstallations[cask.token]?.appBundleNames ?? []
+        default: return []
+        }
+        guard cask.hasPackageArtifact, cask.appArtifactNames.isEmpty else { return [] }
+        var seen: Set<String> = []
+        let applications = names
+            .filter { seen.insert($0).inserted }
+            .compactMap { snapshot.detectedApplicationsByBundleName[$0]?.first }
+        if let namesake = applications.first(where: { $0.displayName.lowercased() == cask.displayName.lowercased() }) {
+            return [namesake]
+        }
+        return applications.filter { application in
+            ![" Shim", " Uninstaller"].contains { application.displayName.hasSuffix($0) }
+        }
+    }
+
     func installationDates(for cask: Cask) -> CaskInstallationDates? {
         guard snapshot.foreignInstallationSource(for: cask.reference) == nil else { return nil }
         return snapshot.installationDatesByToken[cask.token]

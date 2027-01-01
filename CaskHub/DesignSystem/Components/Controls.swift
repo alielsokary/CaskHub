@@ -117,6 +117,7 @@ struct PillButton: View {
 struct ActionCapsuleLabel: View {
     let action: CaskActionStyle
     var fullWidth = true
+    var opensMenu = false
 
     var body: some View {
         ActionCapsule(
@@ -126,6 +127,10 @@ struct ActionCapsuleLabel: View {
                 Image(systemName: action.icon)
                     .font(.system(size: action.iconSize, weight: .bold))
                 Text(action.title)
+                if opensMenu {
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: 8, weight: .bold))
+                }
             }
         }
     }
@@ -145,20 +150,28 @@ struct ActionCapsuleButton: View {
     }
 }
 
+struct ActionCapsuleIconLabel: View {
+    let action: CaskActionStyle
+
+    var body: some View {
+        Image(systemName: action.icon)
+            .font(.system(size: action.iconSize, weight: .bold))
+            .foregroundStyle(action.foreground)
+            .frame(minWidth: 44, maxWidth: .infinity)
+            .frame(height: CHSize.actionCapsuleHeight)
+            .background(Capsule().fill(action.background))
+            .overlay(Capsule().strokeBorder(action.border, lineWidth: 1))
+            .contentShape(Capsule())
+    }
+}
+
 struct ActionCapsuleIconButton: View {
     let action: CaskActionStyle
     var onTap: () -> Void
 
     var body: some View {
         Button(action: onTap) {
-            Image(systemName: action.icon)
-                .font(.system(size: action.iconSize, weight: .bold))
-                .foregroundStyle(action.foreground)
-                .frame(minWidth: 44, maxWidth: .infinity)
-                .frame(height: CHSize.actionCapsuleHeight)
-                .background(Capsule().fill(action.background))
-                .overlay(Capsule().strokeBorder(action.border, lineWidth: 1))
-                .contentShape(Capsule())
+            ActionCapsuleIconLabel(action: action)
         }
         .buttonStyle(.plain)
         .help(action.title)

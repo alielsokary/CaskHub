@@ -37,6 +37,13 @@ extension LocalHomebrewService {
         openApplication(at: resolver.externalLaunchURL(for: cask), cask: cask, resolver: resolver)
     }
 
+    func open(_ application: DetectedApplication, from cask: Cask) {
+        clearError(for: cask.reference)
+        let resolver = makeLocalStateResolver()
+        let url = resolver.existingBundleURL(named: [application.bundleName])
+        openApplication(at: url, cask: cask, resolver: resolver)
+    }
+
     func externalAppVersion(for cask: Cask) -> String? {
         makeLocalStateResolver().externalAppVersion(for: cask)
     }

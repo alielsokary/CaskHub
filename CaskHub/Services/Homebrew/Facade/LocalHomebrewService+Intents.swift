@@ -23,6 +23,7 @@ enum CaskIntent {
     case requestReplacementAdoption(Cask)
     case open(Cask)
     case openExternal(Cask)
+    case openApplication(DetectedApplication, from: Cask)
     case cancel(token: String)
     case cancelAdoption(token: String)
     case cancelPermission(token: String)
@@ -117,6 +118,8 @@ extension LocalHomebrewService {
             open(cask)
         case let .openExternal(cask):
             openExternalApp(cask: cask)
+        case let .openApplication(application, cask):
+            open(application, from: cask)
         default:
             return false
         }
