@@ -131,7 +131,7 @@ struct ShelfSetupView: View {
         guard response == .OK, let url = panel.url else { return }
         let tokens = viewModel.installedCasks.map(\.reference)
         do {
-            try Brewfile.contents(forCaskReferences: tokens)
+            try Brewfile.contents(forCaskReferences: tokens, taps: viewModel.localHomebrew.tapIndex.taps)
                 .write(to: url, atomically: true, encoding: .utf8)
             exportNote = BrewfileNote(
                 message: String(localized: .shelfSetupBrewfileExportSaved(
