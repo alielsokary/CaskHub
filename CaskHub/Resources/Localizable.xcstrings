@@ -14034,7 +14034,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Instalado em: %@"
+            "value" : "Instalado: %@"
           }
         },
         "ru" : {
@@ -23485,7 +23485,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld de %2$lld instalados, %3$lld falharam."
+            "value" : "%1$lld de %2$lld instalados, falhas: %3$lld."
           }
         },
         "ru" : {
@@ -23549,9 +23549,21 @@
           }
         },
         "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Instalar %lld novos"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Instalar %lld novo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Instalar %lld novos"
+                }
+              }
+            }
           }
         },
         "ru" : {
@@ -23777,9 +23789,21 @@
           }
         },
         "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld já estão na sua máquina, ignorados"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld já está na sua máquina, ignorado"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld já estão na sua máquina, ignorados"
+                }
+              }
+            }
           }
         },
         "ru" : {
@@ -23951,9 +23975,21 @@
           }
         },
         "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld desativados pelo Homebrew, não podem ser instalados"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld desativado pelo Homebrew, não pode ser instalado"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld desativados pelo Homebrew, não podem ser instalados"
+                }
+              }
+            }
           }
         },
         "ru" : {
@@ -24017,9 +24053,21 @@
           }
         },
         "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld ignorados, o tap deles não foi adicionado"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ignorado, o tap dele não foi adicionado"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ignorados, o tap deles não foi adicionado"
+                }
+              }
+            }
           }
         },
         "ru" : {
@@ -24569,9 +24617,21 @@
           }
         },
         "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld ignorados"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ignorado"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ignorados"
+                }
+              }
+            }
           }
         },
         "ru" : {

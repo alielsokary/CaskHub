@@ -121,7 +121,7 @@ final class AppLanguageSettingsTests: XCTestCase {
     func test_shipped_bundle_offers_every_language() {
         XCTAssertEqual(
             AppLanguageSettingsModel().languages.map(\.name),
-            ["English", "Español", "Türkçe", "Русский", "Українська", "简体中文", "繁體中文"]
+            ["English", "Español", "Português (Brasil)", "Türkçe", "Русский", "Українська", "简体中文", "繁體中文"]
         )
     }
 }
