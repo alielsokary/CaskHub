@@ -78,6 +78,47 @@ final class PackageSuiteLaunchTests: XCTestCase {
         XCTAssertNotNil(sut.service.actionAlert(for: sut.cask.reference))
     }
 
+    func test_removed_selection_does_not_open_another_copy_with_the_same_name() async throws {
+        let sut = try await makeSuite(name: "Microsoft Office", apps: officeApps)
+        let word = try XCTUnwrap(sut.service.localState(for: sut.cask).packageApplications.last)
+        try FileManager.default.removeItem(at: word.url)
+        try makeApplicationBundle(in: otherDirectory, named: word.bundleName, bundleIdentifier: "com.other.word")
+
+        sut.service.send(.openApplication(word, from: sut.cask))
+
+        XCTAssertNil(sut.launcher.lastOpenedURL)
+        XCTAssertNotNil(sut.service.actionAlert(for: sut.cask.reference))
+    }
+
+    func test_selection_rejects_a_different_bundle_at_the_original_url() async throws {
+        let sut = try await makeSuite(name: "Microsoft Office", apps: officeApps)
+        let word = try XCTUnwrap(sut.service.localState(for: sut.cask).packageApplications.last)
+        try FileManager.default.removeItem(at: word.url)
+        try makeApplicationBundle(in: word.url.deletingLastPathComponent(), named: word.bundleName, bundleIdentifier: "com.other.word")
+
+        sut.service.send(.openApplication(word, from: sut.cask))
+
+        XCTAssertNil(sut.launcher.lastOpenedURL)
+        XCTAssertNotNil(sut.service.actionAlert(for: sut.cask.reference))
+    }
+
+    func test_external_package_opens_non_store_owner_when_store_copy_is_scanned_first() async throws {
+        let name = "Microsoft Word.app"
+        try makeApplicationBundle(in: otherDirectory, named: name, bundleIdentifier: "com.other.word", macAppStoreReceipt: true)
+        let sut = try await makeSuite(name: "Example Suite", apps: [name], external: true)
+        let snapshot = sut.service.installationSnapshot
+        let owner = try XCTUnwrap(snapshot.externalPackageApplicationOwners[sut.cask.token])
+        XCTAssertFalse(owner.isMacAppStore)
+        XCTAssertEqual(snapshot.detectedApplicationsByBundleName[name]?.first?.isMacAppStore, true)
+        let state = sut.service.localState(for: sut.cask)
+        XCTAssertEqual(state.installationSource, .packageInstaller)
+        XCTAssertEqual(state.packageApplications, [owner])
+
+        sut.service.send(.openExternal(sut.cask))
+
+        XCTAssertEqual(sut.launcher.lastOpenedURL, owner.url)
+    }
+
     func test_cask_that_declares_its_apps_opens_the_first_one() async throws {
         let sut = try await makeSuite(name: "Suite", apps: ["Writer.app", "Calc.app"], isPackage: false)
         XCTAssertTrue(sut.service.localState(for: sut.cask).packageApplications.isEmpty)
@@ -86,12 +127,7 @@ final class PackageSuiteLaunchTests: XCTestCase {
     }
 
     func test_package_installed_outside_homebrew_offers_the_same_choice() async throws {
-        let sut = try await makeSuite(name: "Microsoft Office", apps: officeApps)
-        let token = sut.cask.token
-        updateInstallationSnapshot(of: sut.service) {
-            $0.installedCasks = [:]
-            $0.externalPackageInstallations = [token: ExternalPackageInstallation(appBundleNames: officeApps)]
-        }
+        let sut = try await makeSuite(name: "Example Suite", apps: officeApps, external: true)
         let state = sut.service.localState(for: sut.cask)
         XCTAssertEqual(state.installationSource, .packageInstaller)
         XCTAssertEqual(state.packageApplications.count, 3)
@@ -115,20 +151,26 @@ final class PackageSuiteLaunchTests: XCTestCase {
         }
     }
 
-    private func makeSuite(name: String, apps: [String], isPackage: Bool = true, version: String = "1.0") async throws -> Suite {
+    private var otherDirectory: URL { root.appendingPathComponent("Other") }
+
+    private func makeSuite(
+        name: String, apps: [String], isPackage: Bool = true, version: String = "1.0", external: Bool = false
+    ) async throws -> Suite {
         let token = name.lowercased().replacingOccurrences(of: " ", with: "-")
         let prefix = root.appendingPathComponent(token)
         let applications = prefix.appendingPathComponent("Applications")
         for app in apps {
             try makeApplicationBundle(in: applications, named: app, bundleIdentifier: "com.example.app")
         }
-        try installPackageCask(token, in: prefix)
+        if !external { try installPackageCask(token, in: prefix) }
         let launcher = RecordingApplicationLauncher()
         let defaults = makeScratchDefaults("suite-\(UUID().uuidString)")
         defaults.set(prefix.path, forKey: HomebrewLocator.customPrefixKey)
         let service = LocalHomebrewService(defaults: defaults) {
-            $0.applicationDirectories = [applications]
-            $0.softwareScanner = HomebrewInstallationScanner(packageReceiptResolver: PackageReceiptResolver { _ in nil })
+            $0.applicationDirectories = [otherDirectory, applications]
+            $0.softwareScanner = HomebrewInstallationScanner(packageReceiptResolver: PackageReceiptResolver { arguments in
+                external && arguments == ["--pkgs"] ? "com.example.pkg" : nil
+            })
             $0.applicationLauncher = launcher
             $0.brewBinaryProvider = { nil }
             $0.brewVersionProvider = { "test" }

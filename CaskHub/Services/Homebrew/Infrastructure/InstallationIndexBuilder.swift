@@ -206,16 +206,14 @@ nonisolated struct InstallationIndexBuilder: Sendable {
         packageInstallations: [String: ExternalPackageInstallation],
         applications: [DetectedApplication]
     ) -> [String: DetectedApplication] {
-        let nonStoreApplicationsByName = Dictionary(
-            grouping: applications.lazy.filter { !$0.isMacAppStore },
+        let applicationsByName = Dictionary(
+            grouping: applications,
             by: \.bundleName
         )
         return packageInstallations.reduce(into: [:]) { result, entry in
             let (token, installation) = entry
             result[token] = installation.appBundleNames.lazy.compactMap { name in
-                let candidates = nonStoreApplicationsByName[name] ?? []
-                return candidates.first(where: \.isDirectlyInApplicationDirectory)
-                    ?? candidates.first
+                ApplicationInstallationSnapshot.packageApplication(in: applicationsByName[name] ?? [])
             }.first
         }
     }

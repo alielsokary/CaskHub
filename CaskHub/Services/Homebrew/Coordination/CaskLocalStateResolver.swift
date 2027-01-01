@@ -196,15 +196,29 @@ nonisolated struct CaskLocalStateResolver: Sendable {
             || snapshot.externalApplicationOwners[cask.token] != nil
             || snapshot.externalPackageInstallations[cask.token] != nil
     }
+}
 
+nonisolated extension CaskLocalStateResolver {
     func launchURL(for cask: Cask) -> URL? {
         guard isInstalled(token: cask.reference) else { return externalLaunchURL(for: cask) }
-        let preferred = packageApplications(for: cask, source: .homebrew)
-        return existingBundleURL(named: preferred.map(\.bundleName) + launchableBundleNames(for: cask))
+        if let preferred = packageApplications(for: cask, source: .homebrew).first {
+            return validatedLaunchURL(for: preferred)
+        }
+        return existingBundleURL(named: launchableBundleNames(for: cask))
     }
 
     func externalLaunchURL(for cask: Cask) -> URL? {
-        packageApplications(for: cask, source: installationSource(for: cask)).first?.url ?? externalApplication(for: cask)?.url
+        if let preferred = packageApplications(for: cask, source: installationSource(for: cask)).first {
+            return validatedLaunchURL(for: preferred)
+        }
+        return externalApplication(for: cask)?.url
+    }
+
+    /// A menu selection identifies one installation, even when another copy shares its filename.
+    func validatedLaunchURL(for application: DetectedApplication) -> URL? {
+        guard let metadata = applicationDiscovery.metadata(at: application.url, fileManager: fileManager),
+              metadata.bundleIdentifier == application.bundleIdentifier else { return nil }
+        return application.url
     }
 
     func externalAppVersion(for cask: Cask) -> String? {
@@ -216,10 +230,7 @@ nonisolated struct CaskLocalStateResolver: Sendable {
         if let detected = names.lazy
             .flatMap({ snapshot.detectedApplicationsByBundleName[$0] ?? [] })
             .first(where: {
-                applicationDiscovery.metadata(
-                    at: $0.url,
-                    fileManager: fileManager
-                ) != nil
+                applicationDiscovery.metadata(at: $0.url, fileManager: fileManager) != nil
             }) {
             return detected.url
         }
@@ -299,16 +310,7 @@ nonisolated extension CaskLocalStateResolver {
         default: return []
         }
         guard cask.hasPackageArtifact, cask.appArtifactNames.isEmpty else { return [] }
-        var seen: Set<String> = []
-        let applications = names
-            .filter { seen.insert($0).inserted }
-            .compactMap { snapshot.detectedApplicationsByBundleName[$0]?.first }
-        if let namesake = applications.first(where: { $0.displayName.lowercased() == cask.displayName.lowercased() }) {
-            return [namesake]
-        }
-        return applications.filter { application in
-            ![" Shim", " Uninstaller"].contains { application.displayName.hasSuffix($0) }
-        }
+        return snapshot.applications.packageApplications(named: names, displayName: cask.displayName)
     }
 
     func installationDates(for cask: Cask) -> CaskInstallationDates? {
