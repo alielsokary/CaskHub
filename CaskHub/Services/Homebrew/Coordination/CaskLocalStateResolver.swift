@@ -399,8 +399,9 @@ nonisolated private extension CaskLocalStateResolver {
 
     static func isBundleOutdated(_ application: DetectedApplication, tapVersion: String) -> Bool? {
         let parts = tapVersion.split(separator: ",", omittingEmptySubsequences: false).map(String.init)
-        guard let short = application.shortVersion,
-              let release = numericComparison(short, parts[0])
+        // Identical prerelease strings need no ordering, but the build can still differ.
+        guard let short = application.shortVersion, !short.isEmpty,
+              let release = short == parts[0] ? .orderedSame : numericComparison(short, parts[0])
         else { return nil }
         // The second part is only a build number when it is shaped like the bundle's.
         guard release == .orderedSame, parts.count == 2,
