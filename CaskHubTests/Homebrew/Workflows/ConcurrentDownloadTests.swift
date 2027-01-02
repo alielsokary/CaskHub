@@ -154,29 +154,34 @@ final class ConcurrentDownloadTests: XCTestCase {
     }
 
     func test_brew_lock_that_never_frees_gives_up_as_busy() async {
-        let executor = ControlledHomebrewCommandExecutor()
+        let executor = RecordingHomebrewCommandExecutor()
+        executor.result = BrewProcessResult(exitCode: 1, output: Self.portableRubyLock)
+        let start = ContinuousClock.now
+        var now = start
+        let limit = Duration.milliseconds(60)
+        let clock = BrewLockWait.Clock(now: { now }, sleep: { duration in
+            now += duration
+            guard now <= start + limit else {
+                XCTFail("Retried past the lock deadline")
+                throw CancellationError()
+            }
+        })
         let service = makeService(
             executor,
             brewLockRetryInterval: .milliseconds(10),
-            brewLockWaitLimit: .milliseconds(60)
+            brewLockWaitLimit: limit,
+            brewLockClock: clock
         )
-        let install = Task { try? await service.install(token: "zoom") }
-        let deadline = Date().addingTimeInterval(5)
-        while service.operationStore.state(for: "zoom")?.failure == nil, Date() < deadline {
-            if executor.running("fetch") == ["zoom"] {
-                executor.finish("zoom", exitCode: 1, output: Self.portableRubyLock)
-            }
-            try? await Task.sleep(nanoseconds: 1_000_000)
-        }
-        await install.value
+        try? await service.install(token: "zoom")
 
         let busy = HomebrewCommandFailure(arguments: [], exitCode: 1, diagnostic: "", kind: .brewBusy)
         XCTAssertEqual(
             service.operationStore.state(for: "zoom")?.failure?.message,
             LocalHomebrewError.brewCommandFailed(busy).errorDescription
         )
-        XCTAssertGreaterThan(executor.requests.count, 1)
-        XCTAssertFalse(executor.requests.contains { $0.arguments.first == "install" })
+        XCTAssertEqual(now, start + limit)
+        // The initial fetch and six retries through the deadline must all encounter the lock.
+        XCTAssertEqual(executor.requests.map(\.arguments), Array(repeating: ["fetch", "--cask", "zoom"], count: 7))
     }
 
     func test_cancel_while_waiting_for_a_brew_lock_ends_clean() async {
@@ -374,17 +379,19 @@ final class ConcurrentDownloadTests: XCTestCase {
     }
 
     private func makeService(
-        _ executor: ControlledHomebrewCommandExecutor,
+        _ executor: any HomebrewCommandExecuting,
         sharingLanesWithMaintenance: Bool = false,
         fetchStallTimeout: Duration = .seconds(50),
         brewLockRetryInterval: Duration = .seconds(3),
-        brewLockWaitLimit: Duration = .seconds(600)
+        brewLockWaitLimit: Duration = .seconds(600),
+        brewLockClock: BrewLockWait.Clock = .continuous
     ) -> LocalHomebrewService {
         LocalHomebrewService(defaults: makeScratchDefaults("concurrent-\(UUID().uuidString)")) {
             $0.fileManager = NoFilesFileManager()
             $0.fetchStallTimeout = fetchStallTimeout
             $0.brewLockRetryInterval = brewLockRetryInterval
             $0.brewLockWaitLimit = brewLockWaitLimit
+            $0.brewLockClock = brewLockClock
             $0.commandExecutor = executor
             $0.laneLimiter = sharingLanesWithMaintenance ? nil : HomebrewLaneLimiter(downloadLimit: 3)
             $0.softwareScanner = EmptyInstalledSoftwareScanner()
