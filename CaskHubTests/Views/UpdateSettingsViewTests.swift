@@ -42,6 +42,28 @@ final class UpdateSettingsViewTests: XCTestCase {
     }
 
     @MainActor
+    func test_updater_mirrors_sparkle_state() async throws {
+        let defaults = UserDefaults.standard
+        let original = defaults.volatileDomain(forName: UserDefaults.argumentDomain)
+        defer { defaults.setVolatileDomain(original, forName: UserDefaults.argumentDomain) }
+        let lastCheck = Date(timeIntervalSince1970: 1_700_000_000)
+        defaults.setVolatileDomain(
+            original.merging(["SUEnableAutomaticChecks": false, "SULastCheckTime": lastCheck]) { $1 },
+            forName: UserDefaults.argumentDomain
+        )
+
+        let updater = UpdaterService()
+        XCTAssertEqual(updater.lastUpdateCheckDate, lastCheck)
+        XCTAssertFalse(updater.canCheckForUpdates)
+
+        updater.start()
+        for _ in 0 ..< 200 where !updater.canCheckForUpdates {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        XCTAssertTrue(updater.canCheckForUpdates)
+    }
+
+    @MainActor
     func test_about_support_uses_caskhub_issue_chooser() {
         XCTAssertEqual(
             CaskHubLinks.issues.absoluteString,

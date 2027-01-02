@@ -5,7 +5,6 @@
 //  Created by Ali Elsokary on 15/07/2026.
 //
 
-import Combine
 import Sparkle
 import SwiftUI
 
@@ -53,7 +52,7 @@ final class UpdaterService: NSObject, SPUUpdaterDelegate {
     private(set) var canCheckForUpdates = false
     private(set) var isCheckingForUpdates = false
     private(set) var lastUpdateCheckDate: Date?
-    @ObservationIgnored private var cancellables = Set<AnyCancellable>()
+    @ObservationIgnored private var observations: [NSKeyValueObservation] = []
     @ObservationIgnored private var stagedUpdate = StagedUpdateGate()
     @ObservationIgnored private var startGate = UpdaterStartGate()
 
@@ -64,23 +63,25 @@ final class UpdaterService: NSObject, SPUUpdaterDelegate {
             updaterDelegate: self,
             userDriverDelegate: self
         )
-        controller.updater.publisher(for: \.canCheckForUpdates)
-            .sink { [weak self] canCheck in
-                guard let self else { return }
-                canCheckForUpdates = canCheck
-                if canCheck { isCheckingForUpdates = false }
-                // Resume the staged update as a user-facing check: shows the
-                // ready-to-install prompt with release notes, no re-download.
-                if stagedUpdate.consumeResume(canCheck: canCheck) {
-                    controller.updater.checkForUpdates()
-                }
+        // Sparkle changes both properties on the main thread.
+        observations = [
+            controller.updater.observe(\.canCheckForUpdates, options: [.initial, .new]) { [weak self] updater, _ in
+                MainActor.assumeIsolated { self?.canCheckChanged(updater.canCheckForUpdates) }
+            },
+            controller.updater.observe(\.lastUpdateCheckDate, options: [.initial, .new]) { [weak self] updater, _ in
+                MainActor.assumeIsolated { self?.lastUpdateCheckDate = updater.lastUpdateCheckDate }
             }
-            .store(in: &cancellables)
-        controller.updater.publisher(for: \.lastUpdateCheckDate)
-            .sink { [weak self] date in
-                self?.lastUpdateCheckDate = date
-            }
-            .store(in: &cancellables)
+        ]
+    }
+
+    private func canCheckChanged(_ canCheck: Bool) {
+        canCheckForUpdates = canCheck
+        if canCheck { isCheckingForUpdates = false }
+        // Resume the staged update as a user-facing check: shows the
+        // ready-to-install prompt with release notes, no re-download.
+        if stagedUpdate.consumeResume(canCheck: canCheck) {
+            controller.updater.checkForUpdates()
+        }
     }
 
     func start() {
@@ -112,7 +113,7 @@ final class UpdaterService: NSObject, SPUUpdaterDelegate {
     // Fires only when a background check silently downloaded and staged an
     // update for install-on-quit (SPUAutomaticUpdateDriver). Returning false
     // keeps Sparkle's install-on-quit behavior either way; the flag is picked
-    // up by the canCheckForUpdates sink once this update session winds down —
+    // up by canCheckChanged(_:) once this update session winds down —
     // checkForUpdates() is a no-op while a session is still in progress.
     nonisolated func updater(
         _ updater: SPUUpdater,
