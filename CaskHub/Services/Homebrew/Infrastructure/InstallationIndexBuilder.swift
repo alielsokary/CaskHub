@@ -128,7 +128,9 @@ nonisolated struct InstallationIndexBuilder: Sendable {
         let validBundleNames = Set(applications.map(\.bundleName))
         let applicationsByName = Dictionary(grouping: applications, by: \.bundleName)
         let installedClaimsByName = Dictionary(
-            grouping: signaturesByToken.values.filter { installedCasks[$0.token] != nil }.flatMap(\.currentBundleNames),
+            grouping: signaturesByToken.values.filter {
+                installedCasks[$0.token].map { CaskReference.isOfficial(tap: $0.tap) } == true
+            }.flatMap(\.currentBundleNames),
             by: { $0 }
         )
         var launchableTokens: Set<String> = []
@@ -136,7 +138,8 @@ nonisolated struct InstallationIndexBuilder: Sendable {
         var verifiedApplications: [String: DetectedApplication] = [:]
 
         for (token, installation) in installedCasks {
-            guard let signature = signaturesByToken[token] else { continue }
+            guard CaskReference.isOfficial(tap: installation.tap),
+                  let signature = signaturesByToken[token] else { continue }
             let launchableNames = Set(installation.appBundleNames)
                 .union(signature.launchableBundleNames)
                 .union(packageInstallations[token]?.appBundleNames ?? [])

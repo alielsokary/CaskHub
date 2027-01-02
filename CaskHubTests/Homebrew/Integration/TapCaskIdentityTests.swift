@@ -299,3 +299,184 @@ final class TapCaskIdentityTests: XCTestCase {
         Cask.receiptRow(for: tapInstallation(token, tap: tap, version: "1.0"))
     }
 }
+
+@MainActor
+final class ThirdPartyTapZombieDetectionTests: XCTestCase {
+    private let fm = FileManager.default
+    private var root: URL!
+    private var caskroom: URL!
+    private var appsDir: URL!
+
+    override func setUpWithError() throws {
+        try super.setUpWithError()
+        root = fm.temporaryDirectory.appendingPathComponent("tap-zombie-\(UUID().uuidString)")
+        caskroom = root.appendingPathComponent("Caskroom")
+        appsDir = root.appendingPathComponent("Applications")
+        try fm.createDirectory(at: caskroom, withIntermediateDirectories: true)
+        try fm.createDirectory(at: appsDir, withIntermediateDirectories: true)
+    }
+
+    override func tearDownWithError() throws {
+        try? fm.removeItem(at: root)
+        try super.tearDownWithError()
+    }
+
+    func test_third_party_tap_cask_with_missing_app_is_zombie_in_installed_and_taps() async throws {
+        let versionDir = try makeEntry("digup", receiptApps: ["DigUp.app"], tap: "arahim3/tap")
+        try fm.createSymbolicLink(
+            at: versionDir.appendingPathComponent("DigUp.app"),
+            withDestinationURL: appsDir.appendingPathComponent("DigUp.app")
+        )
+        let (vm, service) = await makeSUT(
+            taps: ["arahim3/tap": ["digup"]],
+            outdated: HomebrewOutdatedReport(upgradable: ["digup": ["1.0"]], pinned: [])
+        )
+
+        vm.selectedSidebar = .library(.installed)
+        let installedRow = try XCTUnwrap(vm.filteredCasks.first { $0.reference == "arahim3/tap/digup" })
+        let installedState = vm.localState(for: installedRow)
+        XCTAssertTrue(installedState.isHomebrewInstalled)
+        XCTAssertTrue(installedState.isZombie, "missing third-party tap app should be zombie in Installed")
+        XCTAssertFalse(installedState.canOpen)
+        XCTAssertFalse(installedState.hasAvailableUpdate, "zombie third-party tap cask should not offer updates")
+        XCTAssertTrue(service.actionPresentation(for: installedRow).localState.isZombie)
+
+        vm.selectedSidebar = .tap("arahim3/tap")
+        let tapRow = try XCTUnwrap(vm.filteredCasks.first { $0.reference == "arahim3/tap/digup" })
+        XCTAssertTrue(vm.localState(for: tapRow).isZombie, "missing third-party tap app should be zombie in Taps")
+        XCTAssertTrue(vm.tapSections.flatMap(\.casks).contains { $0.reference == "arahim3/tap/digup" })
+    }
+
+    func test_third_party_tap_cask_with_relocated_or_renamed_app_is_not_zombie() async throws {
+        let versionDir = try makeEntry("digup", receiptApps: ["DigUp.app"], tap: "arahim3/tap")
+        try fm.createSymbolicLink(
+            at: versionDir.appendingPathComponent("DigUp.app"),
+            withDestinationURL: appsDir.appendingPathComponent("DigUp.app")
+        )
+        let subfolder = appsDir.appendingPathComponent("Utilities", isDirectory: true)
+        try fm.createDirectory(at: subfolder, withIntermediateDirectories: true)
+        try makeApplicationBundle(in: subfolder, named: "DigUp.app", bundleIdentifier: "com.arahim3.digup")
+
+        let (vm, _) = await makeSUT(taps: ["arahim3/tap": ["digup"]])
+        let digup = try XCTUnwrap(vm.catalogCask(for: "arahim3/tap/digup"))
+        let state = vm.localState(for: digup)
+        XCTAssertTrue(state.isHomebrewInstalled)
+        XCTAssertFalse(state.isZombie, "relocated third-party tap app must not be flagged as zombie")
+        XCTAssertTrue(state.canOpen)
+
+        try fm.removeItem(at: subfolder.appendingPathComponent("DigUp.app"))
+        try makeApplicationBundle(in: appsDir, named: "DigUp Renamed.app", bundleIdentifier: "com.arahim3.digup")
+        await vm.localHomebrew.refresh()
+        var trustedCask = Cask.localOnly(
+            token: "digup", tap: "arahim3/tap", name: "DigUp", version: "1.0",
+            provenance: .tapInfo, fullToken: "arahim3/tap/digup"
+        )
+        trustedCask.artifacts = [
+            ArtifactStanza(keys: ["app"], appNames: ["DigUp.app"], applicationBundleIdentifiers: ["com.arahim3.digup"])
+        ]
+        XCTAssertFalse(
+            vm.localHomebrew.localState(for: trustedCask).isZombie,
+            "renamed third-party app matched by bundle identifier must not be flagged as zombie"
+        )
+    }
+
+    func test_third_party_tap_non_app_cask_is_not_zombie() async throws {
+        try makeEntry("my-cli", receiptApps: [], tap: "arahim3/tap")
+        let (vm, _) = await makeSUT(taps: ["arahim3/tap": ["my-cli"]])
+        let cli = try XCTUnwrap(vm.catalogCask(for: "arahim3/tap/my-cli"))
+        let state = vm.localState(for: cli)
+        XCTAssertTrue(state.isHomebrewInstalled)
+        XCTAssertFalse(state.isZombie, "non-app third-party tap cask must not be flagged as zombie")
+    }
+
+    func test_bare_token_collision_scopes_zombie_state_to_exact_tap() async throws {
+        let officialCask = makeCask("digup", appNames: ["OfficialDigUp.app"])
+
+        // Case A: third-party tap cask is missing its app, while official cask's app IS on disk.
+        try makeEntry("digup", receiptApps: ["DigUp.app"], tap: "arahim3/tap")
+        try makeApplicationBundle(in: appsDir, named: "OfficialDigUp.app", bundleIdentifier: "com.official.digup")
+        let (vmA, _) = await makeSUT(official: [officialCask], taps: ["arahim3/tap": ["digup"]])
+        let tapA = try XCTUnwrap(vmA.catalogCask(for: "arahim3/tap/digup"))
+        let officialA = try XCTUnwrap(vmA.catalogCask(for: "digup"))
+        XCTAssertTrue(vmA.localState(for: tapA).isZombie, "official app on disk must not clear tap cask zombie state")
+        XCTAssertFalse(vmA.localState(for: officialA).isZombie)
+        XCTAssertEqual(vmA.localState(for: officialA).foreignInstallationSource, "arahim3/tap")
+
+        // Case B: third-party tap cask's app IS relocated on disk, while official app is absent.
+        try fm.removeItem(at: appsDir.appendingPathComponent("OfficialDigUp.app"))
+        let subfolder = appsDir.appendingPathComponent("Utilities", isDirectory: true)
+        try fm.createDirectory(at: subfolder, withIntermediateDirectories: true)
+        try makeApplicationBundle(in: subfolder, named: "DigUp.app", bundleIdentifier: "com.arahim3.digup")
+        await vmA.localHomebrew.refresh()
+        await vmA.projectionsSettled()
+        XCTAssertFalse(vmA.localState(for: tapA).isZombie)
+        XCTAssertTrue(vmA.localState(for: tapA).canOpen, "tap cask canOpen must not read official catalog index")
+        XCTAssertFalse(vmA.localState(for: officialA).isZombie)
+
+        // Case C: official cask is installed and missing its app; tap twin must not inherit zombie state.
+        try fm.removeItem(at: caskroom.appendingPathComponent("digup"))
+        try makeEntry("digup", receiptApps: ["OfficialDigUp.app"], tap: "homebrew/cask")
+        await vmA.localHomebrew.refresh()
+        await vmA.projectionsSettled()
+        XCTAssertTrue(vmA.localState(for: officialA).isZombie)
+        XCTAssertFalse(vmA.localState(for: tapA).isZombie)
+        XCTAssertEqual(vmA.localState(for: tapA).foreignInstallationSource, "Homebrew")
+    }
+
+    func test_third_party_tap_zombie_cleanup_uses_full_reference() async {
+        let executor = RecordingHomebrewCommandExecutor()
+        let service = LocalHomebrewService(defaults: makeScratchDefaults("tap-zombie-cleanup")) {
+            $0.commandExecutor = executor
+            $0.softwareScanner = EmptyInstalledSoftwareScanner()
+            $0.brewBinaryProvider = { URL(fileURLWithPath: "/test/bin/brew") }
+            $0.brewVersionProvider = { "test" }
+        }
+        updateInstalledCask(LocalCaskInstallation(
+            token: "digup", installedVersion: "1.0", installedAt: nil,
+            appBundleNames: ["DigUp.app"], isZombie: true, tap: "arahim3/tap"
+        ), in: service)
+        try? await service.repair(token: "arahim3/tap/digup")
+        XCTAssertEqual(executor.requests.last?.arguments, ["uninstall", "--cask", "arahim3/tap/digup", "--force"])
+    }
+
+    @discardableResult
+    private func makeEntry(_ token: String, receiptApps: [String], tap: String) throws -> URL {
+        let versionDir = caskroom.appendingPathComponent("\(token)/1.0")
+        try fm.createDirectory(at: versionDir, withIntermediateDirectories: true)
+        let metadata = caskroom.appendingPathComponent("\(token)/.metadata")
+        try fm.createDirectory(at: metadata, withIntermediateDirectories: true)
+        let receipt: [String: Any] = ["uninstall_artifacts": [["app": receiptApps]], "source": ["tap": tap]]
+        try JSONSerialization.data(withJSONObject: receipt)
+            .write(to: metadata.appendingPathComponent("INSTALL_RECEIPT.json"))
+        let casks = metadata.appendingPathComponent("1.0/20260101000000.000/Casks")
+        try fm.createDirectory(at: casks, withIntermediateDirectories: true)
+        try Data("cask \"\(token)\"\n".utf8).write(to: casks.appendingPathComponent("\(token).rb"))
+        return versionDir
+    }
+
+    private func makeSUT(
+        official: [Cask] = [],
+        taps: [String: [String]],
+        outdated: HomebrewOutdatedReport = HomebrewOutdatedReport(upgradable: [:], pinned: [])
+    ) async -> (CaskCatalogViewModel, LocalHomebrewService) {
+        let defaults = makeScratchDefaults("tap-zombie-\(UUID().uuidString)")
+        defaults.set(root.path, forKey: HomebrewLocator.customPrefixKey)
+        let index = makeTapIndex(taps, source: { "cask \"\($0)\" do\n  name \"\($0)\"\nend\n" })
+        let service = LocalHomebrewService(defaults: defaults) {
+            $0.applicationDirectories = [appsDir]
+            $0.brewBinaryProvider = { nil }
+            $0.brewVersionProvider = { "test" }
+            $0.homebrewOutdatedProvider = { outdated }
+            $0.tapIndexProvider = { index }
+        }
+        let api = MockBrewAPIClient()
+        api.casks = official
+        let vm = makeViewModel(api: api, localHomebrew: service)
+        await service.refresh()
+        await service.refreshHomebrewOutdated()
+        await vm.fetchCasks()
+        await vm.refreshTaps()
+        await vm.projectionsSettled()
+        return (vm, service)
+    }
+}
