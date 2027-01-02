@@ -308,11 +308,16 @@ final class ConcurrentDownloadTests: XCTestCase {
         let tokens = (0 ..< 6).map { "cask\($0)" }
         let batch = Task { await service.updateAll(tokens: tokens) }
         await executor.waitForRequests(3)
-        await settle { service.operationStore.state(for: "cask5")?.progress?.phase == .queued }
+        // Task-group children can reach the download limit in any order.
+        func queuedTokens() -> [String] {
+            tokens.filter { service.operationStore.state(for: $0)?.progress?.phase == .queued }
+        }
+        await settle { queuedTokens().count == 3 }
+        let queued = queuedTokens()
+        XCTAssertEqual(queued.count, 3)
         XCTAssertEqual(service.statusBarOperation?.message, String(localized: "Downloading \(3) of \(6)"))
 
-        service.cancelInstall(token: "cask5")
-        service.cancelInstall(token: "cask4")
+        for token in queued.prefix(2) { service.cancelInstall(token: token) }
         await settle { service.operationStore.batch?.finishedCount == 2 }
         XCTAssertEqual(service.operationStore.batch?.finishedCount, 2)
         XCTAssertEqual(service.statusBarOperation?.message, String(localized: "Downloading \(3) of \(4)"))
