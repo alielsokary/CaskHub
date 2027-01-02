@@ -47,11 +47,12 @@ final class HomebrewMutationCoordinator {
     /// Runs a multi-command workflow as one logical mutation. The current
     /// installation snapshot remains published until every step succeeds, so
     /// consumers never render a transient state between destructive steps.
+    @discardableResult
     func runSequence(
         _ request: HomebrewMutationSequenceRequest,
         callbacks: HomebrewMutationCallbacks
-    ) async throws {
-        guard operationStore.canBeginOperation(request.action, for: request.token) else { return }
+    ) async throws -> Bool {
+        guard operationStore.canBeginOperation(request.action, for: request.token) else { return false }
         try preflightBrewLocation(
             request: request,
             strandedCopyExists: callbacks.strandedCopyExists
@@ -82,7 +83,7 @@ final class HomebrewMutationCoordinator {
                     callbacks: callbacks
                 )
                 if resolution == .stopSequence {
-                    return
+                    return false
                 }
             }
         }
@@ -94,6 +95,7 @@ final class HomebrewMutationCoordinator {
         )
         await callbacks.refresh()
         operationStore.send(.clear, for: request.token)
+        return true
     }
 }
 

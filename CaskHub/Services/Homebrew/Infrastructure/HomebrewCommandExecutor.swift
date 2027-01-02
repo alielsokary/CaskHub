@@ -73,7 +73,7 @@ final class SystemHomebrewCommandExecutor: HomebrewCommandExecuting {
         return true
     }
 
-    private nonisolated static func signalTree(pid: Int32, signal: Int32) {
+    nonisolated static func signalTree(pid: Int32, signal: Int32) {
         let output = ProcessCapture.capture(
             URL(fileURLWithPath: "/usr/bin/pgrep"),
             arguments: ["-P", "\(pid)"]

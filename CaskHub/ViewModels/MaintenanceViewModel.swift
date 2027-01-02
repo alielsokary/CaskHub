@@ -219,7 +219,12 @@ final class MaintenanceViewModel {
         homebrewFailed = false
         homebrewState = .running
         do {
-            try await localHomebrew.updateHomebrew(for: Self.homebrewOperationToken)
+            let succeeded = try await localHomebrew.updateHomebrew(for: Self.homebrewOperationToken)
+            guard succeeded else {
+                homebrewState = .idle
+                return
+            }
+            catalog.dismissUpdatesRefreshError()
             homebrewState = .done
             await refreshFreshness(force: true)
         } catch {

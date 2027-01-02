@@ -67,7 +67,9 @@ final class CaskCatalogViewModel {
         catalog.byReference[reference]
     }
     private(set) var isLoading = false
+    private(set) var isRefreshingUpdates = false
     private(set) var errorMessage: String?
+    private(set) var updatesRefreshError: String?
     var analyticsByPeriod: [AnalyticsPeriod: [String: Int]] = [:] {
         didSet { analyticsRevision &+= 1 }
     }
@@ -178,11 +180,15 @@ final class CaskCatalogViewModel {
     var lastLoadedAt: Date?
 
     func load() async {
-        // Stamped up front so activations during a load don't start another.
         lastLoadedAt = .now
+        updatesRefreshError = nil
+        await performLoad(includeOutdated: true, updateBackgroundTaps: true)
+    }
+
+    func performLoad(includeOutdated: Bool, updateBackgroundTaps: Bool) async {
         async let catalogFetch: Void = fetchCasks()
         async let local: Void = localHomebrew.refresh()
-        async let homebrewOutdated: Void = localHomebrew.refreshHomebrewOutdated()
+        async let homebrewOutdated: Void = includeOutdated ? localHomebrew.refreshHomebrewOutdated() : ()
         async let categories: Void = categoryService.refreshFromRemote()
         async let addedDates: Void = recentlyAdded.refreshFromRemote()
         async let taps: Void = localHomebrew.refreshTaps()
@@ -194,7 +200,9 @@ final class CaskCatalogViewModel {
             await localHomebrew.updatePackageCatalog(catalog.all)
         }
         applyTapIndex()
-        await updateTaps(maxAge: Self.tapUpdateInterval)
+        if updateBackgroundTaps {
+            await updateTaps(maxAge: Self.tapUpdateInterval)
+        }
     }
 
     static let tapUpdateInterval: TimeInterval = 3 * 3600
@@ -310,5 +318,36 @@ final class CaskCatalogViewModel {
     func formattedDownloads(for reference: String) -> String? {
         guard let count = downloadCounts[reference], count > 0 else { return nil }
         return count.formatted(Self.downloadsStyle)
+    }
+}
+
+extension CaskCatalogViewModel {
+    func refreshUpdates(now: Date = .now) async {
+        guard !isRefreshingUpdates else { return }
+        isRefreshingUpdates = true
+        defer { isRefreshingUpdates = false }
+        updatesRefreshError = nil
+        if casks.isEmpty { isLoading = true }
+        let metadataUpdated: Bool
+        do {
+            try await localHomebrew.updateHomebrewMetadata(now: now)
+            metadataUpdated = true
+        } catch is CancellationError {
+            if casks.isEmpty { isLoading = false }
+            return
+        } catch HomebrewMetadataUpdateError.operationInProgress {
+            updatesRefreshError = HomebrewMetadataUpdateError.operationInProgress.errorDescription
+            if casks.isEmpty { isLoading = false }
+            return
+        } catch {
+            updatesRefreshError = error.localizedDescription
+            metadataUpdated = false
+        }
+        lastLoadedAt = now
+        await performLoad(includeOutdated: metadataUpdated, updateBackgroundTaps: false)
+    }
+
+    func dismissUpdatesRefreshError() {
+        updatesRefreshError = nil
     }
 }

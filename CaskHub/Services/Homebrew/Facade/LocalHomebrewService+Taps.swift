@@ -126,20 +126,126 @@ extension LocalHomebrewService {
         await refreshHomebrewOutdated()
     }
 
+    static let metadataUpdateOperationToken = "caskhub-homebrew-metadata"
+
+    private var hasNonMetadataActiveOperations: Bool {
+        operationStore.isUpdatingAll || operationStore.boxes.contains {
+            $0.key != Self.metadataUpdateOperationToken && $0.value.state?.action != nil
+        }
+    }
+
     /// Pulls every tap so tap-cask updates appear; never runs beside a cask operation.
-    /// `brew update` also updates Homebrew itself, so it runs only for users with a third-party tap.
+    /// `brew update` also updates Homebrew itself, so background runs require a third-party tap.
     func updateTapsIfStale(now: Date, maxAge: TimeInterval) async {
-        guard !tapIndex.taps.isEmpty, !operationStore.hasActiveOperations else { return }
+        guard !tapIndex.taps.isEmpty, !hasNonMetadataActiveOperations else { return }
         if let last = defaults.object(forKey: Self.lastTapUpdateKey) as? Date,
            now.timeIntervalSince(last) < maxAge {
             return
         }
-        defaults.set(now, forKey: Self.lastTapUpdateKey)
-        guard await lanes.acquire(.exclusive, token: nil, onWait: {}) else { return }
-        await tapUpdateProvider()
-        lanes.release(.exclusive)
+        do {
+            try await runHomebrewMetadataUpdate(now: now)
+        } catch {
+            return
+        }
         await refresh()
         await refreshTaps()
         await refreshHomebrewOutdated()
+    }
+
+    /// Explicit refresh: always runs `brew update --quiet` and bypasses the tap guard and throttle.
+    func updateHomebrewMetadata(now: Date = .now) async throws {
+        try await runHomebrewMetadataUpdate(now: now)
+    }
+
+    private func runHomebrewMetadataUpdate(now: Date) async throws {
+        while let existing = activeTapUpdateTask, existing.isCancelled {
+            try Task.checkCancellation()
+            await existing.value
+        }
+        guard !hasNonMetadataActiveOperations else {
+            throw HomebrewMetadataUpdateError.operationInProgress
+        }
+        try Task.checkCancellation()
+        let task = activeTapUpdateTask ?? startHomebrewMetadataUpdate(now: now)
+        let waiterID = UUID()
+        try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+                guard !Task.isCancelled else {
+                    continuation.resume(throwing: CancellationError())
+                    cancelMetadataWaiter(id: waiterID, task: task)
+                    return
+                }
+                tapUpdateWaiters[waiterID] = continuation
+            }
+        } onCancel: { [weak self] in
+            Task { @MainActor in
+                self?.cancelMetadataWaiter(id: waiterID, task: task)
+            }
+        }
+    }
+
+    private func startHomebrewMetadataUpdate(now: Date) -> Task<Void, Never> {
+        let token = Self.metadataUpdateOperationToken
+        operationStore.send(
+            .begin(
+                CaskOperationProgress(
+                    token: token,
+                    displayName: String(localized: "Homebrew"),
+                    action: .updatingHomebrew,
+                    phase: .performing
+                ),
+                canCancel: false
+            ),
+            for: token
+        )
+        let task = Task { @MainActor [self] in
+            var outcome: Result<Void, Error>
+            do {
+                guard await lanes.acquire(.exclusive, token: token, onWait: {}) else {
+                    throw CancellationError()
+                }
+                defer { lanes.release(.exclusive) }
+                try Task.checkCancellation()
+                try await tapUpdateProvider()
+                defaults.set(now, forKey: Self.lastTapUpdateKey)
+                outcome = .success(())
+            } catch {
+                outcome = .failure(error)
+            }
+            finishHomebrewMetadataUpdate(outcome: outcome, token: token)
+        }
+        activeTapUpdateTask = task
+        return task
+    }
+
+    private func finishHomebrewMetadataUpdate(outcome: Result<Void, Error>, token: String) {
+        activeTapUpdateTask = nil
+        operationStore.send(.clear, for: token)
+        let waiters = tapUpdateWaiters
+        tapUpdateWaiters.removeAll()
+        for continuation in waiters.values {
+            continuation.resume(with: outcome)
+        }
+    }
+
+    private func cancelMetadataWaiter(id: UUID, task: Task<Void, Never>) {
+        guard activeTapUpdateTask == task else { return }
+        if let continuation = tapUpdateWaiters.removeValue(forKey: id) {
+            continuation.resume(throwing: CancellationError())
+        }
+        guard tapUpdateWaiters.isEmpty else { return }
+        task.cancel()
+        _ = lanes.cancelWaiting(token: Self.metadataUpdateOperationToken)
+    }
+}
+
+enum HomebrewMetadataUpdateError: LocalizedError, Equatable {
+    case operationInProgress
+
+    var errorDescription: String? {
+        switch self {
+        case .operationInProgress:
+            return String(localized: "Wait for the current Homebrew operation to finish before refreshing updates.")
+        }
     }
 }

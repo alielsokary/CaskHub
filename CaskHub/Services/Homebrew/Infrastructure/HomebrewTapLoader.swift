@@ -43,21 +43,126 @@ nonisolated struct HomebrewTapLoader: Sendable {
         Self.trustOrNone(brewURL.flatMap { Self.run($0, ["trust", "--json=v1"]) })
     }
 
-    // ponytail: fixed 5 min ceiling while holding the exclusive lane; make it cancellable if users hit it.
-    /// Output goes nowhere, so git children outliving a terminated brew can't hold a pipe open.
+    // ponytail: fixed 5 min ceiling while holding the exclusive lane.
+    /// Writes to a temp file so git children outliving a terminated brew cannot hold a pipe open.
     @concurrent
-    func update(from brewURL: URL?, timeout: TimeInterval = 300) async {
-        guard let brewURL else { return }
+    func update(
+        from brewURL: URL?,
+        arguments: [String] = ["update", "--quiet"],
+        timeout: TimeInterval = 300,
+        killGracePeriod: TimeInterval = 5
+    ) async throws {
+        guard let brewURL else { throw LocalHomebrewError.brewBinaryNotFound }
+        try Task.checkCancellation()
+        let outputURL = FileManager.default.temporaryDirectory
+            .appendingPathComponent("caskhub-brew-update-\(UUID().uuidString).log")
+        guard FileManager.default.createFile(atPath: outputURL.path, contents: nil),
+              let outputHandle = try? FileHandle(forWritingTo: outputURL) else {
+            try? FileManager.default.removeItem(at: outputURL)
+            throw LocalHomebrewError.brewCommandFailed(
+                args: arguments,
+                exitCode: -1,
+                stderr: String(localized: "Could not open output log for brew update.")
+            )
+        }
+        defer {
+            try? outputHandle.close()
+            try? FileManager.default.removeItem(at: outputURL)
+        }
+
+        let outcome = try await Self.runUpdateProcess(
+            brewURL: brewURL,
+            arguments: arguments,
+            outputHandle: outputHandle,
+            timeout: timeout,
+            killGracePeriod: killGracePeriod
+        )
+        let shouldReadLog = outcome.wasTimedOut || outcome.status != 0 || outcome.reason == .uncaughtSignal
+        let rawOutput = shouldReadLog && !outcome.wasCancelled ? Self.readLogTail(at: outputURL) : ""
+        try Self.validateUpdateOutcome(outcome, arguments: arguments, output: rawOutput)
+    }
+
+    private struct UpdateOutcome: Sendable {
+        let status: Int32
+        let reason: Process.TerminationReason
+        let wasCancelled: Bool
+        let wasTimedOut: Bool
+    }
+
+    private static func readLogTail(at url: URL, maxBytes: UInt64 = 65_536) -> String {
+        guard let handle = try? FileHandle(forReadingFrom: url) else { return "" }
+        defer { try? handle.close() }
+        let fileSize = (try? handle.seekToEnd()) ?? 0
+        let offset = fileSize > maxBytes ? fileSize - maxBytes : 0
+        try? handle.seek(toOffset: offset)
+        let data = (try? handle.readToEnd()) ?? Data()
+        // swiftlint:disable:next optional_data_string_conversion
+        return String(decoding: data, as: UTF8.self)
+    }
+
+    private static func runUpdateProcess(
+        brewURL: URL,
+        arguments: [String],
+        outputHandle: FileHandle,
+        timeout: TimeInterval,
+        killGracePeriod: TimeInterval
+    ) async throws -> UpdateOutcome {
         let process = Process()
         process.executableURL = brewURL
-        process.arguments = ["update"]
-        process.standardOutput = FileHandle.nullDevice
-        process.standardError = FileHandle.nullDevice
-        guard (try? process.run()) != nil else { return }
-        let deadline = DispatchWorkItem { if process.isRunning { process.terminate() } }
-        DispatchQueue.global().asyncAfter(deadline: .now() + timeout, execute: deadline)
-        process.waitUntilExit()
-        deadline.cancel()
+        process.arguments = arguments
+        process.standardInput = FileHandle.nullDevice
+        process.standardOutput = outputHandle
+        process.standardError = outputHandle
+
+        let state = UpdateProcessState(killGracePeriod: killGracePeriod)
+        let result: (status: Int32, reason: Process.TerminationReason) = try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                guard state.beginLaunch(isTaskCancelled: Task.isCancelled) else {
+                    continuation.resume(throwing: CancellationError())
+                    return
+                }
+                process.terminationHandler = { finished in
+                    state.markFinished()
+                    continuation.resume(returning: (finished.terminationStatus, finished.terminationReason))
+                }
+                do {
+                    try process.run()
+                } catch {
+                    process.terminationHandler = nil
+                    state.markFinished()
+                    continuation.resume(throwing: error)
+                    return
+                }
+                state.markStarted(process, timeout: timeout)
+            }
+        } onCancel: {
+            state.requestCancel()
+        }
+        return UpdateOutcome(
+            status: result.status,
+            reason: result.reason,
+            wasCancelled: state.wasCancelled,
+            wasTimedOut: state.wasTimedOut
+        )
+    }
+
+    private static func validateUpdateOutcome(_ outcome: UpdateOutcome, arguments: [String], output: String) throws {
+        if outcome.wasCancelled { throw CancellationError() }
+        let diagnostic = HomebrewOutputDiagnostics.make(from: output)
+        if outcome.wasTimedOut {
+            throw LocalHomebrewError.brewCommandFailed(
+                args: arguments,
+                exitCode: outcome.status,
+                stderr: diagnostic.isEmpty ? String(localized: "Homebrew update timed out.") : diagnostic
+            )
+        }
+        guard outcome.status == 0 && outcome.reason != .uncaughtSignal else {
+            throw LocalHomebrewError.brewCommandFailed(
+                args: arguments,
+                exitCode: outcome.status,
+                stderr: diagnostic
+            )
+        }
     }
 
     static func taps(in tapInfoJSON: String) -> [TapSummary]? {
@@ -117,5 +222,117 @@ nonisolated struct HomebrewTapLoader: Sendable {
               result.status == 0
         else { return nil }
         return result.output
+    }
+}
+
+private nonisolated final class UpdateProcessState: @unchecked Sendable {
+    private let lock = NSLock()
+    private let killGracePeriod: TimeInterval
+    private var process: Process?
+    private var cancelled = false
+    private var timedOut = false
+    private var finished = false
+    private var escalationScheduled = false
+    private var deadlineWorkItem: DispatchWorkItem?
+    private var killWorkItem: DispatchWorkItem?
+
+    init(killGracePeriod: TimeInterval) {
+        self.killGracePeriod = killGracePeriod
+    }
+
+    var wasCancelled: Bool { lock.withLock { cancelled } }
+    var wasTimedOut: Bool { lock.withLock { timedOut } }
+    var isFinished: Bool { lock.withLock { finished } }
+
+    func beginLaunch(isTaskCancelled: Bool) -> Bool {
+        lock.withLock {
+            if isTaskCancelled || cancelled {
+                cancelled = true
+                finished = true
+                return false
+            }
+            return true
+        }
+    }
+
+    func markStarted(_ process: Process, timeout: TimeInterval) {
+        let escalationPID: Int32?
+        let deadline: DispatchWorkItem?
+        lock.lock()
+        guard !finished else {
+            lock.unlock()
+            return
+        }
+        self.process = process
+        if cancelled {
+            escalationPID = terminateLocked()
+            deadline = nil
+        } else {
+            escalationPID = nil
+            let item = DispatchWorkItem { [weak self] in self?.requestTimeout() }
+            deadlineWorkItem = item
+            deadline = item
+        }
+        lock.unlock()
+        if let escalationPID { scheduleKillEscalation(pid: escalationPID) }
+        if let deadline { DispatchQueue.global().asyncAfter(deadline: .now() + timeout, execute: deadline) }
+    }
+
+    func requestCancel() {
+        let escalationPID: Int32? = lock.withLock {
+            cancelled = true
+            return terminateLocked()
+        }
+        if let escalationPID { scheduleKillEscalation(pid: escalationPID) }
+    }
+
+    private func requestTimeout() {
+        let escalationPID: Int32? = lock.withLock {
+            guard !finished, !cancelled else { return nil }
+            timedOut = true
+            return terminateLocked()
+        }
+        if let escalationPID { scheduleKillEscalation(pid: escalationPID) }
+    }
+
+    private func terminateLocked() -> Int32? {
+        guard !finished, let running = process, running.isRunning else { return nil }
+        let pid = running.processIdentifier
+        running.terminate()
+        guard !escalationScheduled else { return nil }
+        escalationScheduled = true
+        return pid
+    }
+
+    private func scheduleKillEscalation(pid: Int32) {
+        let item = DispatchWorkItem { [weak self] in
+            guard let self else { return }
+            let stillRunningPID: Int32? = self.lock.withLock {
+                guard !self.finished, let running = self.process, running.isRunning,
+                      running.processIdentifier == pid else { return nil }
+                return pid
+            }
+            guard let stillRunningPID else { return }
+            SystemHomebrewCommandExecutor.signalTree(pid: stillRunningPID, signal: SIGKILL)
+        }
+        let shouldSchedule: Bool = lock.withLock {
+            guard !finished else { return false }
+            killWorkItem = item
+            return true
+        }
+        if shouldSchedule {
+            DispatchQueue.global().asyncAfter(deadline: .now() + killGracePeriod, execute: item)
+        }
+    }
+
+    func markFinished() {
+        lock.withLock {
+            finished = true
+            process = nil
+            deadlineWorkItem?.cancel()
+            deadlineWorkItem = nil
+            killWorkItem?.cancel()
+            killWorkItem = nil
+        }
     }
 }

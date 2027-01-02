@@ -33,6 +33,7 @@
 		23FBAEBAE2160A11BD4EB0BE /* LocalHomebrewService+Pins.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60C8409C316DB2D33245DE72 /* LocalHomebrewService+Pins.swift */; };
 		CA7AEFFEF3658BDE98E28FB4 /* TapRemovalPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7A0D3BCB9C47760810B2C7 /* TapRemovalPreview.swift */; };
 		CA7AD2973B80DD4448424D2C /* TapWorkflowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7AAC6D4ED8C5805337B7A1 /* TapWorkflowTests.swift */; };
+		CA7A9C3F1D2E4B5A8F600102 /* HomebrewMetadataRefreshTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7A9C3F1D2E4B5A8F600101 /* HomebrewMetadataRefreshTests.swift */; };
 		CA7AB63CA09AD83AFBF09C14 /* HomebrewTapLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7AC73991118EE908285809 /* HomebrewTapLoader.swift */; };
 		CA7AA6C13CA9A90B2ABDEDEF /* TapIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7ADE3C65D424013F6BE7C6 /* TapIndex.swift */; };
 		CA7AAC0AC254A9430C1606D8 /* HomebrewTapLoaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7AF91F0CEA348EA5C5AD6C /* HomebrewTapLoaderTests.swift */; };
@@ -306,6 +307,7 @@
 		60C8409C316DB2D33245DE72 /* LocalHomebrewService+Pins.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LocalHomebrewService+Pins.swift"; sourceTree = "<group>"; };
 		CA7A0D3BCB9C47760810B2C7 /* TapRemovalPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapRemovalPreview.swift; sourceTree = "<group>"; };
 		CA7AAC6D4ED8C5805337B7A1 /* TapWorkflowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapWorkflowTests.swift; sourceTree = "<group>"; };
+		CA7A9C3F1D2E4B5A8F600101 /* HomebrewMetadataRefreshTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomebrewMetadataRefreshTests.swift; sourceTree = "<group>"; };
 		CA7AC73991118EE908285809 /* HomebrewTapLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomebrewTapLoader.swift; sourceTree = "<group>"; };
 		CA7ADE3C65D424013F6BE7C6 /* TapIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapIndex.swift; sourceTree = "<group>"; };
 		CA7AF91F0CEA348EA5C5AD6C /* HomebrewTapLoaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomebrewTapLoaderTests.swift; sourceTree = "<group>"; };
@@ -1211,6 +1213,7 @@
 				7446CA8994206462404913E5 /* CaskPinWorkflowTests.swift */,
 				B12000000000000000000008 /* CaskAdoptionWorkflowTests.swift */,
 				CA7AAC6D4ED8C5805337B7A1 /* TapWorkflowTests.swift */,
+				CA7A9C3F1D2E4B5A8F600101 /* HomebrewMetadataRefreshTests.swift */,
 			);
 			path = Workflows;
 			sourceTree = "<group>";
@@ -1627,6 +1630,7 @@
 				CA7A9BFE5A3B9E41E0F0C1DC /* TapAddInputTests.swift in Sources */,
 				CA7AAC0AC254A9430C1606D8 /* HomebrewTapLoaderTests.swift in Sources */,
 				CA7AD2973B80DD4448424D2C /* TapWorkflowTests.swift in Sources */,
+				CA7A9C3F1D2E4B5A8F600102 /* HomebrewMetadataRefreshTests.swift in Sources */,
 				CA7A26339BAA78C31EF8F0F9 /* TapCatalogTests.swift in Sources */,
 				4271DD0E5E3B5A1AFB889D4C /* PinnedCaskCatalogTests.swift in Sources */,
 				CA7AAD492A2AA6A009BF06D4 /* TapsViewTests.swift in Sources */,
