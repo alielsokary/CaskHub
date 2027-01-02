@@ -211,6 +211,7 @@ final class MaintenanceViewModel {
     }
 
     var installedCount: Int { catalog.installedCount }
+    var homebrewInstalledCount: Int { catalog.installedCount(includingExternallyManaged: false) }
     var lastSyncedAt: Date? { catalog.lastLoadedAt }
     var hasActiveOperations: Bool { localHomebrew.hasActiveOperations }
 

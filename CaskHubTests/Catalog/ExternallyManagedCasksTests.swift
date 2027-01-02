@@ -68,6 +68,27 @@ final class ExternallyManagedCasksTests: XCTestCase {
     }
 
     @MainActor
+    func test_maintenance_disk_count_excludes_external_apps() async {
+        let (catalog, local) = await makeCatalog()
+        let maintenance = MaintenanceViewModel(
+            localHomebrew: local,
+            catalog: catalog,
+            clearImageCache: {},
+            probe: RecordingMaintenanceProbe(),
+            defaults: makeScratchDefaults(#function)
+        )
+
+        XCTAssertEqual(maintenance.installedCount, 6)
+        XCTAssertEqual(maintenance.homebrewInstalledCount, 2)
+
+        updateInstalledCask(installation("manual", version: "1.0"), in: local)
+        await catalog.projectionsSettled()
+
+        XCTAssertEqual(maintenance.installedCount, 6)
+        XCTAssertEqual(maintenance.homebrewInstalledCount, 3)
+    }
+
+    @MainActor
     private func makeCatalog() async -> (CaskCatalogViewModel, LocalHomebrewService) {
         let local = await makePlatformResolvedHomebrew(defaults: makeScratchDefaults(UUID().uuidString))
         let manual = makeCask("manual", name: "Alpha", version: "2.0", appNames: ["Alpha.app"])

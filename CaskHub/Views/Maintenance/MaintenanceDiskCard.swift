@@ -296,7 +296,7 @@ extension MaintenanceDiskCard {
     private func idleDescription(for id: CategoryID) -> String {
         switch id {
         case .apps:
-            return String(localized: .maintenanceDiskAppsDesc(model.installedCount))
+            return String(localized: .maintenanceDiskAppsDesc(model.homebrewInstalledCount))
         case .cache:
             return String(localized: .maintenanceDiskCacheDesc)
         case .oldVersions:
