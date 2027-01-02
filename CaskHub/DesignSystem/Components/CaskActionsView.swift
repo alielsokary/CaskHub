@@ -56,7 +56,7 @@ struct CaskActionsView: View {
                         presentation.isHomebrewMutationBlocked
                     )
                 } else {
-                    openButton(fullWidth: fullWidth) {
+                    openButton(state, fullWidth: fullWidth) {
                         localHomebrew.send(.openExternal(cask))
                     }
                 }
@@ -67,7 +67,7 @@ struct CaskActionsView: View {
             }
         } else if state.installationSource == .macAppStore {
             HStack(spacing: 8) {
-                openButton(fullWidth: fullWidth) {
+                openButton(state, fullWidth: fullWidth) {
                     localHomebrew.send(.openExternal(cask))
                 }
                 if showsUninstallControl,
@@ -123,6 +123,7 @@ struct CaskActionsView: View {
         HStack(spacing: 8) {
             if state.canOpen {
                 openButton(
+                    state,
                     fullWidth: fullWidth && !state.hasAvailableUpdate,
                     isPaired: state.hasAvailableUpdate
                 ) {
@@ -158,15 +159,46 @@ struct CaskActionsView: View {
 
     @ViewBuilder
     private func openButton(
+        _ state: CaskLocalState,
         fullWidth: Bool,
         isPaired: Bool = false,
         action: @escaping () -> Void
     ) -> some View {
-        if usesIconOnlyOpenAndUpdate && isPaired {
+        if state.packageApplications.count > 1 {
+            openMenu(state.packageApplications, fullWidth: fullWidth, iconOnly: usesIconOnlyOpenAndUpdate && isPaired)
+        } else if usesIconOnlyOpenAndUpdate && isPaired {
             ActionCapsuleIconButton(action: .open, onTap: action)
         } else {
             ActionCapsuleButton(action: .open, fullWidth: fullWidth, onTap: action)
         }
+    }
+
+    private func openMenu(_ applications: [DetectedApplication], fullWidth: Bool, iconOnly: Bool) -> some View {
+        Menu {
+            ForEach(applications, id: \.url) { application in
+                Button {
+                    localHomebrew.send(.openApplication(application, from: cask))
+                } label: {
+                    Text(verbatim: application.displayName)
+                }
+            }
+        } label: {
+            Group {
+                if iconOnly {
+                    ActionCapsuleIconLabel(action: .open)
+                } else {
+                    ActionCapsuleLabel(action: .open, fullWidth: fullWidth, opensMenu: true)
+                        .contentShape(Capsule())
+                }
+            }
+            // Otherwise VoiceOver reads the icon, title and chevron as three menus.
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(CaskActionStyle.open.title)
+        }
+        .menuStyle(.button)
+        .buttonStyle(.plain)
+        .menuIndicator(.hidden)
+        .help(CaskActionStyle.open.title)
     }
 
     @ViewBuilder

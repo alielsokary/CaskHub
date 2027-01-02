@@ -450,6 +450,7 @@ nonisolated struct EmptyInstalledSoftwareScanner: InstalledSoftwareScanning {
 
 @MainActor
 final class RecordingHomebrewCommandExecutor: HomebrewCommandExecuting {
+    var result = BrewProcessResult(exitCode: 0, output: "")
     private(set) var requests: [HomebrewCommandRequest] = []
 
     func execute(
@@ -459,7 +460,7 @@ final class RecordingHomebrewCommandExecutor: HomebrewCommandExecuting {
     ) async throws -> BrewProcessResult {
         requests.append(request)
         onStart()
-        return BrewProcessResult(exitCode: 0, output: "")
+        return result
     }
 
     func cancel(token _: String) -> Bool { false }

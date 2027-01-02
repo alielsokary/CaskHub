@@ -30,6 +30,10 @@ nonisolated struct DetectedApplication: Hashable, Sendable {
     let installedAt: Date?
     let lastUpdatedAt: Date?
 
+    var displayName: String {
+        url.deletingPathExtension().lastPathComponent
+    }
+
     init(
         url: URL,
         bundleName: String,
@@ -246,6 +250,8 @@ nonisolated struct CaskLocalState: Equatable, Sendable {
     let isOutdated: Bool
     let isZombie: Bool
     let canOpen: Bool
+    /// Apps to choose from when a package cask installs several.
+    let packageApplications: [DetectedApplication]
     let isIPhoneIPadApp: Bool
     let retirement: CaskRetirement?
     /// Set when a same-token twin from another source owns the Caskroom entry.

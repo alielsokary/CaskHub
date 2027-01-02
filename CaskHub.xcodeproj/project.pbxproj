@@ -54,6 +54,7 @@
 		D24400000000000000000002 /* AppConflictRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D24400000000000000000001 /* AppConflictRecoveryTests.swift */; };
 		F0CE00000000000000000002 /* ForceUpgradeRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0CE00000000000000000001 /* ForceUpgradeRecoveryTests.swift */; };
 		B23300000000000000000002 /* HomebrewAppVersionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B23300000000000000000001 /* HomebrewAppVersionTests.swift */; };
+		C27010100000000000000002 /* PackageSuiteLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C27010100000000000000001 /* PackageSuiteLaunchTests.swift */; };
 		41AD10032F68A00300BEABB8 /* TelemetryDeck in Frameworks */ = {isa = PBXBuildFile; productRef = 41AD10022F68A00200BEABB8 /* TelemetryDeck */; };
 		41AD10122F68B00300BEABB8 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = 41AD10112F68B00200BEABB8 /* Sentry */; };
 		41AD10142F68B00500BEABB8 /* CrashReporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41AD10132F68B00400BEABB8 /* CrashReporter.swift */; };
@@ -327,6 +328,7 @@
 		D24400000000000000000001 /* AppConflictRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConflictRecoveryTests.swift; sourceTree = "<group>"; };
 		F0CE00000000000000000001 /* ForceUpgradeRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForceUpgradeRecoveryTests.swift; sourceTree = "<group>"; };
 		B23300000000000000000001 /* HomebrewAppVersionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomebrewAppVersionTests.swift; sourceTree = "<group>"; };
+		C27010100000000000000001 /* PackageSuiteLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackageSuiteLaunchTests.swift; sourceTree = "<group>"; };
 		41AD10042F68A00400BEABB8 /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Shared.xcconfig; path = Configs/Shared.xcconfig; sourceTree = "<group>"; };
 		41AD10132F68B00400BEABB8 /* CrashReporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrashReporter.swift; sourceTree = "<group>"; };
 		B7E50000000000000000000A /* AppHangEventProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppHangEventProcessor.swift; sourceTree = "<group>"; };
@@ -1221,6 +1223,7 @@
 				A49000000000000000000002 /* ArtifactIdentityTests.swift */,
 				A49100000000000000000002 /* PackageProductIdentityTests.swift */,
 				B23300000000000000000001 /* HomebrewAppVersionTests.swift */,
+				C27010100000000000000001 /* PackageSuiteLaunchTests.swift */,
 				CA2150000000000000000003 /* CaskPlatformUpdateTests.swift */,
 				41DFD4B130028F9F00608C7A /* CaskHubTests.swift */,
 				CA7A243398141C531D08B9C2 /* TapCaskIdentityTests.swift */,
@@ -1595,6 +1598,7 @@
 				D24400000000000000000002 /* AppConflictRecoveryTests.swift in Sources */,
 				F0CE00000000000000000002 /* ForceUpgradeRecoveryTests.swift in Sources */,
 				B23300000000000000000002 /* HomebrewAppVersionTests.swift in Sources */,
+				C27010100000000000000002 /* PackageSuiteLaunchTests.swift in Sources */,
 				CA2150000000000000000004 /* CaskPlatformUpdateTests.swift in Sources */,
 				F29000000000000000000013 /* HomebrewCommandExecutorTests.swift in Sources */,
 				F29000000000000000000022 /* HomebrewCommandExecutorCancellationTests.swift in Sources */,

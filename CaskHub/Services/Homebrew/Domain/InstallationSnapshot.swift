@@ -16,6 +16,13 @@ nonisolated struct ApplicationInstallationSnapshot: Sendable {
     let detectedApplications: [DetectedApplication]
     /// Built once per scan so per-cask resolver lookups stay O(1).
     let detectedApplicationsByBundleName: [String: [DetectedApplication]]
+    private let packageApplicationByBundleName: [String: DetectedApplication]
+
+    /// Use the same non-store copy for package ownership and Open, preferring a top-level installation.
+    static func packageApplication(in copies: [DetectedApplication]) -> DetectedApplication? {
+        copies.first { !$0.isMacAppStore && $0.isDirectlyInApplicationDirectory }
+            ?? copies.first { !$0.isMacAppStore }
+    }
 
     init(
         externalAppNames: Set<String> = [],
@@ -34,6 +41,20 @@ nonisolated struct ApplicationInstallationSnapshot: Sendable {
         detectedApplicationsByBundleName = Dictionary(
             grouping: detectedApplications, by: \.bundleName
         )
+        packageApplicationByBundleName = detectedApplicationsByBundleName.compactMapValues(Self.packageApplication)
+    }
+
+    func packageApplications(named names: [String], displayName: String) -> [DetectedApplication] {
+        var seen: Set<String> = []
+        let applications = names
+            .filter { seen.insert($0).inserted }
+            .compactMap { packageApplicationByBundleName[$0] }
+        if let namesake = applications.first(where: { $0.displayName.lowercased() == displayName.lowercased() }) {
+            return [namesake]
+        }
+        return applications.filter { application in
+            ![" Shim", " Uninstaller"].contains { application.displayName.hasSuffix($0) }
+        }
     }
 
     static let empty = ApplicationInstallationSnapshot(

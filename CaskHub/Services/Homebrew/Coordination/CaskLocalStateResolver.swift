@@ -137,6 +137,7 @@ nonisolated struct CaskLocalStateResolver: Sendable {
             isOutdated: outdated,
             isZombie: isZombie(cask),
             canOpen: canOpen(cask),
+            packageApplications: packageApplications(for: cask, source: source),
             isIPhoneIPadApp: source == .macAppStore && macAppStoreApplication(for: cask)?.isIPhoneIPadApp == true,
             retirement: cask.retirement(for: platform),
             foreignInstallationSource: snapshot.foreignInstallationSource(for: cask.reference)
@@ -195,14 +196,29 @@ nonisolated struct CaskLocalStateResolver: Sendable {
             || snapshot.externalApplicationOwners[cask.token] != nil
             || snapshot.externalPackageInstallations[cask.token] != nil
     }
+}
 
+nonisolated extension CaskLocalStateResolver {
     func launchURL(for cask: Cask) -> URL? {
         guard isInstalled(token: cask.reference) else { return externalLaunchURL(for: cask) }
+        if let preferred = packageApplications(for: cask, source: .homebrew).first {
+            return validatedLaunchURL(for: preferred)
+        }
         return existingBundleURL(named: launchableBundleNames(for: cask))
     }
 
     func externalLaunchURL(for cask: Cask) -> URL? {
-        externalApplication(for: cask)?.url
+        if let preferred = packageApplications(for: cask, source: installationSource(for: cask)).first {
+            return validatedLaunchURL(for: preferred)
+        }
+        return externalApplication(for: cask)?.url
+    }
+
+    /// A menu selection identifies one installation, even when another copy shares its filename.
+    func validatedLaunchURL(for application: DetectedApplication) -> URL? {
+        guard let metadata = applicationDiscovery.metadata(at: application.url, fileManager: fileManager),
+              metadata.bundleIdentifier == application.bundleIdentifier else { return nil }
+        return application.url
     }
 
     func externalAppVersion(for cask: Cask) -> String? {
@@ -214,10 +230,7 @@ nonisolated struct CaskLocalStateResolver: Sendable {
         if let detected = names.lazy
             .flatMap({ snapshot.detectedApplicationsByBundleName[$0] ?? [] })
             .first(where: {
-                applicationDiscovery.metadata(
-                    at: $0.url,
-                    fileManager: fileManager
-                ) != nil
+                applicationDiscovery.metadata(at: $0.url, fileManager: fileManager) != nil
             }) {
             return detected.url
         }
@@ -288,6 +301,18 @@ nonisolated struct CaskLocalStateResolver: Sendable {
 }
 
 nonisolated extension CaskLocalStateResolver {
+    /// Homebrew lists a package's apps alphabetically, helpers included, so the first one is rarely the one to open.
+    func packageApplications(for cask: Cask, source: CaskInstallationSource?) -> [DetectedApplication] {
+        let names: [String]
+        switch source {
+        case .homebrew: names = launchableBundleNames(for: cask)
+        case .packageInstaller: names = snapshot.externalPackageInstallations[cask.token]?.appBundleNames ?? []
+        default: return []
+        }
+        guard cask.hasPackageArtifact, cask.appArtifactNames.isEmpty else { return [] }
+        return snapshot.applications.packageApplications(named: names, displayName: cask.displayName)
+    }
+
     func installationDates(for cask: Cask) -> CaskInstallationDates? {
         guard snapshot.foreignInstallationSource(for: cask.reference) == nil else { return nil }
         return snapshot.installationDatesByToken[cask.token]

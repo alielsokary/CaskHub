@@ -108,6 +108,7 @@ struct LocalHomebrewDependencies {
     var tapTrustProvider: (() async -> TapTrust)?
     var laneLimiter: HomebrewLaneLimiter?
     var fetchStallTimeout: Duration = .seconds(50)
+    var brewLockClock: BrewLockWait.Clock = .continuous
     var brewLockRetryInterval: Duration = .seconds(3)
     var brewLockWaitLimit: Duration = .seconds(600)
 

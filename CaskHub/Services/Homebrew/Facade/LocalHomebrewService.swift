@@ -153,6 +153,7 @@ final class LocalHomebrewService {
             lockWait: BrewLockWait(
                 interval: dependencies.brewLockRetryInterval,
                 limit: dependencies.brewLockWaitLimit,
+                clock: dependencies.brewLockClock,
                 operationStore: operationStore
             )
         )

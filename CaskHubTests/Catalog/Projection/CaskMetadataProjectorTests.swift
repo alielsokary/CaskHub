@@ -205,6 +205,7 @@ final class CaskMetadataProjectorTests: XCTestCase {
                     isOutdated: false,
                     isZombie: false,
                     canOpen: false,
+                    packageApplications: [],
                     isIPhoneIPadApp: false,
                     retirement: nil,
                     foreignInstallationSource: nil
@@ -254,7 +255,7 @@ final class CaskMetadataProjectorTests: XCTestCase {
             hasAvailableUpdate: false,
             isOutdated: false,
             isZombie: false,
-            canOpen: true, isIPhoneIPadApp: isIPhoneIPadApp,
+            canOpen: true, packageApplications: [], isIPhoneIPadApp: isIPhoneIPadApp,
             retirement: nil, foreignInstallationSource: nil
         )
         return CaskInfoProjector.makeRows(from: CaskInfoProjectionInput(
