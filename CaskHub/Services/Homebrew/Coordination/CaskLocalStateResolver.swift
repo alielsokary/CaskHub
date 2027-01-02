@@ -120,7 +120,7 @@ nonisolated struct CaskLocalStateResolver: Sendable {
         return CaskLocalState(
             installationSource: source,
             externalVersion: externalVersion,
-            homebrewAppVersion: ownsInstallation
+            homebrewAppVersion: ownsInstallation && CaskReference.isOfficial(tap: cask.tap)
                 ? snapshot.installationIndex.homebrewApplications[cask.token]?.shortVersion.flatMap { $0.isEmpty ? nil : $0 }
                 : nil,
             adoptionPlan: CaskAdoptionPlan.make(
@@ -166,24 +166,25 @@ nonisolated struct CaskLocalStateResolver: Sendable {
     }
 
     func isZombie(_ cask: Cask) -> Bool {
-        guard let installation = snapshot.installation(for: cask.reference),
-              installation.isZombie,
-              !cask.appArtifactNames.isEmpty
-        else { return false }
-        guard snapshot.installationIndex.catalogTokens.contains(cask.token) else {
-            return false
+        guard let installation = snapshot.installation(for: cask.reference), installation.isZombie else { return false }
+        if CaskReference.isOfficial(tap: cask.tap) {
+            guard !cask.appArtifactNames.isEmpty, snapshot.installationIndex.catalogTokens.contains(cask.token) else { return false }
+            return snapshot.installationIndex.verifiedZombieTokens.contains(cask.token)
         }
-        return snapshot.installationIndex.verifiedZombieTokens.contains(
-            cask.token
-        )
+        let expectedAppNames = Set(cask.appArtifactNames).union(installation.appBundleNames)
+        guard !expectedAppNames.isEmpty,
+              expectedAppNames.allSatisfy({ snapshot.detectedApplicationsByBundleName[$0] == nil }) else { return false }
+        return cask.applicationBundleIdentifiers.isEmpty || !snapshot.detectedApplications.contains {
+            $0.bundleIdentifier.map {
+                ApplicationIdentityMatcher.applicationBundleIdentifier($0, matchesAny: cask.applicationBundleIdentifiers)
+            } == true
+        }
     }
 
     func canOpen(_ cask: Cask) -> Bool {
         if isInstalled(token: cask.reference) {
-            if snapshot.installationIndex.catalogTokens.contains(cask.token) {
-                return snapshot.installationIndex.launchableHomebrewTokens.contains(
-                    cask.token
-                )
+            if CaskReference.isOfficial(tap: cask.tap), snapshot.installationIndex.catalogTokens.contains(cask.token) {
+                return snapshot.installationIndex.launchableHomebrewTokens.contains(cask.token)
             }
             return launchableBundleNames(for: cask).contains {
                 snapshot.detectedApplicationsByBundleName[$0] != nil
@@ -399,7 +400,7 @@ nonisolated private extension CaskLocalStateResolver {
     func isOutdated(_ cask: Cask, target: CaskUpdateTarget?) -> Bool {
         guard CaskReference.isOfficial(tap: cask.tap) else {
             // Tap versions read as text are unreliable; brew outdated is the authority.
-            return isListedByHomebrew(cask.reference)
+            return !isZombie(cask) && isListedByHomebrew(cask.reference)
         }
         return target.map { isOutdated(token: cask.reference, remoteVersion: $0.version, autoUpdates: $0.autoUpdates) } ?? false
     }
