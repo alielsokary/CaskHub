@@ -79,6 +79,29 @@ final class ShelfSetupViewTests: XCTestCase {
     }
 
     @MainActor
+    func test_brewfile_export_excludes_external_apps_until_adopted() async {
+        let local = await makePlatformResolvedHomebrew(defaults: makeScratchDefaults(#function))
+        let manual = makeCask("manual", name: "Manual", appNames: ["Manual.app"])
+        let managed = makeCask("managed")
+        let (vm, _) = await makeSUT(casks: [manual, managed], localHomebrew: local)
+        seedExternalInstallation(of: manual, version: "1.0", in: local)
+        updateInstalledCask(installation("managed", version: "1.0"), in: local)
+        await vm.projectionsSettled()
+
+        XCTAssertEqual(vm.installedCount, 2)
+        XCTAssertEqual(vm.brewfileExportReferences.count, 1)
+        XCTAssertEqual(Brewfile.caskTokens(in: Brewfile.contents(forCaskReferences: vm.brewfileExportReferences)), ["managed"])
+
+        vm.selectedSidebar = .library(.installed)
+        vm.searchText = "manual"
+        XCTAssertEqual(vm.brewfileExportReferences, ["managed"])
+
+        updateInstalledCask(installation("manual", version: "1.0"), in: local)
+        await vm.projectionsSettled()
+        XCTAssertEqual(Set(vm.brewfileExportReferences), ["managed", "manual"])
+    }
+
+    @MainActor
     func test_shelf_setup_and_maintenance_pages_list_no_casks() async {
         let (vm, _) = await makeSUT(casks: [makeCask("slack")])
 

@@ -26,6 +26,10 @@ extension CaskCatalogViewModel {
         installedCasks.count
     }
 
+    var brewfileExportReferences: [String] {
+        librarySnapshot.homebrewInstalledCasks.map(\.reference)
+    }
+
     func installedCount(includingExternallyManaged: Bool) -> Int {
         includingExternallyManaged ? installedCount : librarySnapshot.homebrewInstalledCasks.count
     }

@@ -63,7 +63,7 @@ struct ShelfSetupView: View {
             brewfileRow(
                 title: String(localized: .shelfSetupBrewfileExportTitle),
                 description: String(
-                    localized: .shelfSetupBrewfileExportDescription(viewModel.installedCount)
+                    localized: .shelfSetupBrewfileExportDescription(viewModel.brewfileExportReferences.count)
                 ),
                 note: exportNote
             ) {
@@ -129,7 +129,7 @@ struct ShelfSetupView: View {
         panel.showsHiddenFiles = true
         let response = CrashReporter.withHangTrackingPaused { panel.runModal() }
         guard response == .OK, let url = panel.url else { return }
-        let tokens = viewModel.installedCasks.map(\.reference)
+        let tokens = viewModel.brewfileExportReferences
         do {
             try Brewfile.contents(forCaskReferences: tokens)
                 .write(to: url, atomically: true, encoding: .utf8)
