@@ -111,6 +111,10 @@ final class HomebrewAppVersionTests: XCTestCase {
             DeliveryScenario(receipt: "2.19.0,111", tap: "2.19.1,6046815158665216", short: "2.19.1", build: "2.19.1", expected: false),
             DeliveryScenario(receipt: "1.1.7", tap: "2.1.3,abcdef", short: "2.2.0", build: "2.2.0", expected: false),
             DeliveryScenario(receipt: "1.1.7", tap: "2.1.3,abcdef", short: "2.1.0", build: "2.1.0", expected: true),
+            DeliveryScenario(receipt: "0.3.0-rc.5", tap: "0.4.0-rc.1", short: "0.4.0-rc.1", build: "0.4.0-rc.1", expected: false),
+            DeliveryScenario(receipt: "0.3.0-rc.5", tap: "0.4.0-rc.2", short: "0.4.0-rc.1", build: "0.4.0-rc.1", expected: true),
+            DeliveryScenario(receipt: "0.3.0-rc.5", tap: "0.4.0-rc.1,42", short: "0.4.0-rc.1", build: "41", expected: true),
+            DeliveryScenario(receipt: "0.3.0-rc.5", tap: "0.4.0-rc.1,42", short: "0.4.0-rc.1", build: "42", expected: false),
             DeliveryScenario(receipt: "152.0.6", tap: "157.0", short: "150.0.2", build: "15026.5.6", expected: true)
         ]
         for scenario in scenarios {
