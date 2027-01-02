@@ -17,6 +17,9 @@ extension ContentView {
 
     var catalogView: some View {
         ScrollView {
+            if selectedSidebar == .library(.updates), let error = viewModel.updatesRefreshError {
+                updatesRefreshErrorBanner(error)
+            }
             catalogContent
         }
         .contentMargins(.top, CHSpace.belowToolbar, for: .scrollContent)
@@ -207,6 +210,35 @@ extension ContentView {
     }
 
     // MARK: - Error View
+
+    private func updatesRefreshErrorBanner(_ message: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: CHSpace.s3) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .foregroundStyle(Color.chActionUpdateFg)
+                .accessibilityHidden(true)
+            Text(verbatim: message)
+                .font(CHType.bodySm)
+                .foregroundStyle(Color.chActionUpdateFg)
+                .textSelection(.enabled)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Button {
+                viewModel.dismissUpdatesRefreshError()
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Color.chTextMuted)
+                    .frame(width: 24, height: 24)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .help(Text("Dismiss"))
+            .accessibilityLabel(Text("Dismiss"))
+        }
+        .frame(maxWidth: catalogWidth, alignment: .leading)
+        .padding(.horizontal, CHSize.catalogInset)
+        .frame(maxWidth: .infinity)
+        .padding(.bottom, CHSpace.s3)
+    }
 
     func errorView(_ error: String) -> some View {
         VStack(spacing: 12) {

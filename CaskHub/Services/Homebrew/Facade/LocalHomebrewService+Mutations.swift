@@ -32,6 +32,7 @@ extension LocalHomebrewService {
         )
     }
 
+    @discardableResult
     func runMutationSequence(
         _ action: CaskAction,
         token: String,
@@ -39,9 +40,9 @@ extension LocalHomebrewService {
         origin: CaskActionOrigin,
         displayName: String? = nil,
         context: HomebrewMutationContext = .none
-    ) async throws {
+    ) async throws -> Bool {
         let previousInstallation = installationSnapshot.installation(for: token)
-        try await mutationCoordinator.runSequence(
+        return try await mutationCoordinator.runSequence(
             HomebrewMutationSequenceRequest(
                 action: action,
                 token: token,

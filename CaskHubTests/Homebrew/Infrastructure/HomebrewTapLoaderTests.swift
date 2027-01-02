@@ -116,15 +116,142 @@ final class HomebrewTapLoaderTests: XCTestCase {
     }
 
     func test_update_gives_up_on_a_hung_brew_at_the_timeout() async throws {
-        let brew = FileManager.default.temporaryDirectory.appendingPathComponent("hung-brew-\(UUID().uuidString)")
-        try "#!/bin/sh\nsleep 30\n".write(to: brew, atomically: true, encoding: .utf8)
-        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: brew.path)
+        let brew = try makeScript("#!/bin/sh\nsleep 30\n", name: "hung-brew")
         defer { try? FileManager.default.removeItem(at: brew) }
         let start = Date()
 
-        await HomebrewTapLoader().update(from: brew, timeout: 0.5)
-
+        do {
+            try await HomebrewTapLoader().update(from: brew, timeout: 0.3, killGracePeriod: 0.2)
+            XCTFail("timed out brew update must throw")
+        } catch let LocalHomebrewError.brewCommandFailed(failure) {
+            XCTAssertTrue(failure.diagnostic.contains("timed out"))
+        }
         XCTAssertLessThan(Date().timeIntervalSince(start), 10)
+    }
+
+    func test_update_escalates_to_sigkill_when_process_ignores_sigterm() async throws {
+        let dir = try makeTempDir("sigkill-brew")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let marker = dir.appendingPathComponent("started")
+        let brew = try makeScript(
+            "#!/bin/sh\ntrap '' TERM\ntouch \"\(marker.path)\"\nsleep 30\n",
+            at: dir.appendingPathComponent("brew")
+        )
+        let start = Date()
+        let task = Task {
+            try await HomebrewTapLoader().update(from: brew, timeout: 30, killGracePeriod: 0.2)
+        }
+        let deadline = Date().addingTimeInterval(5)
+        while !FileManager.default.fileExists(atPath: marker.path), Date() < deadline {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        XCTAssertTrue(FileManager.default.fileExists(atPath: marker.path))
+        task.cancel()
+
+        do {
+            try await task.value
+            XCTFail("SIGTERM-ignoring brew update must terminate via SIGKILL on cancellation")
+        } catch is CancellationError {
+            // expected
+        }
+        XCTAssertLessThan(Date().timeIntervalSince(start), 10)
+    }
+
+    func test_update_passes_quiet_flag_and_succeeds_on_zero_exit() async throws {
+        let dir = try makeTempDir("quiet-brew")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let argsFile = dir.appendingPathComponent("args.txt")
+        let brew = try makeScript(
+            "#!/bin/sh\nprintf '%s\\n' \"$@\" > \"\(argsFile.path)\"\nexit 0\n",
+            at: dir.appendingPathComponent("brew")
+        )
+
+        try await HomebrewTapLoader().update(from: brew, timeout: 5)
+
+        let args = try String(contentsOf: argsFile, encoding: .utf8).split(separator: "\n").map(String.init)
+        XCTAssertEqual(args, ["update", "--quiet"])
+    }
+
+    func test_update_throws_brew_binary_not_found_when_url_is_nil() async {
+        do {
+            try await HomebrewTapLoader().update(from: nil)
+            XCTFail("missing brew binary must throw")
+        } catch LocalHomebrewError.brewBinaryNotFound {
+            // expected
+        } catch {
+            XCTFail("unexpected error: \(error)")
+        }
+    }
+
+    func test_update_throws_with_diagnostic_on_nonzero_exit() async throws {
+        let brew = try makeScript("#!/bin/sh\necho 'Error: Failed to download metadata' >&2\nexit 1\n", name: "fail-brew")
+        defer { try? FileManager.default.removeItem(at: brew) }
+
+        do {
+            try await HomebrewTapLoader().update(from: brew, timeout: 5)
+            XCTFail("failing brew update must throw")
+        } catch let LocalHomebrewError.brewCommandFailed(failure) {
+            XCTAssertEqual(failure.arguments, ["update", "--quiet"])
+            XCTAssertEqual(failure.exitCode, 1)
+            XCTAssertTrue(failure.diagnostic.contains("Failed to download metadata"))
+        }
+    }
+
+    func test_update_with_empty_stderr_uses_clean_fallback_without_duplication() async throws {
+        let brew = try makeScript("#!/bin/sh\nexit 1\n", name: "silent-fail-brew")
+        defer { try? FileManager.default.removeItem(at: brew) }
+
+        do {
+            try await HomebrewTapLoader().update(from: brew, timeout: 5)
+            XCTFail("failing brew update must throw")
+        } catch let error as LocalHomebrewError {
+            XCTAssertEqual(error.errorDescription, "`brew update --quiet` failed (exit 1).")
+        }
+    }
+
+    func test_update_cancels_running_process_when_task_is_cancelled() async throws {
+        let dir = try makeTempDir("cancel-brew")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let marker = dir.appendingPathComponent("started")
+        let brew = try makeScript(
+            "#!/bin/sh\ntouch \"\(marker.path)\"\nsleep 30\n",
+            at: dir.appendingPathComponent("brew")
+        )
+        let start = Date()
+        let task = Task { try await HomebrewTapLoader().update(from: brew, timeout: 30, killGracePeriod: 0.2) }
+        let deadline = Date().addingTimeInterval(5)
+        while !FileManager.default.fileExists(atPath: marker.path), Date() < deadline {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        XCTAssertTrue(FileManager.default.fileExists(atPath: marker.path))
+        task.cancel()
+
+        do {
+            try await task.value
+            XCTFail("cancelled brew update must throw CancellationError")
+        } catch is CancellationError {
+            // expected
+        }
+        XCTAssertLessThan(Date().timeIntervalSince(start), 10)
+    }
+
+    func test_update_pre_spawn_cancellation_never_executes_script() async throws {
+        let dir = try makeTempDir("prespawn-cancel-brew")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let marker = dir.appendingPathComponent("started")
+        let brew = try makeScript("#!/bin/sh\ntouch \"\(marker.path)\"\n", at: dir.appendingPathComponent("brew"))
+
+        let task = Task {
+            withUnsafeCurrentTask { $0?.cancel() }
+            try await HomebrewTapLoader().update(from: brew, timeout: 5)
+        }
+        do {
+            try await task.value
+            XCTFail("pre-cancelled task must throw CancellationError")
+        } catch is CancellationError {
+            // expected
+        }
+        XCTAssertFalse(FileManager.default.fileExists(atPath: marker.path))
     }
 
     func test_load_survives_a_trusted_tap_larger_than_the_process_argument_limit() async throws {
@@ -167,5 +294,23 @@ final class HomebrewTapLoaderTests: XCTestCase {
         var cask = try decoder.decode(Cask.self, from: Data(json.utf8))
         cask.provenance = .tapInfo
         return cask
+    }
+}
+
+private extension HomebrewTapLoaderTests {
+    func makeTempDir(_ prefix: String) throws -> URL {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("\(prefix)-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir
+    }
+
+    func makeScript(_ body: String, name: String) throws -> URL {
+        try makeScript(body, at: FileManager.default.temporaryDirectory.appendingPathComponent("\(name)-\(UUID().uuidString)"))
+    }
+
+    func makeScript(_ body: String, at url: URL) throws -> URL {
+        try body.write(to: url, atomically: true, encoding: .utf8)
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: url.path)
+        return url
     }
 }

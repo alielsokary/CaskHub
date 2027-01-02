@@ -54,6 +54,7 @@ struct CatalogToolbar: ToolbarContent {
     var isUpdatingHomebrew: Bool
     let onRefreshUpdates: (() -> Void)?
     let isRefreshingUpdates: Bool
+    var isRefreshUpdatesDisabled = false
     var greedyUpdates: Bool?
     var onToggleGreedy: ((Bool) -> Void)?
     var showsSort = true
@@ -130,7 +131,11 @@ struct CatalogToolbar: ToolbarContent {
         }
         if let onRefreshUpdates {
             ToolbarItem(placement: .automatic) {
-                RefreshUpdatesButton(isRefreshing: isRefreshingUpdates, action: onRefreshUpdates)
+                RefreshUpdatesButton(
+                    isRefreshing: isRefreshingUpdates,
+                    isDisabled: isRefreshUpdatesDisabled,
+                    action: onRefreshUpdates
+                )
             }
         }
         if onRefreshUpdates != nil, showsSort, #available(macOS 26, *) {
@@ -201,6 +206,7 @@ private struct OptionMenu<Option: Identifiable & Equatable>: View {
 
 private struct RefreshUpdatesButton: View {
     let isRefreshing: Bool
+    var isDisabled = false
     let action: () -> Void
 
     var body: some View {
@@ -211,7 +217,8 @@ private struct RefreshUpdatesButton: View {
                 Image(systemName: CaskActionStyle.update.icon)
             }
         }
-        .disabled(isRefreshing)
+        .disabled(isRefreshing || isDisabled)
+        .hoverHint(isDisabled && !isRefreshing ? String(localized: "Wait for the current action to finish.") : nil)
         .help("Refresh Updates")
         .accessibilityLabel("Refresh Updates")
     }

@@ -423,6 +423,10 @@
         }
       }
     },
+    "Could not open output log for brew update." : {
+    },
+    "Dismiss" : {
+    },
     "Homebrew has lost its record of how this cask was installed, so it must load the cask file from its tap, which Homebrew doesn't trust. Trust and Uninstall lets Homebrew load it to finish." : {
       "localizations" : {
         "es" : {
@@ -468,6 +472,8 @@
           }
         }
       }
+    },
+    "Homebrew update timed out." : {
     },
     "Trust and Uninstall" : {
       "localizations" : {
@@ -3296,6 +3302,8 @@
           }
         }
       }
+    },
+    "Wait for the current Homebrew operation to finish before refreshing updates." : {
     },
     "© 2026 Ali Elsokary. All rights reserved." : {
       "shouldTranslate" : false

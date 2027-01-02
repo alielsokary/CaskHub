@@ -112,7 +112,8 @@ extension LocalHomebrewService {
 
     /// Homebrew's troubleshooting checklist calls for two update passes: the
     /// first can update brew itself while leaving the original command behind.
-    func updateHomebrew(for token: String) async throws {
+    @discardableResult
+    func updateHomebrew(for token: String) async throws -> Bool {
         let updateStep = HomebrewMutationStep(
             arguments: ["update"],
             environmentOverrides: [:],
@@ -121,13 +122,17 @@ extension LocalHomebrewService {
             recoverIf: nil,
             recoveryBehavior: .continueSequence
         )
-        try await runMutationSequence(
+        let succeeded = try await runMutationSequence(
             .updatingHomebrew,
             token: token,
             steps: [updateStep, updateStep],
             origin: .repair,
             displayName: String(localized: "Homebrew")
         )
+        guard succeeded else { return false }
+        defaults.set(Date.now, forKey: Self.lastTapUpdateKey)
+        await refreshHomebrewOutdated()
+        return true
     }
 
     /// Package artifacts cannot be adopted as metadata. For a downgrade (or a

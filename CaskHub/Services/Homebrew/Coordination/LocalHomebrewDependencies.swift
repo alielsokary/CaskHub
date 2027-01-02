@@ -104,7 +104,7 @@ struct LocalHomebrewDependencies {
     var homebrewOutdatedProvider: (() async -> HomebrewOutdatedReport?)?
     var tapIndexProvider: (() async -> TapIndex?)?
     var installedFormulaeProvider: ((String) async -> [String])?
-    var tapUpdateProvider: (() async -> Void)?
+    var tapUpdateProvider: (() async throws -> Void)?
     var tapTrustProvider: (() async -> TapTrust)?
     var laneLimiter: HomebrewLaneLimiter?
     var fetchStallTimeout: Duration = .seconds(50)
@@ -156,9 +156,9 @@ struct LocalHomebrewDependencies {
         return tapTrustProvider ?? { await HomebrewTapLoader().trust(from: tapBrew()) }
     }
 
-    func resolvedTapUpdateProvider() -> () async -> Void {
+    func resolvedTapUpdateProvider() -> () async throws -> Void {
         let tapBrew = tapBrewProvider
-        return tapUpdateProvider ?? { await HomebrewTapLoader().update(from: tapBrew()) }
+        return tapUpdateProvider ?? { try await HomebrewTapLoader().update(from: tapBrew()) }
     }
 
     // The test host app must never run real tap or trust queries; tests inject their own.

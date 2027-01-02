@@ -27,7 +27,6 @@ struct ContentView: View {
     @State private var showsResultsHeader = false
     @State private var searchSignalTask: Task<Void, Never>?
     @State private var isScrolledUnderToolbar = false
-    @State private var isRefreshingUpdates = false
     @State var isRefreshingTaps = false
     @State var tapDialog: TapDialog?
 
@@ -182,7 +181,8 @@ struct ContentView: View {
             isUpdatingAll: localHomebrew.isUpdatingAll,
             isUpdatingHomebrew: localHomebrew.isUpdatingHomebrew,
             onRefreshUpdates: selectedSidebar == .library(.updates) ? { refreshUpdates() } : nil,
-            isRefreshingUpdates: isRefreshingUpdates,
+            isRefreshingUpdates: viewModel.isRefreshingUpdates,
+            isRefreshUpdatesDisabled: localHomebrew.hasActiveOperations,
             greedyUpdates: selectedSidebar == .library(.updates) ? localHomebrew.greedyUpdates : nil,
             onToggleGreedy: { enabled in
                 Analytics.greedyUpdatesChanged(enabled)
@@ -288,11 +288,7 @@ private extension ContentView {
     }
 
     func refreshUpdates() {
-        isRefreshingUpdates = true
-        Task {
-            await viewModel.load()
-            isRefreshingUpdates = false
-        }
+        Task { await viewModel.refreshUpdates() }
     }
 }
 

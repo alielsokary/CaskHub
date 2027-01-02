@@ -55,7 +55,7 @@ final class LocalHomebrewService {
     @ObservationIgnored private let homebrewOutdatedProvider: () async -> HomebrewOutdatedReport?
     @ObservationIgnored let tapIndexProvider: () async -> TapIndex?
     @ObservationIgnored let installedFormulaeProvider: (String) async -> [String]
-    @ObservationIgnored let tapUpdateProvider: () async -> Void
+    @ObservationIgnored let tapUpdateProvider: () async throws -> Void
     @ObservationIgnored let tapTrustProvider: () async -> TapTrust
 
     /// Third-party taps; replaced only by a complete, successful load.
@@ -63,6 +63,8 @@ final class LocalHomebrewService {
     /// A first install from a tap waiting for the user's trust confirmation.
     var pendingTrustInstall: Cask?
     @ObservationIgnored var cancelledTapAdds: Set<String> = []
+    @ObservationIgnored var activeTapUpdateTask: Task<Void, Never>?
+    @ObservationIgnored var tapUpdateWaiters: [UUID: CheckedContinuation<Void, Error>] = [:]
     @ObservationIgnored let lanes: HomebrewLaneLimiter
 
     var isUpdatingAll: Bool {
